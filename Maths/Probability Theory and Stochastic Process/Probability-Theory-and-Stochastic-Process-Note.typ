@@ -1258,7 +1258,7 @@ $rho > 0$ 称正相关；$rho < 0$ 称负相关；$rho = 0$ 称不相关。（�
 
 == 矩
 
-=== 定义
+// === 定义
 
 矩 moment
 
@@ -1284,16 +1284,138 @@ $E X^k = E[(X - E X) + E X]^2, sp E (X - E X)^k$。展开得 $k$ 阶原点矩和
 
 期望是一阶原点矩；方差是二阶中心矩；协方差是二阶混和中心矩。
 
+== 特征函数
+
 = 大数定律与中心极限定理
 
 == 大数定律
 
+=== 依概率收敛与定义
 
+随机变量序列 $Y_n$ 依概率收敛于随机变量 $Y$，记为 $Y_n arrow.r^(P) Y$，若 $forall epsilon > 0$，
+$ lim_(n -> oo) P(abs(Y_n - Y) < epsilon) = 1 quad ( lim_(n -> oo) P(abs(Y_n - Y) > epsilon) = 0 ) $
+
+若随机变量序列 ${X_n}$ 的期望存在，记 $S_n = sum_(k = 1)^n X_k$。若存在常数 $a$ 使得
+$ S_n/n arrow.r^(P) a $
+则称 ${X_n}$ 服从大数定律；若 $a = lim_(n -> oo) E(S_n)/n$，则称其服从弱大数定律。特别地，当 $E(X_k) = mu$ 时，通常讨论 $S_n/n arrow.r^(P) mu$。
+
+=== 切比雪夫大数定理
+
+设 ${X_n}$ 相互独立，且 $E(X_k) = mu$、$D(X_k) = sigma^2 < oo$ 对所有 $k$ 成立，则
+$ 1/n sum_(k = 1)^n X_k arrow.r^(P) mu $
+
+#proof()[
+    由独立性，
+    $ E(S_n/n) = mu, quad D(S_n/n) = 1/n^2 sum_(k = 1)^n D(X_k) = sigma^2/n $
+    对任意 $epsilon > 0$，切比雪夫不等式给出
+    $ P(abs(S_n/n - mu) > epsilon) leq sigma^2/(n epsilon^2) -> 0 $
+    故结论成立。
+]
+
+=== 伯努利大数定理
+
+在 $n$ 次独立重复试验中，事件 $A$ 每次发生的概率为 $p$，发生次数记为 $n_A$，则
+$ n_A/n arrow.r^(P) p $
+
+#proof()[
+    令 $X_k = 1$ 表示第 $k$ 次试验中 $A$ 发生，否则令 $X_k = 0$。则 $X_k$ 相互独立，且
+    $ E(X_k) = p, quad D(X_k) = p(1 - p), quad n_A = sum_(k = 1)^n X_k $
+    由切比雪夫大数定理，$n_A/n$ 依概率收敛于 $p$。
+]
+
+=== 辛钦大数定理
+
+设 ${X_n}$ 相互独立同分布，且 $E(abs(X_1)) < oo$、$E(X_1) = mu$，则
+$ 1/n sum_(k = 1)^n X_k arrow.r^(P) mu $
+
+#proof()[
+    对 $M > 0$，令 $X_k^(M) = X_k 1_(abs(X_k) leq M)$，并记 $mu_M = E(X_1^(M))$。由 $E(abs(X_1)) < oo$，当 $M -> oo$ 时，
+    $ E(abs(X_1 - X_1^(M))) -> 0, quad mu_M -> mu $
+    给定 $epsilon > 0$，取 $M$ 充分大，使得 $abs(mu_M - mu) < epsilon/3$。由三角不等式和 Markov 不等式，
+    $ P(abs(S_n/n - mu) > epsilon)
+    leq P(abs(1/n sum_(k = 1)^n (X_k - X_k^(M))) > epsilon/3)
+    + P(abs(1/n sum_(k = 1)^n X_k^(M) - mu_M) > epsilon/3) $
+    $ leq 3/epsilon E(abs(X_1 - X_1^(M)))
+    + 9 D(X_1^(M))/(n epsilon^2) $
+    第二项使用了有界随机变量 $X_k^(M)$ 的有限方差以及独立性。先令 $n -> oo$，再令 $M -> oo$，上式右端趋于 $0$，故结论成立。
+]
+
+=== 马尔可夫大数定理
+
+若 $E(X_k) = mu$，且 $D(S_n)/n^2 -> 0$，则
+$ S_n/n arrow.r^(P) mu $
+
+此方差条件称为马尔可夫条件。它不要求 ${X_n}$ 相互独立；独立性只是计算 $D(S_n)$ 的一种充分条件。
+
+#proof()[
+    $ E(S_n/n) = mu$，且 $D(S_n/n) = D(S_n)/n^2 -> 0$。依然由切比雪夫不等式，$forall epsilon > 0$
+    $ P(abs(S_n/n - mu) > epsilon) leq D(S_n)/(n^2 epsilon^2) -> 0 $
+]
+
+切比雪夫大数定理是其推论：在该定理条件下，$D(S_n) = n sigma^2$，从而 $D(S_n)/n^2 = sigma^2/n -> 0$。
 
 == 中心极限定理
 
-$X_1, dots.c$ is I.I.D. (identical independent distribution), then
-$ sum X_i tilde N(E(sum X_i), D(sum X_i)) quad (n to oo) $
+大数定律只说明频率 $mu_n/n$ 趋于概率 $p$，而中心极限定理能给出渐进分布。
+
+=== 依分布收敛
+
+若随机变量 $Y_n, Y$ 的分布函数分别为 $F_n, F$，且对 $F$ 的每个连续点 $x$ 都有 $F_n (x) -> F(x)$，则称 $Y_n$ 依分布收敛于 $Y$，记为 $Y_n arrow.r^(d) Y$。
+
+#divider()
+
+随机变量 $X$ 的特征函数定义为
+$ phi_X (t) = E(exp(i t X)), quad t in RR $
+独立随机变量之和的特征函数等于各自特征函数的乘积。以下证明使用特征函数连续定理：若特征函数 $phi_n (t)$ 逐点收敛于某个在 $0$ 点连续的特征函数 $phi(t)$，则相应随机变量依分布收敛于特征函数为 $phi$ 的随机变量。
+
+=== 独立同分布中心极限定理
+
+设 ${X_n}$ 相互独立同分布，且 $E(X_k) = mu$、$D(X_k) = sigma^2 < oo$。则
+$ (sum X_k - E(sum X_k))/sqrt(D(sum X_k)) = (sum X_k - n mu)/(sigma sqrt(n)) arrow.r^(d) N(0, 1) $
+等价地，当 $n$ 充分大时，$sum_(k = 1)^n X_k$ 近似服从 $N(n mu, n sigma^2)$。
+
+#proof()[
+    令 $Z_k = (X_k - mu)/sigma$，则 $E(Z_k) = 0$、$E(Z_k^2) = 1$。记其特征函数为 $phi(t)$。由 $Z_k$ 有有限二阶矩，在 $t -> 0$ 时
+    $ phi(t) = 1 - t^2/2 + o(t^2) $
+    （这是 $exp(i t Z_k)$ 的二阶 Taylor 展开取期望；余项除以 $t^2$ 后由支配收敛定理趋于 $0$。）
+    于是标准化和的特征函数为
+    $ E(exp(i t sum_(k = 1)^n Z_k/sqrt(n))) = phi(t/sqrt(n))^n
+    = (1 - t^2/(2 n) + o(1/n))^n -> exp(-t^2/2) $
+    右端是标准正态分布 $N(0, 1)$ 的特征函数。由特征函数连续定理，标准化和依分布收敛于 $N(0, 1)$。
+]
+
+=== 李雅普诺夫中心极限定理
+
+设 ${X_n}$ 相互独立，$E(X_k) = mu_k$、$D(X_k) = sigma_k^2 < oo$，并令
+$ B_n^2 = sum_(k = 1)^n sigma_k^2 > 0 $
+若存在 $delta > 0$ 使
+$ 1/B_n^(2 + delta) sum_(k = 1)^n E(abs(X_k - mu_k)^(2 + delta)) -> 0 $
+则
+$ (sum_(k = 1)^n X_k - sum_(k = 1)^n mu_k)/B_n arrow.r^(d) N(0, 1) $
+
+#proof()[
+    记 $Y_k = X_k - mu_k$。设 $eta = min(delta, 1)$；由 Hölder 不等式，题设的 Lyapunov 条件也蕴含将 $delta$ 换成 $eta$ 后的同一条件。对固定 $t$，利用 $E(Y_k) = 0$ 及二阶 Taylor 展开，
+    $ E(exp(i t Y_k/B_n)) = 1 - t^2 sigma_k^2/(2 B_n^2) + r_(k,n) $
+    且存在只依赖于 $eta$ 的常数 $C$ 使
+    $ sum_(k = 1)^n abs(r_(k,n))
+    leq C abs(t)^(2 + eta)/B_n^(2 + eta) sum_(k = 1)^n E(abs(Y_k)^(2 + eta)) -> 0 $
+    同时 Lyapunov 条件保证 $max_(k leq n) sigma_k^2/B_n^2 -> 0$。由独立性，标准化和的特征函数为上述各因子的乘积；各因子中二次项之和为
+    $ -t^2/(2 B_n^2) sum_(k = 1)^n sigma_k^2 = -t^2/2 $
+    令各因子减 $1$ 后的增量为 $u_(k,n)$。上述估计给出 $sum u_(k,n) -> -t^2/2$ 且 $max abs(u_(k,n)) -> 0$，故 $sum abs(u_(k,n))^2 -> 0$。利用 $log(1 + u) = u + O(abs(u)^2)$，因子乘积趋于 $exp(-t^2/2)$。再由特征函数连续定理，结论成立。
+]
+
+=== 德莫弗–拉普拉斯定理
+
+若 $eta_n tilde b(n, p)$，其中 $0 < p < 1$，则
+$ (eta_n - n p)/sqrt(n p (1 - p)) arrow.r^(d) N(0, 1) $
+
+#proof()[
+    将 $eta_n$ 写成 $n$ 个独立的 $0$–$1$ 随机变量之和：$eta_n = sum_(k = 1)^n X_k$，其中 $E(X_k) = p$、$D(X_k) = p(1 - p) > 0$。由独立同分布中心极限定理，
+    $ (eta_n - n p)/sqrt(n p(1 - p))
+    = (sum_(k = 1)^n X_k - n p)/sqrt(n p(1 - p))
+    arrow.r^(d) N(0, 1) $
+    即得结论。
+]
 
 = 马尔可夫链
 
