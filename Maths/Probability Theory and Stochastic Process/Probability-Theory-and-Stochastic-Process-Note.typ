@@ -1417,7 +1417,7 @@ $ (eta_n - n p)/sqrt(n p (1 - p)) arrow.r^(d) N(0, 1) $
     即得结论。
 ]
 
-= 马尔可夫链
+= 马尔可夫过程
 
 #example()[
     初始甲有 1 元，乙有 9 元。抛硬币，正面则乙给甲一元，反面则甲给乙一元。不断重复，直至一方破产。则甲最后获得 10 元的概率为？
@@ -1435,9 +1435,9 @@ $ (eta_n - n p)/sqrt(n p (1 - p)) arrow.r^(d) N(0, 1) $
 
     #divider()
 
-    另法：显然 $E(X_i) = 0$，则 $E(Y_n | Y_0 = 1) = 1$，自然地认为 $E(Y_(oo) | Y_0 = 1) = 1$（但需要证明）
+    另法：显然 $E(X_i) = 0$，则 $E(Y_n | Y_0 = 1) = 1$，自然地认为 $E(Y_(oo) | Y_0 = 1) = 1$（证明？）
 
-    而时间充分长之后，总有人会破产（证明？），于是也可以认为 $Y_(oo) in {0, 10}$
+    而时间充分长之后，总有人会破产（证明？），于是也可以认为 $Y_(oo) in {0, 10}$（证明？）
 
     由期望定义
     $ 10 times P{Y_(oo) = 10 | Y_0 = 1} + 0 times (1 - P{Y_(oo) = 10 | Y_0 = 1}) = E(Y_(oo) | Y_0 = 1) = 1 $
@@ -1448,4 +1448,76 @@ $ (eta_n - n p)/sqrt(n p (1 - p)) arrow.r^(d) N(0, 1) $
     #divider()
 
     游戏轮数的期望？
+    $ cases(tau_i = 1 + 1/2 tau_(i - 1) + 1/2 tau_(i + 1), tau_0 = tau_10 = 0) $
+]
+
+== 定义
+
+=== Markov Chain
+
+有一列随机变量 ${X_n}$
+- #[
+    状态空间 State Space $S$：$X_n$ 的取值范围
+]
+- #[
+    $X_n = a$：$n$ 时刻随机质点位于 $a$ 位置
+]
+
+若 $forall n, m in NN_+$ 和任意 $0 leq t_1 < dots.c < t_k < m$，均有
+$ P{X_(n + m) = j | X_(t_1) = i_1, dots.c, X_(t_k) = i_k, X_m = i} = P{X_(n + m) = j | X_m = i} $
+则称 ${X_n}$ 为马氏链。
+
+等价地，$P{"Future" | "Now", "Past"} equiv P{"Furute" | "Now"}$
+
+另一种，记 $P{ast} := P{ast | "Now"}$，则前文指 $P{"Future" | "Past"} = P{"Future"}$
+
+=== Homogenienous Markov Chain
+
+在 $m$ 时刻处于 $i$ 的条件下，在 $n + m$ 时刻转移到 $j$ 的概率，称转移概率，记为
+$ P_(i j) (m, n + m) := P{X_(n + m) = j | X_m = i} $
+
+性质：
+- #[
+    $P_(i j) geq 0$
+]
+- #[
+    $sum_j P_(i j) (m, n + m) = 1 sp forall n, m, i$，即从一个位置出发必然到达某位置，不会超出 $S$
+]
+
+若 $forall i, j$，均有
+$ P_(i j) (n, n + 1) = P_(i j) (m, m + 1) sp forall n, m $
+即转移概率与时刻无关，则称转移概率具有平稳性 / 马尔可夫链是齐次的 / 齐时的。
+
+于是可记
+$ p_(i j) := p_(i j) (1) = P_(i j) (m, m + 1) $
+称一步转移概率。
+
+一步转移概率矩阵：
+$ P := mat(delim: #none,
+    , a_1 a_2;
+    vec(delim: #none ,a_1, a_2, dots.v), mat(p_(11), p_(12), dots.c;
+    p_(21), dots.down;
+    dots.v)
+) $
+
+#align(center)[
+  #grid(
+    columns: 2,
+    // align: (left, top),
+    column-gutter: 1em,
+    row-gutter: 1em,
+
+    [],
+    $mat(delim: #none, a_1, a_2, dots.h, a_j, dots.h)$,
+
+    $mat(delim: #none, a_1; a_2; dots.v; a_i; dots.v)$,
+    $mat(
+      delim: "[",
+      p_11, p_12, dots.h, p_(1j), dots.h;
+      p_21, p_22, dots.h, p_(2j), dots.h;
+      dots.v, dots.v, dots.h, dots.v, dots.h;
+      p_(i 1), p_(i 2), dots.h, p_(i j), dots.h;
+      dots.v, dots.v, dots.h, dots.v, dots.h
+    )$
+  )
 ]

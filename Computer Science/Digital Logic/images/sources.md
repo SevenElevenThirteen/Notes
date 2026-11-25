@@ -25,3 +25,4 @@
 | `GB-T/nor-gate-gb.svg` | 或非门 NOR | `≥1` + 输出端小圆圈 |
 | `GB-T/xor-gate-gb.svg` | 异或门 XOR | `=1` |
 | `GB-T/xnor-gate-gb.svg` | 同或门 XNOR | `=1` + 输出端小圆圈 |
+| `GB-T/tri-state-buffer-gb.svg` | 高电平使能三态缓冲器 | 自绘逻辑符号；使能端 `E`，输出为 `0`、`1` 或高阻态 `Z` |

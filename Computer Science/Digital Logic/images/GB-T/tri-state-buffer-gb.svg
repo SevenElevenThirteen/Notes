@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="120" viewBox="0 0 180 120" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>三态缓冲器（高电平使能）</title>
+  <path d="M 0,52 H 45 M 135,52 H 180 M 90,100 V 75"/>
+  <path d="M 45,25 V 79 L 135,52 Z"/>
+  <text x="56" y="45" font-family="sans-serif" font-size="15" fill="#000000" stroke="none">A</text>
+  <text x="142" y="45" font-family="sans-serif" font-size="15" fill="#000000" stroke="none">Y</text>
+  <text x="97" y="98" font-family="sans-serif" font-size="15" fill="#000000" stroke="none">E</text>
+</svg>
