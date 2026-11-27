@@ -1451,9 +1451,9 @@ $ (eta_n - n p)/sqrt(n p (1 - p)) arrow.r^(d) N(0, 1) $
     $ cases(tau_i = 1 + 1/2 tau_(i - 1) + 1/2 tau_(i + 1), tau_0 = tau_10 = 0) $
 ]
 
-== 定义
+// == 定义
 
-=== Markov Chain
+== Markov Chain
 
 有一列随机变量 ${X_n}$
 - #[
@@ -1471,7 +1471,7 @@ $ P{X_(n + m) = j | X_(t_1) = i_1, dots.c, X_(t_k) = i_k, X_m = i} = P{X_(n + m)
 
 另一种，记 $P{ast} := P{ast | "Now"}$，则前文指 $P{"Future" | "Past"} = P{"Future"}$
 
-=== Homogenienous Markov Chain
+== Homogeneous Markov Chain
 
 在 $m$ 时刻处于 $i$ 的条件下，在 $n + m$ 时刻转移到 $j$ 的概率，称转移概率，记为
 $ P_(i j) (m, n + m) := P{X_(n + m) = j | X_m = i} $
@@ -1493,13 +1493,12 @@ $ p_(i j) := p_(i j) (1) = P_(i j) (m, m + 1) $
 称一步转移概率。
 
 一步转移概率矩阵：
-$ P := mat(delim: #none,
-    , a_1 a_2;
-    vec(delim: #none ,a_1, a_2, dots.v), mat(p_(11), p_(12), dots.c;
-    p_(21), dots.down;
-    dots.v)
-) $
-
+// $ P := mat(delim: #none,
+//     , a_1 a_2;
+//     vec(delim: #none ,a_1, a_2, dots.v), mat(p_(11), p_(12), dots.c;
+//     p_(21), dots.down;
+//     dots.v)
+// ) $
 #align(center)[
   #grid(
     columns: 2,
@@ -1521,3 +1520,72 @@ $ P := mat(delim: #none,
     )$
   )
 ]
+
+- #[
+    若 ${X_n}$ 为齐次马氏链，则 $forall n, i, j$，有 $P{X_(n + m) = j | X_m = i}$ 与 $m$ 无关。 
+]
+
+C-K 方程：若 ${X_n}$ 为齐次马氏链，则 $forall k, m$，有
+$ P_(i j) (m + k) = sum_r P_(i r) (m) P_(r j) (k) $
+特别地，$bold(P)(n) = bold(P)^n$
+
+== 有限维分布
+
+==== 一维分布
+
+- 初始分布：$p_j (0)$
+- 绝对分布：$p_j (n)$
+
+$ bold(p)(n) = bold(p)(0) bold(upr(P))(n) $
+
+矩阵在右侧！在 $phi_(0 tilde 10)$ 的例子里，未来向现在转移，矩阵在左侧。
+
+==== $r$ 维分布
+
+任取 $r$ 个时刻 $n_1, dots.c, n_r$，考察随机向量 $(X_(n_1), dots.c, X_(n_r))$ 的分布。
+
+$P(bold(X)) = p_(i_1) (n_1) dot p_(i_1 i_2) (n_2 - n_1) dot dots.c dot p_(i_(r - 1) i_r) (n_r - n_(r - 1))$
+
+== 状态的分类
+
+若 $i$ 在有限时间内到达 $j$ 的概率非零，称可达，记为 $i -> j$
+
+若 $i -> j and j -> i$，则称互通，记为 $i <-> j$
+
+互通是一个等价关系，由此给出互通等价类。
+
+互通等价类性质：
+- #[
+    常返性：有限时间内能返回的概率为 1
+
+    另一种定义：$E (sum_n^(oo) [X_n = i]) = +oo$
+
+    #proof()[
+        记 $p_i$ 为有限时间返回的概率。恰 $k$ 次返回的概率为 $p^k (1 - p)$（齐时性保证每次 $p$ 不变），于是 $sum [X_n = i]$？ 服从几何分布 $"Ge"(1 - p)$，期望 $1/(1 - p)$
+    ]
+    // #divider()
+]
+
+- #[
+    返回时间期望存在性
+]
+- #[
+    周期性
+]
+
+#divider()
+
+正常返：返回时间期望 $< +oo$
+
+零常返：上述期望为 $+oo$，如一维随机游走。零常返只可能出现在无限状态空间的过程中。
+
+#divider()
+
+闭集：$C subset E$，且 $forall i in C, j in.not C$，有 $i to.not j$
+
+不可分/不可约：$E$ 自身是唯一的等价类
+
+首达时间：
+$ T_(i j) = cases(min{n: X_n = j, X_0 = 1} sp &, oo & "if the set is empty") $
+
+$T_(i j) = oo$ 表示无法到达，而 $union_n^(oo) (T_(i j) = n)$ 表示有限时间内可达。
