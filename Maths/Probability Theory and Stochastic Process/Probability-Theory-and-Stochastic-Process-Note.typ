@@ -1585,7 +1585,51 @@ $P(bold(X)) = p_(i_1) (n_1) dot p_(i_1 i_2) (n_2 - n_1) dot dots.c dot p_(i_(r -
 
 不可分/不可约：$E$ 自身是唯一的等价类
 
-首达时间：
+首达时间：Transient
 $ T_(i j) = cases(min{n: X_n = j, X_0 = 1} sp &, oo & "if the set is empty") $
 
 $T_(i j) = oo$ 表示无法到达，而 $union_n^(oo) (T_(i j) = n)$ 表示有限时间内可达。
+
+记 $mu_j := E[T_(j j)]$，即返回的期望时间。
+
+- 在 $f_(j j) = 1$ 的情况下，求 $mu$？
+
+#divider()
+
+$d = gcd{n: p_(i i)^((n)) > 0}$。若 $d > 1$，则称状态 $i$ 是周期的；否则 $d = 1$ 称非周期的。
+
+若 $i$ 是正常返的，并且是非周期的，则称是遍历的。
+
+#divider()
+
+判定
+- #[
+    $j$ 常返 $iff$ $sum_n^oo p_(j j)^((n)) = oo$
+]
+
+- #[
+    $j$ 常返 $iff$ $sum_n^oo p_(j j)^((n)) = 1/(1 - f_(j j))$
+]
+
+推论：$j$ 非常返，则 $lim_(n to oo) p_(j j)^((n)) = 0$
+
+#divider()
+
+todo
+
+$p times mu$：频率乘周期
+
+#divider()
+
+Th. 有限状态 Markov Chain 必存在常返态。
+
+#proof()[
+    若无常返态，不妨从 1 出发，则在某个时刻之后再也回不去 1。假设此时在 2，如法炮制，此后也回不去 1&2。最终所有状态均被排除，无处可去，显然是矛盾的。
+]
+
+Th. 有限状态 Markov Chain 的常返态均为正常返。
+
+== 平稳分布
+
+考虑一个分布 $pi$。
+$ pi = pi P $

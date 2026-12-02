@@ -2277,240 +2277,246 @@
 
     \chapter{级数}
     \section{常数项级数}
-        \subsection{定义}
+        \subsection{定义与基本性质}
+        数列 $\{a_n\}$ 的级数记为 $\sum_{n=1}^{\infty}a_n$。部分和
+        $S_N := \sum_{n=1}^{N}a_n$。若 $\lim_{N\to\infty}S_N=S$ 为有限值，则称级数收敛于 $S$，记 $\sum a_n=S$；否则发散。\\
+        余项 $R_N := S-S_N=\sum_{n=N+1}^{\infty}a_n$，仅在级数已知收敛时定义。
 
-        \subsection{性质}
+        收敛的 Cauchy 准则：$\sum a_n$ 收敛，当且仅当
+        $$\forall\eps>0,\ \exists N,\ \forall q\geqslant p>N,\quad
+        \left|\sum_{n=p}^{q}a_n\right|<\eps.$$
+        证明：部分和列 $\{S_N\}$ 是 Cauchy 列，当且仅当对任意 $q\geqslant p$，$|S_q-S_{p-1}|<\eps$；由实数完备性，Cauchy 列收敛。
+
+        收敛级数必有 $\lim a_n=0$。证明：$a_n=S_n-S_{n-1}$，对收敛的部分和取极限。逆命题不成立，如调和级数。
+
+        收敛级数的有限项可任意增删而不改变敛散性；有限个收敛级数可逐项相加、数乘，且和满足
+        $$\sum(\lambda a_n+\mu b_n)=\lambda\sum a_n+\mu\sum b_n.$$
+        证明：部分和作相同的线性组合并取极限。
+
+        分组求和：若 $\sum a_n$ 收敛，将相邻有限项分组所得级数仍收敛且和不变。证明：分组部分和是原部分和的子列。反之一般不成立，例如 $1-1+1-1+\cdots$ 每两项一组得零，但原级数不收敛。
 
         \subsection{正项级数}
+        若 $a_n\geqslant0$，则部分和 $S_N$ 单调不减，故
+        $$\sum a_n\text{ 收敛}\iff \{S_N\}\text{ 有上界}.$$
+        证明：单调有界准则；反向由收敛数列有界。
+
+        比较准则：设 $a_n,b_n\geqslant0$，且 $n$ 充分大时 $a_n\leqslant Cb_n$（$C\geqslant0$）。若 $\sum b_n$ 收敛，则 $\sum a_n$ 收敛。若 $a_n\geqslant Cb_n$（$C>0$）且 $\sum b_n$ 发散，则 $\sum a_n$ 发散。\\
+        证明：对不等式求有限和；收敛时部分和被统一上界控制，发散时部分和下界趋于无穷。
+
+        极限比较：若 $a_n,b_n>0$ 且 $\lim a_n/b_n=\lambda$，则：\\
+        a. $0<\lambda<+\infty$：两级数同敛散；\\
+        b. $\lambda=0$：$\sum b_n$ 收敛蕴涵 $\sum a_n$ 收敛；\\
+        c. $\lambda=+\infty$：$\sum b_n$ 发散蕴涵 $\sum a_n$ 发散。\\
+        证明：分别取 $n$ 充分大，使 $a_n/b_n$ 落在 $\lambda$ 的正的有限上下界之间，或小于 $1$，或大于 $1$，再用比较准则。等价替换 $a_n\sim b_n$ 是第一种情形。
+
         \subsubsection{常用级数}
-        \begin{itemize}
-            \item $p$ 级数及衍生：$\sum \dfrac{1}{n^p}$，$\sum \dfrac{1}{n (\ln n)^p}$，$\sum \dfrac{1}{n \ln n (\ln \ln n)^p}$ \\
-                a. $p > 1$：收敛；\\
-                b. $p \leqslant 1$：发散。
-            \item 等比级数：$\sum aq^n$ \\
-                a. $|q| < 1$：收敛于 $\frac{a}{1 - q}$；\\
-                b. $|q| \geqslant 1$：发散。
-            \item 调和级数：$\sum \frac{1}{n}$ 发散。
-        \end{itemize}
+        等比级数（$n\geqslant0$）：
+        $$\sum_{n=0}^{\infty}aq^n=
+        \begin{cases}\dfrac{a}{1-q},&|q|<1,\\
+        \text{发散},&|q|\geqslant1\text{ 且 }a\neq0.
+        \end{cases}$$
+        证明：$S_N=a(1-q^{N+1})/(1-q)$（$q\neq1$）；$|q|<1$ 时令 $N\to\infty$。若 $|q|\geqslant1$，通项不趋于零。$a=0$ 时级数恒为零。
 
-        \subsubsection{比较准则}
-        对正项级数 $\sum a$ 和 $\sum b$，用 $b$ 判断 $a$。
-        
-        普通形式：若存在常数 $\lambda$ 和 $N > 0$，使得 $\forall n > N$ \\
-        a. $a_n \leqslant \lambda b_n$（$\lambda \geqslant 0$），若 $\sum b$ 收敛则 $\sum a$ 收敛；\\
-        b. $a_n \geqslant \lambda b_n$（$\lambda > 0$），若 $\sum b$ 发散则 $\sum a$ 发散。
+        $p$ 级数：$\sum_{n=1}^{\infty}1/n^p$ 当且仅当 $p>1$ 收敛。证明：$f(x)=x^{-p}$ 在 $[1,\infty)$ 单调，且
+        $$\int_1^A x^{-p}\dif x=
+        \begin{cases}(A^{1-p}-1)/(1-p),&p\neq1,\\ \ln A,&p=1.\end{cases}$$
+        对 $p>0$ 用积分准则即得；$p\leqslant0$ 时通项不趋于零。
 
-        极限形式：若存在极限
-        $$\lim_{n \to \infty} \frac{a_n}{b_n} = \lambda \quad \lambda \in [0, +\infty) \cup \{+\infty\}$$
-        有：\\
-        a. $0 < \lambda < +\infty$，则 $\sum a$ 与 $\sum b$ 敛散性相同；\\
-        b. $\lambda = 0$（$a_n << b_n$），若 $\sum b$ 收敛则 $\sum a$ 收敛；\\
-        c. $\lambda = +\infty$（$a_n >> b_n$），若 $\sum b$ 发散则 $\sum a$ 发散。
+        调和级数发散也可由分组直接看出：
+        $$1+\frac12+\left(\frac13+\frac14\right)+\cdots+
+        \left(\frac1{2^{k-1}+1}+\cdots+\frac1{2^k}\right)
+        \geqslant 1+\frac12+\frac12+\cdots+\frac12.$$
+        每一括号有 $2^{j-1}$ 项，且每项不小于 $1/2^j$，故部分和无界。
 
-        也可在 $n \to \infty$ 时对 $a$ 做等价无穷大/小替换，本质仍是比较准则，但没有显式写出 $b$。
+        对 $n\geqslant3$，$\sum 1/[n(\ln n)^p]$ 当且仅当 $p>1$ 收敛；对 $n\geqslant3$，$\sum 1/[n\ln n(\ln\ln n)^p]$ 亦当且仅当 $p>1$ 收敛。证明：积分准则并依次作换元 $u=\ln x$、$v=\ln\ln x$，归结为 $\int u^{-p}\dif u$。
 
-        取等比级数 $\sum aq^n$ 作为 $\sum b$，可以导出下列两个准则。二者的优点是基于 $\{a_n\}$ 自身判断，而不用显式给出 $\sum b$。唯一不足是极限形式下 $\lambda = 1$ {\heiti 不能做出任何判断}。
+        \subsubsection{Cauchy 检根法与 D'Alembert 检比法}
+        检根法：设 $a_n\geqslant0$。若存在 $q<1$ 使 $n$ 充分大时 $\sqrt[n]{a_n}\leqslant q$，则 $\sum a_n$ 收敛；若有无穷多个 $n$ 满足 $\sqrt[n]{a_n}\geqslant1$，则发散。\\
+        证明：前者有 $a_n\leqslant q^n$，后者使 $a_n\not\to0$。因此若 $\lim\sqrt[n]{a_n}=\lambda$，$\lambda<1$ 收敛，$\lambda>1$ 发散；$\lambda=1$ 无结论。
 
-        \subsubsection{Cauchy 检根法}
-        普通形式：\\
-        a. 若存在 $N > 0$，使得 $\forall n > N, \, \sqrt[n]{a_n} < 1$，则 $\sum a$ 收敛；\\
-        b. 若存在无穷多个 $n$ 满足 $\sqrt[n]{a_n} \geqslant 1$，则 $\sum a$ 发散。
-
-        极限形式：若存在极限
-        $$\lim_{n \to \infty} \sqrt[n]{a_n} = \lambda$$
-        有：\\
-        a. 若 $\lambda < 1$，则 $\sum a$ 收敛；\\
-        b. 若 $\lambda > 1$，则 $\sum a$ 发散。
-
-        \subsubsection{D'Alembert 检比法}
-        此处限制 $a_n > 0$ 为严格正项级数。
-
-        普通形式：\\
-        a. 若存在 $N > 0$，使得 $\forall n > N, \; \dfrac{a_{n + 1}}{a_n} < 1$，则 $\sum a$ 收敛；\\
-        b. 若存在 $N > 0$，使得 $\forall n > N, \; \dfrac{a_{n + 1}}{a_n} \geqslant 1$，则 $\sum a$ 发散。
-
-        极限形式：若存在极限
-        $$\lim_{n \to \infty} \frac{a_{n + 1}}{a_n} = \lambda$$
-        有：\\
-        a. 若 $\lambda < 1$，则 $\sum a$ 收敛；\\
-        b. 若 $\lambda > 1$，则 $\sum a$ 发散。
+        检比法：设 $a_n>0$。若存在 $q<1$ 使 $n$ 充分大时 $a_{n+1}/a_n\leqslant q$，则收敛；若存在 $N$ 使 $n\geqslant N$ 时 $a_{n+1}/a_n\geqslant1$，则发散。\\
+        证明：前者递推得 $a_{N+k}\leqslant a_Nq^k$，由等比级数比较；后者各项不小于 $a_N>0$，通项不趋于零。因此若比值极限为 $\lambda<1$ 则收敛，$\lambda>1$ 则发散；$\lambda=1$ 无结论。仅有比值最终小于 $1$ 不足以推出收敛。
 
         \subsubsection{积分准则}
-        源自几何直观。
+        若 $f$ 在 $[1,\infty)$ 非负、单调递减且 $a_n=f(n)$，则
+        $$\sum_{n=1}^{\infty}a_n\text{ 与 }\int_1^\infty f(x)\dif x\text{ 同敛散}.$$
+        证明：对每个整数 $n$，由单调性
+        $$f(n+1)\leqslant\int_n^{n+1}f(x)\dif x\leqslant f(n).$$
+        对 $n=1,\ldots,N$ 求和，积分的部分值与级数部分和仅相差首尾有限项；令 $N\to\infty$ 即得。
 
-        若存在函数 $f(x)$ 在 $[1, +\infty)$ 上非负且单调递减，满足 $\forall n, \; a_n = f(n)$（显然蕴涵 $\{a_n\}$ 单调递减），则正项级数 $\sum a$ 与广义积分
-        $$\int_{1}^{+\infty} f(x)\sdif x$$
-        敛散性相同。
+        \subsection{交错级数与任意项级数}
+        Leibniz 准则：若 $a_n\geqslant0$ 单调递减且 $a_n\to0$，则 $\sum_{n=0}^{\infty}(-1)^na_n$ 收敛，且
+        $$0\leqslant S\leqslant a_0,\qquad |S-S_N|\leqslant a_{N+1}.$$
+        证明：偶数部分和 $S_{2m}$ 单调不减，奇数部分和 $S_{2m+1}$ 单调不增，且 $S_{2m}-S_{2m+1}=a_{2m+1}\to0$。两列夹住同一极限 $S$。从 $S_N$ 到 $S$ 的余项符号与首项相同，且绝对值不超过首项 $a_{N+1}$。
 
-        \subsection{交错级数}
-        形如 $\sum (-1)^n a_n$，其中 $\forall n, \; a_n > 0$。
+        绝对收敛：$\sum|a_n|$ 收敛。条件收敛：$\sum a_n$ 收敛但 $\sum|a_n|$ 发散。绝对收敛必收敛。\\
+        证明：由 Cauchy 准则，
+        $$\left|\sum_{n=p}^{q}a_n\right|\leqslant\sum_{n=p}^{q}|a_n|,$$
+        右侧可任意小，故原级数收敛。
 
-        \subsubsection{Leibniz 准则}
-        若 $\{a_n\}$ 但单调递减，且 $\lim_{n \to \infty} a_n = 0$，则交错级数 $\sum (-1)^n a_n$ 收敛。
+        绝对收敛级数可任意重排而不改变和。证明：设和为 $S$。给定 $\eps>0$，取 $N$ 使 $\sum_{n>N}|a_n|<\eps$；任何足够长的重排部分和都已包含前 $N$ 个原项，其余所含项的绝对值总和小于 $\eps$，故与 $S$ 的距离小于 $2\eps$。因此重排收敛且和为 $S$。条件收敛级数不可任意换序：交错调和级数原和为 $\ln2$；将其重排为
+        $$\sum_{k=1}^{\infty}\left(\frac1{2k-1}-\frac1{4k-2}-\frac1{4k}\right)
+        =\frac12\sum_{k=1}^{\infty}\left(\frac1{2k-1}-\frac1{2k}\right)
+        =\frac12\ln2,$$
+        每一项原级数均恰用一次，重排后和已改变。
 
-        进一步地，$S \leqslant a_0$，部分和 $S_n$ 满足 $|S - S_n| \leqslant a_{n + 1}$
+        Dirichlet 判别法：若 $A_N=\sum_{n=1}^N a_n$ 有界，且 $b_n\geqslant0$ 单调递减并趋于零，则 $\sum a_nb_n$ 收敛。\\
+        证明（Abel 分部求和）：令 $A_0=0$，则
+        $$\sum_{n=p}^{q}a_nb_n=A_qb_q-A_{p-1}b_p+
+        \sum_{n=p}^{q-1}A_n(b_n-b_{n+1}).$$
+        若 $|A_n|\leqslant M$，右侧绝对值不超过
+        $M(b_q+b_p)+M(b_p-b_q)\leqslant2Mb_p$，由 $b_p\to0$ 和 Cauchy 准则即得。
+        推论：$\sum(-1)^nb_n$ 为 Leibniz 准则；$\sum\sin(nx)/n$ 在 $x\notin2\pi\mathbb Z$ 时收敛，因为几何和给出 $\sum_{n=1}^N e^{inx}$ 有界。
 
-        \subsection{任意项级数}
-        绝对收敛
-
-        条件收敛
+        Abel 判别法：若 $\sum a_n$ 收敛，且 $b_n$ 单调、有界，则 $\sum a_nb_n$ 收敛。证明：设 $b_n\to b$，写成 $a_nb_n=ba_n+a_n(b_n-b)$。第一项级数收敛；第二项中 $|b_n-b|$ 单调趋零，至多差一个固定符号，由 Dirichlet 判别法收敛。
 
     \section{函数项级数}
-        \subsection{定义}
+        \subsection{逐点收敛与一致收敛}
+        给定函数列 $\{u_n(x)\}$，其级数的部分和 $S_N(x)=\sum_{n=1}^N u_n(x)$。若对每个 $x\in E$，数列 $S_N(x)$ 收敛，称级数在 $E$ 上逐点收敛，极限函数为 $S(x)$。
 
-        \subsection{一致收敛}
+        一致收敛：对任意 $\eps>0$，存在同一个 $N$，使得 $\forall n>N,\forall x\in E$，
+        $|S_n(x)-S(x)|<\eps$。等价地，$\sup_{x\in E}|S_n(x)-S(x)|\to0$。
+
+        一致 Cauchy 准则：级数在 $E$ 上一致收敛，当且仅当
+        $$\forall\eps>0,\ \exists N,\ \forall q\geqslant p>N,\forall x\in E,\quad
+        \left|\sum_{n=p}^{q}u_n(x)\right|<\eps.$$
+        证明：对每个固定 $x$ 用实数的 Cauchy 准则；若上述 $N$ 与 $x$ 无关，取 $q\to\infty$ 即得一致收敛；反向由一致极限的误差估计和三角不等式。
+
+        一致收敛必一致有界（若各 $S_N$ 有界）：取误差小于 $1$，则 $|S(x)|\leqslant |S_N(x)|+1$。一致收敛不蕴涵绝对收敛：取常数函数 $u_n(x)=(-1)^{n+1}/n$，其级数由 Leibniz 准则一致收敛（与 $x$ 无关），但绝对值级数为发散的调和级数。
+
+        Weierstrass 判别法（$M$ 判别法）：若 $|u_n(x)|\leqslant M_n$ 对一切 $x\in E$ 成立，且 $\sum M_n$ 收敛，则 $\sum u_n(x)$ 在 $E$ 上一致绝对收敛。证明：对任意 $q\geqslant p$，
+        $$\sup_{x\in E}\left|\sum_{n=p}^q u_n(x)\right|
+        \leqslant\sum_{n=p}^qM_n,$$
+        右侧由数项级数的 Cauchy 准则可任意小。
+
+        \subsection{一致收敛的性质}
+        连续性：若 $u_n$ 在 $E$ 上连续且级数一致收敛于 $S$，则 $S$ 连续。证明：在 $x_0$ 附近取 $N$ 使 $|S-S_N|<\eps/3$ 一致成立；有限和 $S_N$ 在 $x_0$ 连续，故 $x$ 充分接近 $x_0$ 时 $|S_N(x)-S_N(x_0)|<\eps/3$。三角不等式给出 $|S(x)-S(x_0)|<\eps$。
+
+        逐项积分：若 $u_n$ 在 $[a,b]$ 连续且部分和一致收敛于 $S$，则
+        $$\int_a^b S(x)\dif x=\sum_{n=1}^{\infty}\int_a^b u_n(x)\dif x.$$
+        证明：$\left|\int_a^b(S-S_N)\dif x\right|\leqslant(b-a)\sup|S-S_N|\to0$，再用有限和的积分线性性。
+
+        逐项求导：若 $u_n\in C^1[a,b]$，级数 $\sum u_n'(x)$ 一致收敛，且在某点 $x_0$ 级数 $\sum u_n(x_0)$ 收敛，则 $\sum u_n(x)$ 在 $[a,b]$ 一致收敛于可微函数 $S$，且
+        $$S'(x)=\sum_{n=1}^{\infty}u_n'(x).$$
+        证明：令 $S_N=\sum_{n=1}^Nu_n$，由中值定理
+        $|S_N(x)-S_M(x)|\leqslant|S_N(x_0)-S_M(x_0)|+(b-a)\sup|S_N'-S_M'|$，
+        故 $S_N$ 一致收敛于 $S$。再由 Newton--Leibniz，
+        $S_N(x)-S_N(x_0)=\int_{x_0}^xS_N'(t)\dif t$；令 $N\to\infty$，使用逐项积分结论可得 $S(x)-S(x_0)=\int_{x_0}^x\sum u_n'(t)\dif t$，于是求导即得。
 
     \section{幂级数}
         \subsection{收敛半径}
-        对 $\forall a_n \neq 0$，有
-        $$R = \lim_{n \to \infty} \frac{1}{\sqrt[n]{|a_{n}|}} = \lim_{n \to \infty} \left|\frac{a_n}{a_{n + 1}}\right|$$
+        幂级数 $\sum_{n=0}^{\infty}a_n(x-x_0)^n$ 的收敛半径定义为
+        $$R:=\frac{1}{\limsup_{n\to\infty}\sqrt[n]{|a_n|}},$$
+        约定 $1/0=+\infty,\ 1/(+\infty)=0$。Cauchy--Hadamard 公式：$|x-x_0|<R$ 时绝对收敛；$|x-x_0|>R$ 时发散；端点需另行判断。\\
+        证明：令 $r=|x-x_0|$，通项绝对值的 $n$ 次根上极限为 $r/R$。小于 $1$ 时由根值判别法收敛；大于 $1$ 时通项不趋于零。边界等于 $1$ 时该判别法不作判断。
 
-        $R = 0$ 退化为单点 $\{x_0\}$，$R = +\infty$ 为 $\field{R}$。$0 < R < +\infty$ 时，区间端点的敛散性未知，需另行验证。
+        若极限存在，则可写
+        $$R=\lim_{n\to\infty}\frac{1}{\sqrt[n]{|a_n|}}.$$
+        若 $a_n\neq0$ 且 $\lim|a_{n+1}/a_n|=L$，则 $R=1/L$（包括 $L=0,+\infty$）。证明：相邻系数比值判别直接应用于 $|a_n(x-x_0)^n|$。系数有零项时优先使用上极限公式。
 
-        若端点为奇点，则{\heiti 必然不在收敛域}内。但非奇点未必收敛，如 $\frac{1}{1 + x}$ 在 $x = 1$ 发散。在复平面上，收敛半径由最近的奇点决定，这同样会限制 $\field{R}$ 上的收敛半径。
+        $R=0$ 时仅中心点收敛；$R=+\infty$ 时处处收敛。若 $0<R<+\infty$，实数收敛域至少包含 $(x_0-R,x_0+R)$，至多包含其闭包；端点敛散性不由半径决定。
 
-        \subsection{性质}
-        \subsubsection{内闭一致收敛性}
+        \subsection{基本性质}
+        内闭一致收敛：对任意 $r<R$，幂级数在 $|x-x_0|\leqslant r$ 上一致绝对收敛。证明：选 $r<\rho<R$，由幂级数在 $\rho$ 处收敛，数列 $|a_n|\rho^n$ 有界，设不超过 $M$。于是
+        $|a_n(x-x_0)^n|\leqslant M(r/\rho)^n$，由 $M$ 判别法得结论。
 
-        \subsubsection{加减与乘法}
+        因此幂级数和在收敛区间内部连续；证明即一致收敛连续性定理。两个同中心幂级数可在共同收敛区间内逐项加减；乘积满足 Cauchy 乘积公式
+        $$\left(\sum a_nx^n\right)\left(\sum b_nx^n\right)
+        =\sum_{n=0}^{\infty}\left(\sum_{k=0}^{n}a_kb_{n-k}\right)x^n.$$
+        证明：任取严格位于共同收敛半径内的紧区间，两个级数均一致绝对收敛；有限乘积展开后按总次数分组，绝对收敛保证重排合法，再令部分和趋于极限。
 
-        \subsubsection{求导与积分}
-        $\sum a_n x^n$ 与其逐项导数 $\sum n a_n x^{n - 1}$ 有相同的收敛半径 $R$。（但收敛域可以不同，端点需验证。）
+        逐项求导与积分：
+        $$\left(\sum_{n=0}^{\infty}a_n(x-x_0)^n\right)'
+        =\sum_{n=1}^{\infty}na_n(x-x_0)^{n-1},\qquad
+        \int\sum_{n=0}^{\infty}a_n(x-x_0)^n\dif x
+        =C+\sum_{n=0}^{\infty}\frac{a_n}{n+1}(x-x_0)^{n+1}.$$
+        两个新级数的收敛半径仍为 $R$：其系数分别乘以 $n$ 或除以 $n+1$，而 $\sqrt[n]{n}\to1$。在任意 $r<R$ 上原级数及导数级数均一致收敛（导数用 $r<\rho<R$ 估计并比较 $\sum n(r/\rho)^n$），由一致收敛逐项求导定理即得；积分由一致收敛逐项积分定理得。端点仍需分别检验。
 
-        $\sum a_n x^n$ 有任意阶导数，并且导数可通过逐项求导获得。
+        唯一性：若幂级数在某邻域内恒为零，则所有系数均为零。证明：令 $x=x_0$ 得 $a_0=0$；除以 $x-x_0$ 后令 $x\to x_0$ 得 $a_1=0$；反复应用，或逐次求导并在中心代入，得 $a_n=0$。因此幂级数展开若存在则唯一，且 $a_n=f^{(n)}(x_0)/n!$。
 
-        推论：有任意次积分，并且也可通过逐项积分获得。收敛半径不变，只需验证端点。
+        \subsection{常见展开及证明}
+        几何级数在 $|x|<1$：
+        $$\frac1{1-x}=\sum_{n=0}^{\infty}x^n.$$
+        证明：有限和恒等式 $1+x+\cdots+x^N=(1-x^{N+1})/(1-x)$，令 $N\to\infty$。
 
-        \subsection{幂级数展开}
-        \begin{longtable}[h]{c | c c l}
-            \colalign{c}{收敛域} & & & \colalign{l}{展开式} \\
-            \midrule
+        由几何级数逐项积分，并用幂级数内闭一致收敛保证可逐项积分：
+        $$\ln(1+x)=\sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^n}{n},\quad |x|<1.$$
+        端点 $x=1$ 时由 Leibniz 准则收敛，且和为 $\ln2$：将有限几何和积分，余项为 $\int_0^1(-t)^N/(1+t)\dif t$，绝对值不超过 $1/(N+1)$；令 $N\to\infty$，即得 $\int_0^1(1+t)^{-1}\dif t=\ln2$。$x=-1$ 时为 $-\sum1/n$，发散。故实收敛域为 $(-1,1]$。将 $x$ 换成 $-x$ 得
+        $$\ln(1-x)=-\sum_{n=1}^{\infty}\frac{x^n}{n},\quad x\in[-1,1).$$
+        $x=-1$ 端点由上式级数为 $-\sum(-1)^n/n$ 收敛且和为 $\ln2$；$x=1$ 发散，故收敛域为 $[-1,1)$。
 
-            $(-\infty, +\infty)$ & $\exp(x)$ & $=$ & 
-            {\large $\sum\limits_{n = 0}^{\infty} \dfrac{x^n}{n!}$} \\
-            $R = +\infty$ & & $=$ &
-            {\large $1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \dfrac{x^4}{4!} + \cdots$} \\
-            
-            \addlinespace
-            \addlinespace
+        二项式级数（$\alpha\in\mathbb R$）：
+        $$ (1+x)^\alpha=\sum_{n=0}^{\infty}\binom{\alpha}{n}x^n,\quad |x|<1,\qquad
+        \binom{\alpha}{n}:=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}.$$
+        证明：若系数不最终为零，相邻项比值给出收敛半径 $1$。在 $|x|<1$ 内逐项求导，记和为 $F$；系数递推关系给出 $(1+x)F'(x)=\alpha F(x)$，且 $F(0)=1$。解一阶方程得 $F(x)=(1+x)^\alpha$。若 $\alpha$ 为非负整数，级数有限，等式即为二项式定理。
 
-            $(-1, 1 \textcolor{red}{]}$ & $\ln(1 + x)$ & $=$ &
-            {\large $\sum\limits_{n = \textcolor{red}{1}}^{\infty} (-1)^{n + 1} \dfrac{x^n}{n}$} \\
-            $R = 1$ & & $=$ &
-            {\large $x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dfrac{x^4}{4} + \cdots$} \\
+        端点收敛性（非多项式情形）：由
+        $|\binom{\alpha}{n}|=\prod_{k=1}^{n}|1-(\alpha+1)/k|$，取对数并用
+        $\ln(1+u)=u+O(u^2)$ 得 $|\binom{\alpha}{n}|\asymp n^{-\alpha-1}$。当 $-1<\alpha<0$ 时，$|\binom{\alpha}{n}|$ 递减趋零，且 $\binom{\alpha}{n}$ 符号为 $(-1)^n$；故 $x=1$ 处由 Leibniz 收敛，而 $x=-1$ 处各项同号且与 $n^{-\alpha-1}$ 同阶，发散。当 $\alpha>0$ 时端点绝对收敛（若为非负整数则级数有限）；当 $\alpha\leqslant-1$ 时端点通项不趋于零。故收敛域为：$\alpha\leqslant-1$ 时 $(-1,1)$；$-1<\alpha<0$ 时 $(-1,1]$；$\alpha\geqslant0$ 时 $[-1,1]$。其中 $\alpha=0$ 为常数多项式。
 
-            \addlinespace
-            \addlinespace
+        指数、正弦、余弦级数：
+        $$e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\quad
+        \sin x=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{(2n+1)!},\quad
+        \cos x=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n}}{(2n)!}.$$
+        证明：Taylor 公式的 Lagrange 余项分别由 $e^\xi x^{n+1}/(n+1)!$、$|x|^{n+1}/(n+1)!$ 控制；固定 $x$ 时均趋于零。收敛半径亦由检比法得 $+\infty$。
 
-            $\textcolor{red}{[}-1, 1)$ & $\ln(1 - x)$ & $=$ &
-            {\large $\textcolor{red}{-}\sum\limits_{n = \textcolor{red}{1}}^{\infty} \dfrac{x^n}{n}$} \\
-            $R = 1$ & & $=$ &
-            {\large $- x - \dfrac{x^2}{2} - \dfrac{x^3}{3} - \dfrac{x^4}{4} - \cdots$} \\
-            
-            \addlinespace
-            \midrule
-            \addlinespace
+        由 $(1-x^2)^{-1/2}$ 的二项式展开逐项积分得
+        $$\arcsin x=\sum_{n=0}^{\infty}\frac{(2n-1)!!}{(2n)!!}\frac{x^{2n+1}}{2n+1},\quad |x|<1.$$
+        证明：$\frac{\dif}{\dif x}\arcsin x=(1-x^2)^{-1/2}$，且两边在 $0$ 处均为零。记 $c_n=(2n-1)!!/(2n)!!=\prod_{k=1}^n(1-\frac1{2k})$，则 $\ln c_n\leqslant-\frac12\sum_{k=1}^n1/k\leqslant-\frac12\ln(n+1)$，故 $c_n\leqslant(n+1)^{-1/2}$，端点通项不超过 $C(n+1)^{-3/2}$，绝对收敛。由 $M$ 判别法在 $[-1,1]$ 一致收敛；与 $\arcsin x$ 在内部相等，取端点极限即得端点等式。因此 $\arcsin$ 的收敛域为 $[-1,1]$，并有 $\arccos x=\pi/2-\arcsin x$。
 
-            $(-\infty, +\infty)$ & $\sin(x)$ & $=$ & 
-            {\large $\sum\limits_{n = 0}^{\infty} (-1)^n\dfrac{x^{2n + 1}}{(2n + 1)!}$} \\
-            $R = +\infty$ & & $=$ &
-            {\large $x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \dfrac{x^7}{7!} + \cdots$} \\
-            
-            \addlinespace
-            \addlinespace
-
-            $(-\infty, +\infty)$ & $\cos(x)$ & $=$ & 
-            {\large $\sum\limits_{n = 0}^{\infty} (-1)^n\dfrac{x^{2n}}{(2n)!}$} \\
-            $R = +\infty$ & & $=$ &
-            {\large $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dfrac{x^6}{6!} + \cdots$} \\
-            
-            \addlinespace
-            \midrule
-            \addlinespace
-
-            $\textcolor{red}{[} -1, 1 \textcolor{red}{]}$ & $\arcsin(x)$ & $=$ &
-            {\large $\sum\limits_{n = 0}^{\infty} \dfrac{(2n - 1)!!}{(2n)!!} \cdot \dfrac{x^{2n + 1}}{2n + 1}$} \\
-            $R = 1$ & & $=$ &
-            {\large $x + \dfrac{1}{2} \cdot \dfrac{x^3}{3} + \dfrac{1 \times 3}{2 \times 4} \cdot \dfrac{x^5}{5} + \cdots$} \\
-
-            \addlinespace
-            \addlinespace
-
-            $\textcolor{red}{[} -1, 1 \textcolor{red}{]}$ & $\arccos(x)$ & $=$ &
-            {\large $\dfrac{\pi}{2} - \arcsin(x)$} \\
-            $R = 1$ & & $=$ &
-            {\large $\dfrac{\pi}{2} - \left(x + \dfrac{1}{2} \cdot \dfrac{x^3}{3} + \dfrac{1 \times 3}{2 \times 4} \cdot \dfrac{x^5}{5} + \cdots\right)$} \\
-
-            \addlinespace
-            \addlinespace
-
-            $\textcolor{red}{[} -1, 1 \textcolor{red}{]}$ & $\arctan(x)$ & $=$ &
-            {\large $\sum\limits_{n = 0}^{\infty} (-1)^n \dfrac{x^{2n + 1}}{2n + 1}$} \\
-            $R = 1$ & & $=$ &
-            {\large $x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \dfrac{x^7}{7} + \cdots$} \\
-
-            \addlinespace
-            \addlinespace
-
-            $\textcolor{red}{[} -1, 1 \textcolor{red}{]}$ & $\text{arccot}(x)$ & $=$ &
-            {\large $\dfrac{\pi}{2} - \arctan(x)$} \\
-            $R = 1$ & & $=$ &
-            {\large $\dfrac{\pi}{2} - \left(x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \dfrac{x^7}{7} + \cdots\right)$} \\
-
-            \addlinespace
-            \midrule
-            \addlinespace
-
-            $(-1, 1)$ & $(1 + x)^\alpha$ & $=$ &
-            {\large $\sum\limits_{n = 0}^{\infty} \dbinom{\alpha}{n} x^n$} \\
-            $R = 1$ & & $=$ &
-            {\large $1 + \alpha x + \dfrac{\alpha(\alpha - 1)}{2!} x^2 + \dfrac{\alpha(\alpha - 1)(\alpha - 2)}{3!} x^3 + \cdots$} \\
-            & & &
-            {\large $\begin{cases}
-            (-1, 1) & \alpha \leqslant -1 \\
-            (-1, 1] & -1 < \alpha < 0 \\
-            [-1, 1] & \alpha > 0
-            \end{cases}$} \\
-
-            \addlinespace
-            \addlinespace
-
-            $(-1, 1)$ & $\dfrac{1}{1 + x}$ & $=$ &
-            {\large $\sum\limits_{n = 0}^{\infty} (-1)^n x^n$} \\
-            $R = 1$ & & $=$ &
-            {\large $1 - x + x^2 - x^3 + \cdots$} \\
-            
-            \addlinespace
-            \addlinespace
-
-            $(-1, 1)$ & $\dfrac{1}{1 - x}$ & $=$ &
-            {\large $\sum\limits_{n = 0}^{\infty}  x^n$} \\
-            $R = 1$ & & $=$ &
-            {\large $1 + x + x^2 + x^3 + \cdots$} \\
-        \end{longtable}
+        由 $\frac{\dif}{\dif x}\arctan x=(1+x^2)^{-1}$，几何级数逐项积分得
+        $$\arctan x=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1},\quad |x|<1.$$
+        在 $x=\pm1$ 用 Leibniz 准则收敛。为求 $x=1$ 处的和，对有限几何和积分：
+        $$\int_0^1\frac{1-(-t^2)^{N+1}}{1+t^2}\dif t
+        =\sum_{n=0}^{N}\frac{(-1)^n}{2n+1},$$
+        左侧与 $\int_0^1(1+t^2)^{-1}\dif t=\pi/4$ 之差不超过 $1/(2N+3)$；$x=-1$ 由奇性得 $-\pi/4$。故收敛域为 $[-1,1]$，且 $\mathrm{arccot}\,x=\pi/2-\arctan x$。
 
     \section{傅里叶级数}
-        \subsection{正交函数系}
-        定义内积：
-        $$(f, g) := C \int_{a}^{b} f(x) g(x) \sdif x$$
-        其中 $C > 0$ 为一常数。
+        \subsection{正交函数系与系数}
+        在 $[-\pi,\pi]$ 定义内积
+        $$(f,g):=\frac1\pi\int_{-\pi}^{\pi}f(x)g(x)\dif x.$$
+        由积化和差公式及 $\int_{-\pi}^{\pi}\sin(kx)\dif x
+        =\int_{-\pi}^{\pi}\cos(kx)\dif x=0$（$k$ 为非零整数），可得
+        $$(\cos nx,\cos mx)=(\sin nx,\sin mx)=0\ (n\neq m),\quad
+        (\cos nx,\sin mx)=0,$$
+        且 $(\cos nx,\cos nx)=(\sin nx,\sin nx)=1$（$n,m\geqslant1$），$(1,1)=2$。这些等式即三角函数系的正交性；每一项均由积化和差后积分直接验证。
 
-        取 $[a, b] = [-\pi, \pi]$，$C = \frac{1}{\pi}$，有：\\
-        a. $\forall n, m \in \field{N}^+, \; n \neq m$，$(\cos nx, \cos mx) = (\cos nx, \sin mx) = (\sin nx, \cos mx) = 0$ \\
-        b. $(\cos nx, \cos nx) = (\sin nx, \sin nx) = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}) = 1$
+        设 $f$ 为 $2\pi$ 周期可积函数。若级数一致收敛于 $f$，并且可表示为
+        $$f(x)\sim \frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx),$$
+        两侧分别与 $1,\cos mx,\sin mx$ 取内积；一致收敛保证可将积分与极限交换，正交性遂给出 Fourier 系数
+        $$a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\dif x\quad(n\geqslant0),\qquad
+        b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\dif x\quad(n\geqslant1).$$
+        一般将右侧积分定义为 $f$ 的 Fourier 系数；系数定义本身不保证级数收敛到 $f$，需另用收敛定理。
 
-    $$\begin{cases}
-        a_n = &\frac{1}{l} \int_{x_0 - l}^{x_0 + l} f(x) \cos \frac{n \pi x}{l} \sdif x \quad (n \geqslant 0) \\
-        b_n = &\frac{1}{l} \int_{x_0 - l}^{x_0 + l} f(x) \sin \frac{n \pi x}{l} \sdif x \quad (n \geqslant 1) 
-    \end{cases}$$
-    一般地，$a_0$ 需单独计算，以避免除 0。
+        对区间 $[-l,l]$ 上函数作 $2l$ 周期延拓，换变量 $t=\pi x/l$ 得
+        $$a_n=\frac1l\int_{-l}^{l}f(x)\cos\frac{n\pi x}{l}\dif x,\quad
+        b_n=\frac1l\int_{-l}^{l}f(x)\sin\frac{n\pi x}{l}\dif x.$$
+        奇函数与偶函数的系数简化：奇函数的 $a_n=0$，偶函数的 $b_n=0$。证明：被积函数奇偶性及对称区间积分。
 
-    $$S(x) = \frac{f(x^-) + f(x^+)}{2}$$
+        \subsection{Dirichlet 收敛定理}
+        若 $f$ 是周期函数，且在每个周期内分段光滑，则其 Fourier 部分和满足
+        $$\lim_{N\to\infty}S_N(x)=\frac{f(x^-)+f(x^+)}2.$$
+        连续点处收敛到 $f(x)$；跳跃点处收敛到左右极限的算术平均。
 
-    奇函数：只含 $\sin$，称正弦级数；\\
-    偶函数：只含 $\cos$，称余弦级数。
+        证明：Dirichlet 核
+        $$D_N(t)=\frac12+\sum_{n=1}^N\cos nt
+        =\frac{\sin((N+\frac12)t)}{2\sin(t/2)}$$
+        （由有限等比和或三角恒等式）。Fourier 部分和可写为
+        $$S_N(x)=\frac1\pi\int_{-\pi}^{\pi}f(x-t)D_N(t)\dif t.$$
+        因 $D_N$ 偶，配对 $t$ 与 $-t$，并用 $\int_0^\pi D_N(t)\dif t=\pi/2$，得
+        $$S_N(x)-\frac{f(x^-)+f(x^+)}2
+        =\frac1{2\pi}\int_0^\pi
+        \frac{f(x+t)+f(x-t)-f(x^+)-f(x^-)}{\sin(t/2)}
+        \sin((N+\tfrac12)t)\dif t.$$
+        分段光滑保证分式在 $t=0$ 有界且分段连续，故其与 $\sin((N+\frac12)t)$ 的积分趋于零：对分段连续函数先以阶梯函数在 $L^1$ 意义下逼近；阶梯函数乘正弦的积分逐段显式计算，均为 $O(1/N)$；误差积分由 $|\sin|\leqslant1$ 控制。于是结论成立。
 
-    奇延拓：$\forall a_n = 0$，$b_n = \frac{2}{l} \int_{0}^{l}$ \\
-    偶延拓：$\forall b_n = 0$，$a_n = \frac{2}{l} \int_{0}^{l}$
+        \subsection{常用结论}
+        在 $[-l,l]$ 上取半区间展开时，先作奇/偶延拓，再按上述 Fourier 系数公式计算。奇延拓只含正弦项：
+        $$b_n=\frac2l\int_0^l f(x)\sin\frac{n\pi x}{l}\dif x,\quad a_n=0.$$
+        偶延拓只含余弦项：
+        $$a_n=\frac2l\int_0^l f(x)\cos\frac{n\pi x}{l}\dif x,\quad b_n=0,$$
+        其中常数项仍按 $a_0/2$ 记。证明：分别利用延拓后的奇偶性，将 $[-l,l]$ 积分拆为两半；奇函数被积项积分为零，偶函数积分加倍。
+
+        Fourier 系数趋于零（Riemann--Lebesgue 结论）：若 $f$ 在一周期可积，则 $a_n,b_n\to0$。对分段连续 $f$，证明同前述阶梯函数逼近：阶梯函数的三角积分为 $O(1/n)$，逼近误差由积分绝对值控制。故 Fourier 级数项趋零是必要条件，但单凭此条件不能保证级数收敛。
 
 \end{document}
