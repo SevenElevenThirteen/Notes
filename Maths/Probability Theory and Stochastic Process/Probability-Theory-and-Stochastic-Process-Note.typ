@@ -1286,18 +1286,92 @@ $E X^k = E[(X - E X) + E X]^2, sp E (X - E X)^k$。展开得 $k$ 阶原点矩和
 
 == 特征函数
 
+特征函数：
+$ phi_X (t) = E(exp(i t X)), quad t in RR $
+
+特征函数总是存在，并满足
+$ phi_X (0) = 1, quad abs(phi_X (t)) leq 1, quad phi_X (-t) = Re(phi_X (t)) - i Im(phi_X (t)) $
+且 $phi_X(t)$ 关于 $t$ 一致连续。
+
+=== 基本性质
+
+- 若 $Y = a X + b$，则 $phi_Y (t) = exp(i t b) med phi_X (a t)$。
+- 若 $X, Y$ 相互独立，则 $phi_(X + Y)(t) = phi_X (t) phi_Y (t)$。特别地，独立随机变量之和的特征函数是各自特征函数的乘积。
+- #[
+    若 $X tilde N(mu, sigma^2)$，则
+    $ phi_X (t) = exp(i mu t - sigma^2 t^2/2) $
+    因而相互独立的正态随机变量之和仍服从正态分布。
+]
+
+=== 唯一性定理
+
+随机变量的分布由其特征函数唯一确定。特别地，若 $phi_X (t) = phi_Y (t)$ 对所有 $t in RR$ 成立，则 $X$ 与 $Y$ 同分布。
+
+若 $E(X^2) < oo$，则特征函数在原点二阶可导，且
+$ phi_X '(0) = i E(X), quad phi_X ''(0) = -E(X^2), quad D(X) = -phi_X ''(0) + (phi_X '(0))^2 $
+
+=== 特征函数连续定理
+
+设 $X_n$ 的特征函数为 $phi_n$。若对每个 $t in RR$，$phi_n (t) -> phi(t)$，且 $phi$ 在 $0$ 处连续，则 $phi$ 是某个随机变量 $X$ 的特征函数，并且
+$ X_n arrow.r^(d) X $
+反之，若 $X_n arrow.r^(d) X$，则其特征函数逐点收敛：$phi_n (t) -> phi_X (t)$。因此，依分布收敛可通过特征函数的逐点收敛（及极限在原点连续）来判定。
+
 = 大数定律与中心极限定理
+
+== 收敛
+
+=== 依概率收敛
+
+若随机变量序列 ${Y_n}$ 满足 $forall epsilon > 0$，
+$ lim_(n -> oo) P(abs(Y_n - Y) < epsilon) = 1 quad ( lim_(n -> oo) P(abs(Y_n - Y) > epsilon) = 0 ) $
+则称 $Y_n$ 依概率收敛 (convergence in probability) 于随机变量 $Y$，记为 $Y_n arrow.r^(P) Y$。
+
+=== 依分布收敛
+
+若随机变量 $Y_n, Y$ 的分布函数分别为 $F_n, F$，且对 $F$ 的每个连续点 $x$ 都有
+$ F_n (x) -> F(x) $
+则称 $Y_n$ 依分布收敛 (convergence in distribution) 于 $Y$，记为 $Y_n arrow.r^(d) Y$。
+
+#example()[
+    考虑一个概率集中在 $1/n$ 的退化分布
+    $ F_n (x) = display(cases(0 quad & x leq 1/n, 1 quad & x > 1/n)) $
+    令 $n -> oo$，自然地得到 $F(x) = [x geq 0]$。然而 $med F_n (0) equiv 0$ 与 $F(0) = 1$ 矛盾，并非处处收敛。因此定义只对连续点考虑。
+]
+
+=== $r$ 阶收敛
+
+随机变量 $Y_n, Y$ 满足 $E(abs(Y_n)^r) < oo$、$E(abs(Y)^r) < oo$，其中 $r > 0$ 为常数，若
+$ lim_(n -> oo) E(abs(Y_n - Y)^r) = 0 $
+则称 ${Y_n}$ $r$ 阶收敛 (convergence in r-order mean) 于 $Y$，记为 $Y_n ->^(r) Y$
+
+=== 以概率 1 收敛
+
+若
+$ P{lim_(n -> oo) Y_n = Y} = 1 $
+则称 ${Y_n}$ 以概率 1 收敛 (convergence in probability 1) 于 $Y$，又称 ${Y_n}$ 几乎处处收敛于 $Y$，记为 $Y_n ->^("a.s.") Y$
+
+=== 性质
+
+- #[
+    $Y_n ->^r Y sp => sp Y_n ->^P Y sp => sp Y_n ->^d Y$
+]
+
+- #[
+    $Y_n ->^P C sp <=> sp Y_n ->^d C$
+]
+- #[
+    $Y_n ->^"a.s." Y sp => sp Y_n ->^P Y$
+]
 
 == 大数定律
 
-=== 依概率收敛与定义
-
-随机变量序列 $Y_n$ 依概率收敛于随机变量 $Y$，记为 $Y_n arrow.r^(P) Y$，若 $forall epsilon > 0$，
-$ lim_(n -> oo) P(abs(Y_n - Y) < epsilon) = 1 quad ( lim_(n -> oo) P(abs(Y_n - Y) > epsilon) = 0 ) $
+=== 定义
 
 若随机变量序列 ${X_n}$ 的期望存在，记 $S_n = sum_(k = 1)^n X_k$。若存在常数 $a$ 使得
 $ S_n/n arrow.r^(P) a $
-则称 ${X_n}$ 服从大数定律；若 $a = lim_(n -> oo) E(S_n)/n$，则称其服从弱大数定律。特别地，当 $E(X_k) = mu$ 时，通常讨论 $S_n/n arrow.r^(P) mu$。
+则称 ${X_n}$ 服从（弱）大数定律。特别地，当 $E(X_k) = mu$ 时，变为 $S_n/n arrow.r^(P) mu$。
+
+强大数定律是 $S_n/n ->^"a.s." a$。
 
 === 切比雪夫大数定理
 
@@ -1358,16 +1432,6 @@ $ S_n/n arrow.r^(P) mu $
 
 大数定律只说明频率 $mu_n/n$ 趋于概率 $p$，而中心极限定理能给出渐进分布。
 
-=== 依分布收敛
-
-若随机变量 $Y_n, Y$ 的分布函数分别为 $F_n, F$，且对 $F$ 的每个连续点 $x$ 都有 $F_n (x) -> F(x)$，则称 $Y_n$ 依分布收敛于 $Y$，记为 $Y_n arrow.r^(d) Y$。
-
-#divider()
-
-随机变量 $X$ 的特征函数定义为
-$ phi_X (t) = E(exp(i t X)), quad t in RR $
-独立随机变量之和的特征函数等于各自特征函数的乘积。以下证明使用特征函数连续定理：若特征函数 $phi_n (t)$ 逐点收敛于某个在 $0$ 点连续的特征函数 $phi(t)$，则相应随机变量依分布收敛于特征函数为 $phi$ 的随机变量。
-
 === 独立同分布中心极限定理
 
 设 ${X_n}$ 相互独立同分布，且 $E(X_k) = mu$、$D(X_k) = sigma^2 < oo$。则
@@ -1384,25 +1448,25 @@ $ (sum X_k - E(sum X_k))/sqrt(D(sum X_k)) = (sum X_k - n mu)/(sigma sqrt(n)) arr
     右端是标准正态分布 $N(0, 1)$ 的特征函数。由特征函数连续定理，标准化和依分布收敛于 $N(0, 1)$。
 ]
 
-=== 李雅普诺夫中心极限定理
+// === 李雅普诺夫中心极限定理
 
-设 ${X_n}$ 相互独立，$E(X_k) = mu_k$、$D(X_k) = sigma_k^2 < oo$，并令
-$ B_n^2 = sum_(k = 1)^n sigma_k^2 > 0 $
-若存在 $delta > 0$ 使
-$ 1/B_n^(2 + delta) sum_(k = 1)^n E(abs(X_k - mu_k)^(2 + delta)) -> 0 $
-则
-$ (sum_(k = 1)^n X_k - sum_(k = 1)^n mu_k)/B_n arrow.r^(d) N(0, 1) $
+// 设 ${X_n}$ 相互独立，$E(X_k) = mu_k$、$D(X_k) = sigma_k^2 < oo$，并令
+// $ B_n^2 = sum_(k = 1)^n sigma_k^2 > 0 $
+// 若存在 $delta > 0$ 使
+// $ 1/B_n^(2 + delta) sum_(k = 1)^n E(abs(X_k - mu_k)^(2 + delta)) -> 0 $
+// 则
+// $ (sum_(k = 1)^n X_k - sum_(k = 1)^n mu_k)/B_n arrow.r^(d) N(0, 1) $
 
-#proof()[
-    记 $Y_k = X_k - mu_k$。设 $eta = min(delta, 1)$；由 Hölder 不等式，题设的 Lyapunov 条件也蕴含将 $delta$ 换成 $eta$ 后的同一条件。对固定 $t$，利用 $E(Y_k) = 0$ 及二阶 Taylor 展开，
-    $ E(exp(i t Y_k/B_n)) = 1 - t^2 sigma_k^2/(2 B_n^2) + r_(k,n) $
-    且存在只依赖于 $eta$ 的常数 $C$ 使
-    $ sum_(k = 1)^n abs(r_(k,n))
-    leq C abs(t)^(2 + eta)/B_n^(2 + eta) sum_(k = 1)^n E(abs(Y_k)^(2 + eta)) -> 0 $
-    同时 Lyapunov 条件保证 $max_(k leq n) sigma_k^2/B_n^2 -> 0$。由独立性，标准化和的特征函数为上述各因子的乘积；各因子中二次项之和为
-    $ -t^2/(2 B_n^2) sum_(k = 1)^n sigma_k^2 = -t^2/2 $
-    令各因子减 $1$ 后的增量为 $u_(k,n)$。上述估计给出 $sum u_(k,n) -> -t^2/2$ 且 $max abs(u_(k,n)) -> 0$，故 $sum abs(u_(k,n))^2 -> 0$。利用 $log(1 + u) = u + O(abs(u)^2)$，因子乘积趋于 $exp(-t^2/2)$。再由特征函数连续定理，结论成立。
-]
+// #proof()[
+//     记 $Y_k = X_k - mu_k$。设 $eta = min(delta, 1)$；由 Hölder 不等式，题设的 Lyapunov 条件也蕴含将 $delta$ 换成 $eta$ 后的同一条件。对固定 $t$，利用 $E(Y_k) = 0$ 及二阶 Taylor 展开，
+//     $ E(exp(i t Y_k/B_n)) = 1 - t^2 sigma_k^2/(2 B_n^2) + r_(k,n) $
+//     且存在只依赖于 $eta$ 的常数 $C$ 使
+//     $ sum_(k = 1)^n abs(r_(k,n))
+//     leq C abs(t)^(2 + eta)/B_n^(2 + eta) sum_(k = 1)^n E(abs(Y_k)^(2 + eta)) -> 0 $
+//     同时 Lyapunov 条件保证 $max_(k leq n) sigma_k^2/B_n^2 -> 0$。由独立性，标准化和的特征函数为上述各因子的乘积；各因子中二次项之和为
+//     $ -t^2/(2 B_n^2) sum_(k = 1)^n sigma_k^2 = -t^2/2 $
+//     令各因子减 $1$ 后的增量为 $u_(k,n)$。上述估计给出 $sum u_(k,n) -> -t^2/2$ 且 $max abs(u_(k,n)) -> 0$，故 $sum abs(u_(k,n))^2 -> 0$。利用 $log(1 + u) = u + O(abs(u)^2)$，因子乘积趋于 $exp(-t^2/2)$。再由特征函数连续定理，结论成立。
+// ]
 
 === 德莫弗–拉普拉斯定理
 
