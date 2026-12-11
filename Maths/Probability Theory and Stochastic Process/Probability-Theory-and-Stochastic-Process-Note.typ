@@ -1,9 +1,9 @@
 /* packages */
-#import "../../__Template/Typst-Template/Packages-for-Typst-Template.typ": *
+#import "/__Lib/Typst/Packages.typ": *
 #show: environment
 
 /* abbrs */
-#import "../../__Template/Typst-Template/Abbrs-for-Typst-Template.typ": *
+#import "/__Lib/Typst/Abbrs.typ": *
 #let proof = proof-template.with(prefix: [证明：]) // more recommended by GPT 5.6 Luna, and get ce when try to use set/show
 #let example = proof-template.with(prefix: [e.g.])
 #let dist-law = proof-template.with(prefix: [d.l.])
@@ -841,6 +841,10 @@ $ f_X (x) = & 1/(sigma_X sqrt(2 pi)) exp(-1/2 ((x - mu_X)/sigma_X)^2) times inte
 $ p(bold(x)) = 1/((2 pi)^(n/2) sqrt(det bold(Sigma))) exp(-1/2 (bold(x - mu))bold(Sigma)^(-1)(bold(x - mu))^T) $
 $n = 2$ 时 $bold(mu) = (mu_X, mu_Y)^T, sp bold(sigma) = mat(sigma_X^2, rho sigma_X sigma_Y; rho sigma_X sigma_Y, sigma_Y^2)$
 
+#proof-template(prefix: "Th.")[
+    $(X_1, dots.c, X_n)$ 服从 $n$ 维正态分布 $iff$ 对任意不全为零的系数 ${alpha_n}$，$sum alpha_i X_i$ 服从一维正态分布。
+]
+
 #divider()
 
 #example()[
@@ -1521,7 +1525,7 @@ $ (eta_n - n p)/sqrt(n p (1 - p)) arrow.r^(d) N(0, 1) $
 
 有一列随机变量 ${X_n}$
 - #[
-    状态空间 State Space $S$：$X_n$ 的取值范围
+    状态空间 State Space $E$：$X_n$ 的取值范围
 ]
 - #[
     $X_n = a$：$n$ 时刻随机质点位于 $a$ 位置
@@ -1530,6 +1534,8 @@ $ (eta_n - n p)/sqrt(n p (1 - p)) arrow.r^(d) N(0, 1) $
 若 $forall n, m in NN_+$ 和任意 $0 leq t_1 < dots.c < t_k < m$，均有
 $ P{X_(n + m) = j | X_(t_1) = i_1, dots.c, X_(t_k) = i_k, X_m = i} = P{X_(n + m) = j | X_m = i} $
 则称 ${X_n}$ 为马氏链。
+
+一步全历史 $iff$ 一步任意历史 $iff$ 多步任意历史
 
 等价地，$P{"Future" | "Now", "Past"} equiv P{"Furute" | "Now"}$
 
@@ -1697,3 +1703,83 @@ Th. 有限状态 Markov Chain 的常返态均为正常返。
 
 考虑一个分布 $pi$。
 $ pi = pi P $
+
+有限链恒有平稳分布：至少有特征值 $1$。$P$ 行和为 $1$，而右特征值也是左特征值。
+
+若有两个平稳分布 $pi_1, pi_2$，则任意组合 $lambda pi_1 + (1 - lambda) pi_2$ 也是平稳分布。
+
+
+Mixing Time
+
+= 独立增量过程
+
+$cov(X(s), X(t)) = D(X(min{s, t}))$
+
+#proof()[
+    不妨 $s < t$，
+    $ cov(X(s), X(t)) &= cov(X(s), X(t) - X(s) + X(s))\
+    &= cov(X(s) - X(0), X(t) - X(s)) + cov(X(s), X(s))\
+    &= cov(X(s), X(s)) = D(X(s)) $
+    由 $X(s) - X(0)$ 与 $X(t) - X(s)$ 独立，得其协方差为0。
+]
+
+= 维纳过程
+
+是独立增量过程。
+
+每个水分子对花粉的力独立同分布，由中心极限定理，合力服从正态分布。进一步地，认为位移也服从正态分布。
+
+$ vec(W(1), W(2)) = mat(1, 0; 1, 1) vec(W(1) - W(0), W(2) - W(1)) $
+
+= 平稳过程
+
+motivation: if cannot find d.f. of $X$
+
+try to find:
+- #[
+    $E(X(t)) = M_X (t)$
+]
+- #[
+    $cov_X (s, t) = E(X(s) X(t)) - E(X(s)) E(X(t))$
+]
+
+因此关键是 $E X$ 和 $E(X_s X_t)$
+
+（宽）平稳过程：
+- #[
+    $forall t$，$E(X^2 (t))$ 存在 i.e. 二阶矩过程
+]
+- #[
+    $M_X (t)$ 是关于 $t$ 的常值函数
+]
+- #[
+    $R_X (t, t + tau) := E(X(t) X(t + tau))$ 是只和 $tau$ 有关，和 $t$ 无关的函数。
+]
+
+维纳过程不是平稳过程。第三点不满足。
+
+自相关函数
+
+#example()[
+    $W = X + Y$，若 $X, Y$ 是平稳过程，则 $W$？
+
+    非负可测函数的期望存在；$E[W^2] = E[(X + Y)^2] leq E[2X^2 + 2Y^2] < oo$。于是 $W$ 是二阶矩过程。
+
+
+]
+
+互相关函数
+
+$R_(X Y) (tau) = R_(Y X) (-tau)$，不说明 $R_(X Y)$ / $R_(Y X)$ 的奇偶性。
+
+== 随机分析
+
+均方收敛：$lim_(n -> oo) E(|X_n - X|^2) = 0$，记作 l.i.m (a.k.a. limit in mean)
+
+连续性：$lim E = E "l.i.m"$
+
+== 谱分析
+
+$scr(F)(x(t)) := $ $x(t)$ 的傅里叶变换
+
+傅里叶变换是正交变换，线性映射，保距。
