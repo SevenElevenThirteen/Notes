@@ -1797,17 +1797,197 @@ $ S_r = {j in C : exists n geq 0 " s.t. " n equiv r (mod d) " 且 " p_(i_0 j)^((
 - 不可约链的所有状态同为非常返、同为零常返或同为正常返；
 - 有限不可约链必为正常返链。
 
-== 平稳分布
+== 击中概率与格林函数
 
-考虑一个分布 $pi$。
-$ pi = pi P $
+=== 击中概率与吸收时间
 
-有限链恒有平稳分布：至少有特征值 $1$。$P$ 行和为 $1$，而右特征值也是左特征值。
+设 $A subset.eq E$ 为状态空间的子集，定义从初始时刻起进入 $A$ 的*首中时*（击中时间）：
+$ sigma_A := inf{n geq 0 : X_n in A} $
+（若集合为空则规定 $sigma_A = +oo$）。定义从状态 $i$ 出发在有限步内击中 $A$ 的*击中概率*为
+$ h_A (i) := P_i {sigma_A < oo} $
 
-若有两个平稳分布 $pi_1, pi_2$，则任意组合 $lambda pi_1 + (1 - lambda) pi_2$ 也是平稳分布。
+*定理（击中概率的最小非负解刻画）*：向量 $h_A = (h_A (i))_(i in E)$ 是如下线性方程组的*最小非负解*：
+$ cases(
+    h(i) = 1 & quad i in A,
+    h(i) = sum_(j in E) p_(i j) h(j) & quad i in.not A
+) $
+即对满足上述方程组的任意非负解 $h(i) geq 0$，均有 $h(i) geq h_A (i)$（$forall i in E$）。
 
+#proof()[
+    *验证 $h_A$ 为非负解*：当 $i in A$ 时显然 $sigma_A = 0$，故 $h_A (i) = 1$；当 $i in.not A$ 时，按第一步转移结果做条件分解（First-Step Analysis）：
+    $ h_A (i) = sum_(j in E) P_i {X_1 = j} P_i {sigma_A < oo | X_1 = j} = sum_(j in E) p_(i j) h_A (j) $
+    *证明最小性*：设 $h$ 为任意非负解。对 $n = 0, 1, 2, dots.c$，用数学归纳法证明 $h(i) geq P_i {sigma_A leq n}$：
+    - 当 $n = 0$ 时，若 $i in A$ 则 $h(i) = 1 = P_i {sigma_A leq 0}$；若 $i in.not A$ 则 $h(i) geq 0 = P_i {sigma_A leq 0}$。
+    - 假设对 $n$ 成立。对 $i in A$ 结论显然成立；对 $i in.not A$，有
+      $ h(i) = sum_(j in E) p_(i j) h(j) geq sum_(j in E) p_(i j) P_j {sigma_A leq n} = P_i {sigma_A leq n + 1} $
+    令 $n -> oo$，由概率下连续性即得 $h(i) geq P_i {sigma_A < oo} = h_A (i)$。
+]
 
-Mixing Time
+同理，定义从 $i$ 出发首次击中 $A$ 的*期望吸收时间（平均击中时间）* $k_A (i) := E_i [sigma_A]$，则 $k_A$ 是如下方程组的最小非负解：
+$ cases(
+    k(i) = 0 & quad i in A,
+    k(i) = 1 + sum_(j in.not A) p_(i j) k(j) & quad i in.not A
+) $
+
+注：前文赌徒破产引例中关于 $phi_i$ 与 $tau_i$ 的线性方程组正是上述两类方程在 $A = {0, 10}$ 时的特例。对于有限状态空间且能从非常返态必达 $A$ 的情形，解通常唯一；但在无限状态空间中方程组可能存在多个非负解（例如常数解 $h equiv 1$ 总是第一个方程组的解），此时必须取*最小非负解*。
+
+=== 格林函数
+
+对子集 $A subset.eq E$，定义在击中 $A$ 之前访问状态 $j$ 的期望次数，称为*截断格林函数*（或击中 $A$ 前的格林函数）：
+$ G_A (i, j) := E_i [sum_(n=0)^(sigma_A - 1) bold(1)_({X_n = j})] = sum_(n=0)^oo P_i {X_n = j, sigma_A > n} $
+特别地，取 $A = emptyset$（即 $sigma_emptyset = +oo$），得到马氏链的*（全）格林函数*（位势核）：
+$ G(i, j) := sum_(n=0)^oo p_(i j)^((n)) = E_i [sum_(n=0)^oo bold(1)_({X_n = j})] $
+其含义为从 $i$ 出发访问状态 $j$ 的总期望次数（计入 $n = 0$ 时刻）。
+
+基本性质：
+- 与首达概率的关系：当 $i != j$ 时 $G(i, j) = f_(i j) G(j, j) = f_(i j)/(1 - f_(j j))$，而 $G(j, j) = 1/(1 - f_(j j))$；故 $G(i, j) < +oo$ 对所有 $i$ 成立（当 $i = j$ 时即判定 $j$ 为非常返态）。
+- 递推方程：$G(i, j) = delta_(i j) + sum_(k in E) p_(i k) G(k, j)$（同理对 $i, j in.not A$ 有 $G_A (i, j) = delta_(i j) + sum_(k in.not A) p_(i k) G_A (k, j)$）。
+- 与期望击中时间的关系：对所有 $i in.not A$，将访问各非常返态的期望次数求和即得总期望时间：
+  $ k_A (i) = E_i [sigma_A] = sum_(j in.not A) G_A (i, j) $
+- *有限吸收链的基本矩阵*：设有限状态链的吸收态（或目标集 $A$）排在前面、非常返态 $D = E without A$ 排在后面，一步转移概率矩阵可分块写为
+  $ bold(P) = mat(bold(I), bold(0); bold(R), bold(Q)) $
+  则截断格林函数矩阵恰好是*基本矩阵*（Fundamental Matrix）：
+  $ bold(N) = (bold(I) - bold(Q))^(-1) = sum_(n=0)^oo bold(Q)^n = (G_A (i, j))_(i, j in D) $
+  由此可直接求得：从非常返态出发落入各吸收态的吸收概率矩阵为 $bold(B) = bold(N) bold(R)$，期望吸收时间向量为 $bold(k)_D = bold(N) bold(1)$。
+
+== 平稳分布与遍历定理
+
+=== 不变分布与可逆分布
+
+==== 平稳分布（不变分布）的定义与性质
+
+设 $bold(P)$ 为马氏链 ${X_n, n in NN}$ 的一步转移概率矩阵。若状态空间 $E$ 上的概率分布 $pi = (pi_j)_(j in E)$（即 $pi_j geq 0$ 且 $sum_(j in E) pi_j = 1$）满足
+$ pi = pi bold(P), quad "即" sp pi_j = sum_(i in E) pi_i p_(i j) sp (forall j in E) $
+则称 $pi$ 为马氏链的*平稳分布*（Stationary Distribution），亦称*不变分布*（Invariant Distribution）或不变概率测度。
+
+性质：
+- *时间不变性*：若初始分布 $bold(p)(0) = pi$，则由数学归纳法可知对任意 $n geq 0$ 均有 $bold(p)(n) = pi bold(P)^n = pi$，此时 ${X_n}$ 构成严平稳随机过程。
+- *凸性*：若 $pi_1, pi_2$ 均为平稳分布，则对任意 $lambda in [0, 1]$，凸组合 $lambda pi_1 + (1 - lambda) pi_2$ 也是平稳分布。
+- *有限链的特征值解释*：对于有限状态马氏链，$bold(P) bold(1) = bold(1)$ 表明 $1$ 必是 $bold(P)$ 的右特征值，从而也是左特征值；平稳分布对应特征值为 $1$ 且分量非负归一的左特征向量。
+
+==== 平稳分布的存在性与唯一性
+
+*定理（不可约正常返链的平稳分布）*：若马氏链不可约且正常返，则存在唯一的平稳分布 $pi$，且由平均返回时间给出：
+$ pi_j = 1/mu_j > 0, quad forall j in E $
+反之，若不可约马氏链存在平稳分布，则该链必为正常返链。
+
+对于一般（未必不可约）的马氏链，结合状态空间分解定理 $E = D union C_1 union C_2 union dots.c$：
+- 任意平稳分布对所有非常返态及零常返态必赋予概率 $0$（因为若 $j$ 非常返或零常返，由 $pi_j = sum_(i in E) pi_i p_(i j)^((n))$ 及控制收敛定理，$n -> oo$ 时右端趋于 $0$）。
+
+- 平稳分布*不存在* $iff$ 不存在正常返闭集；
+- 平稳分布*存在且唯一* $iff$ 存在唯一一个正常返闭集；
+- 存在*无穷多个*平稳分布 $iff$ 至少存在两个正常返闭集（此时所有平稳分布构成各正常返闭集上唯一平稳分布的凸包）；
+- *有限状态链*至少存在一个正常返闭集，因此*恒有平稳分布*；特别地，*有限不可约链*必存在唯一平稳分布。
+
+#example()[
+    求前文带有两个反射壁的 $5$ 点随机游动的平稳分布。
+
+    由一步转移概率矩阵，该链不可约、有限且非周期。解方程组 $pi = pi bold(P)$：
+    $ cases(
+        pi_1 = 1/3 pi_2,
+        pi_2 = pi_1 + 1/3 pi_2 + 1/3 pi_3,
+        pi_3 = 1/3 pi_2 + 1/3 pi_3 + 1/3 pi_4,
+        pi_4 = 1/3 pi_3 + 1/3 pi_4 + pi_5,
+        pi_5 = 1/3 pi_4
+    ) $
+    由前四式解得 $3 pi_1 = pi_2 = pi_3 = pi_4 = 3 pi_5$，代入归一条件 $sum_(i=1)^5 pi_i = 1$ 得唯一平稳分布：
+    $ pi = (1/11, sp 3/11, sp 3/11, sp 3/11, sp 1/11) $
+]
+
+==== 可逆分布与细致平衡条件
+
+设 $pi = (pi_j)_(j in E)$ 为概率分布。若对任意 $i, j in E$ 均满足*细致平衡条件*（Detailed Balance Condition）：
+$ pi_i p_(i j) = pi_j p_(j i) $
+则称 $pi$ 为马氏链的*可逆分布*（Reversible Distribution），此时称处于平稳态的马氏链是*可逆的*。
+
+#proof()[
+    满足细致平衡条件的分布 $pi$ 必为平稳分布：对任意 $j in E$，对 $i$ 求和即得
+    $ sum_(i in E) pi_i p_(i j) = sum_(i in E) pi_j p_(j i) = pi_j sum_(i in E) p_(j i) = pi_j $
+]
+
+意义与作用：
+- 直观上，若 $X_0 tilde pi$，则细致平衡等价于任意 $n geq 1$ 下正序轨迹 $(X_0, X_1, dots.c, X_n)$ 与时间反演轨迹 $(X_n, X_(n-1), dots.c, X_0)$ 具有完全相同的联合分布。
+- 求解平稳分布时，直接验证细致平衡方程（逐对求解）往往比求解全局平衡方程 $pi = pi bold(P)$ 更为简便（如生灭过程、无向连通图上的简单随机游动满足 $pi_i prop deg(i)$）。但注意并非所有平稳分布都满足细致平衡（可逆性比平稳性更强）。
+
+=== 遍历定理与极限分布
+
+==== 极限分布与遍历性
+
+设马氏链的状态空间为 $E$。若对任意 $i, j in E$，极限
+$ lim_(n -> oo) p_(i j)^((n)) = pi_j $
+存在且不依赖于初始状态 $i$，同时满足 $sum_(j in E) pi_j = 1$，则称该马氏链具有*遍历性*，并称 $pi = (pi_0, pi_1, dots.c)$ 为链的*极限分布*（Limiting Distribution）。
+
+*定理（遍历定理）*：若马氏链*不可约、非周期且正常返*（即不可约遍历链），则其存在唯一平稳分布 $pi$（$pi_j = 1/mu_j > 0$），且对任意 $i, j in E$ 有
+$ lim_(n -> oo) p_(i j)^((n)) = pi_j = 1/mu_j $
+从而对任意初始分布 $bold(p)(0)$，均有 $lim_(n -> oo) bold(p)(n) = pi$。
+
+*推论（有限链的遍历性判别）*：有限不可约非周期马氏链必具有遍历性。充分判别条件：存在正整数 $m geq 1$ 使得 $bold(P)^m$ 的所有元素均严格大于 $0$（称为正则随机矩阵）。
+
+注：极限分布必为平稳分布，但平稳分布未必是极限分布：
+- 周期链（如 $bold(P) = mat(0, 1; 1, 0)$）存在唯一平稳分布 $(1/2, 1/2)$，但 $p_(i j)^((n))$ 震荡不收敛，无极限分布；
+- 可约链若含多个常返闭集，则不同初始状态收敛到不同的平稳分布，极限依赖于初值 $i$，同样无极限分布。
+
+==== 强遍历定理
+
+*定理（马氏链的强大数定律 / 强遍历定理）*：设马氏链不可约且正常返，唯一平稳分布为 $pi$，则对任意初始状态（或任意初始分布）：
+- 对任意状态 $j in E$，时间平均访问频率以概率 $1$ 收敛于平稳概率：
+  $ lim_(n -> oo) 1/n sum_(k=0)^(n-1) bold(1)_({X_k = j}) = pi_j = 1/mu_j quad "a.s." $
+- 对任意满足 $sum_(j in E) |f(j)| pi_j < oo$ 的函数 $f : E -> RR$，有
+  $ lim_(n -> oo) 1/n sum_(k=0)^(n-1) f(X_k) = sum_(j in E) f(j) pi_j = E_pi [f(X)] quad "a.s." $
+
+注：强遍历定理揭示了“时间平均 = 空间（平稳）平均”，它*不要求非周期性*，这也是马尔可夫链蒙特卡洛（MCMC）方法得以通过单条长期轨迹估算分布期望的理论基石。
+
+==== 收敛速度与 Mixing Time
+
+为衡量 $n$ 步分布与平稳分布 $pi$ 的接近程度，定义两个概率分布 $mu, nu$ 之间的*全变差距离*（Total Variation Distance）：
+$ norm(mu - nu)_"TV" := sup_(A subset.eq E) |mu(A) - nu(A)| = 1/2 sum_(x in E) |mu(x) - nu(x)| $
+记最坏初始状态下的收敛距离为
+$ d(n) := sup_(i in E) norm(p_i^((n)) - pi)_"TV" $
+其中 $p_i^((n)) = (p_(i j)^((n)))_(j in E)$。
+
+对于有限不可约非周期马氏链，收敛是指数（几何）速度的，即存在常数 $C > 0$ 与 $alpha in (0, 1)$ 使得 $d(n) leq C alpha^n$；当链可逆时，渐近收敛速率主要由转移矩阵的第二大特征值模长 $|lambda_2|$（即*谱隙* $1 - |lambda_2|$）控制。
+
+定义*混合时间*（Mixing Time）为分布达到给定精度 $epsilon in (0, 1)$ 所需的最少步数：
+$ t_"mix" (epsilon) := min{n geq 0 : d(n) leq epsilon}, quad t_"mix" := t_"mix" (1/4) $
+
+常用上界估计工具为*耦合不等式*（Coupling Inequality）：构造联合过程 $(X_n, Y_n)$ 使其各自边缘分布分别按 $bold(P)$ 演化、$X_0 = i$、$Y_0 tilde pi$，且在相遇停时 $tau := inf{n geq 0 : X_n = Y_n}$ 后保持 $X_n = Y_n$，则有
+$ norm(p_i^((n)) - pi)_"TV" leq P{tau > n} $
+
+== 经典离散马氏链模型
+
+=== 简单随机游动与赌徒破产模型
+
+*一般赌徒破产模型*：设状态空间 $E = {0, 1, dots.c, N}$，每次以概率 $p in (0, 1)$ 赢 $1$ 元、以概率 $q = 1 - p$ 输 $1$ 元，$0$ 与 $N$ 为吸收壁。记 $rho = q/p$，从资金 $i$ 出发最终赢光 $N$ 元（被 $N$ 吸收）的概率 $phi_i$ 与期望局数 $tau_i$ 分别为：
+- *公平赌博*（$p = q = 1/2$）：
+  $ phi_i = i/N, quad tau_i = i(N - i) $
+- *非公平赌博*（$p != 1/2$）：
+  $ phi_i = (1 - rho^i)/(1 - rho^N), quad tau_i = 1/(q - p) (i - N (1 - rho^i)/(1 - rho^N)) $
+
+#divider()
+
+*高维简单对称随机游动与 Pólya 定理*：考虑 $ZZ^d$ 上的对称简单随机游动，质点每步等概率（$1/(2d)$）向 $2d$ 个邻接点之一移动。考察原点 $bold(0)$ 的常返性：
+- $d = 1$：仅偶数步可能回到原点，$p_(bold(0) bold(0))^((2n)) = binom(2n, n) 2^(-2n) tilde 1/sqrt(pi n)$。级数 $sum_(n=1)^oo p_(bold(0) bold(0))^((2n)) = +oo$，而平均返回时间无穷大，故一维对称简单随机游动是*零常返*的。
+- $d = 2$：利用坐标旋转 $45 degree$ 分解为两个独立的一维对称随机游动，$p_(bold(0) bold(0))^((2n)) = (binom(2n, n) 2^(-2n))^2 tilde 1/(pi n)$。级数仍然发散，故二维对称简单随机游动也是*零常返*的。
+- $d geq 3$：可以估计 $p_(bold(0) bold(0))^((2n)) = O(n^(-d/2))$，级数 $sum_(n=1)^oo p_(bold(0) bold(0))^((2n)) < +oo$，故 $d geq 3$ 维对称简单随机游动是*非常返（暂留）*的。
+
+=== 分支过程
+
+*Galton–Watson 分支过程*：设初始个体数 $Z_0 = 1$，第 $n$ 代的每个个体独立地按同一后代分布 ${p_k}_(k geq 0)$（$p_k = P{xi = k}$）产生后代，则第 $n + 1$ 代的个体总数满足
+$ Z_(n + 1) = sum_(k=1)^(Z_n) xi_(n, k) $
+其中 ${xi_(n, k)}$ 独立同分布于 $xi$（约定当 $Z_n = 0$ 时 $Z_(n+1) = 0$）。
+
+基本性质：
+- ${Z_n, n in NN}$ 构成状态空间为 $NN$ 的齐次马氏链，且 $0$ 为吸收态；
+- 记后代分布的概率母函数为 $G(s) := E[s^xi] = sum_(k=0)^oo p_k s^k$（$|s| leq 1$），后代期望为 $m := E[xi] = G'(1)$。则 $Z_n$ 的概率母函数 $G_n (s) := E[s^(Z_n)]$ 满足复合关系
+  $ G_n (s) = G(G_(n-1) (s)) = underbrace(G compose G compose dots.c compose G, n)(s) $
+- 期望递推：$E[Z_n] = m^n$。
+
+*灭绝概率定理*：定义种群灭绝概率为 $q := P{exists n geq 1, sp Z_n = 0} = lim_(n -> oo) P{Z_n = 0} = lim_(n -> oo) G_n (0)$。则 $q$ 是方程 $G(s) = s$ 在 $[0, 1]$ 上的最小非负根。
+
+排除平凡情形 $p_1 = 1$ 后，根据均值 $m$ 的大小可分为三类：
+- *亚临界*（$m < 1$）：$G(s) = s$ 在 $[0, 1]$ 上仅有根 $s = 1$，故 $q = 1$（必然灭绝），且 $E[Z_n] = m^n -> 0$；
+- *临界*（$m = 1$ 且 $p_1 < 1$）：$G'(1) = 1$ 且 $G$ 严格凸，故在 $[0, 1]$ 上仍仅有根 $s = 1$，从而 $q = 1$（必然灭绝，尽管 $E[Z_n] equiv 1$）；
+- *超临界*（$m > 1$）：$G(s) = s$ 在 $[0, 1)$ 内存在唯一根 $q < 1$，即种群有正概率 $1 - q > 0$ 永不灭绝。
 
 = 独立增量过程
 
