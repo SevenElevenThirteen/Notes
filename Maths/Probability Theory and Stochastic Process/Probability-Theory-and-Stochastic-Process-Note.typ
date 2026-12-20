@@ -1713,17 +1713,207 @@ Mixing Time
 
 = 独立增量过程
 
-$cov(X(s), X(t)) = D(X(min{s, t}))$
+== 定义与性质
+
+=== 定义
+
+设随机过程 ${X(t), t geq 0}$，对 $0 leq s < t$，称 $X(t) - X(s)$ 为过程在区间 $[s, t]$ 上的增量。
+
+若对任意正整数 $n$ 及任意 $0 leq t_0 < t_1 < dots.c < t_n$，增量
+$ X(t_1) - X(t_0), space X(t_2) - X(t_1), space dots.c, space X(t_n) - X(t_(n-1)) $
+相互独立，则称 ${X(t), t geq 0}$ 为独立增量过程。
+
+注：教材《应用随机过程》（定义 2.1.17）要求对任意 $0 < t_1 < dots.c < t_n$，随机变量 $X(0), X(t_1) - X(0), dots.c, X(t_n) - X(t_(n-1))$ 相互独立。当 $X(0) = 0$（或为常数）时二者等价。
+
+=== 平稳（齐次）增量
+
+若对任意 $t, s > 0$（或任意 $0 leq s + h < t + h$），增量 $X(t + s) - X(t)$ 与 $X(s) - X(0)$（即 $X(t + h) - X(s + h)$ 与 $X(t) - X(s)$）同分布，则称增量具有平稳性，称相应的过程为平稳增量过程。
+
+同时具有独立增量与平稳增量的过程称为独立平稳增量过程（或齐次/时齐独立增量过程）。
+
+=== 有限维分布
+
+在 $X(0) = 0$ 的条件下，独立增量过程 ${X(t), t geq 0}$ 的有限维分布完全由增量 $X(t) - X(s)$（$0 leq s < t$）的分布确定。
 
 #proof()[
-    不妨 $s < t$，
-    $ cov(X(s), X(t)) &= cov(X(s), X(t) - X(s) + X(s))\
-    &= cov(X(s) - X(0), X(t) - X(s)) + cov(X(s), X(s))\
-    &= cov(X(s), X(s)) = D(X(s)) $
-    由 $X(s) - X(0)$ 与 $X(t) - X(s)$ 独立，得其协方差为0。
+    任取 $0 = t_0 < t_1 < dots.c < t_n$，令 $Y_k = X(t_k) - X(t_(k-1))$（$k = 1, dots.c, n$）。由独立增量性，$Y_1, dots.c, Y_n$ 相互独立，故其联合分布函数为各增量分布函数之积：
+    $ F_(Y_1, dots.c, Y_n) (y_1, dots.c, y_n) = product_(k=1)^n F_(Y_k) (y_k). $
+    又因 $X(t_k) = sum_(j=1)^k Y_j$ 是 $(Y_1, dots.c, Y_n)$ 的可逆线性变换（下三角矩阵，行列式为 $1$），故 $(X(t_1), dots.c, X(t_n))$ 的联合分布完全由增量的分布确定。
 ]
 
-= 维纳过程
+=== 协方差函数
+
+在 $X(0) = 0$ 且为二阶矩过程的条件下，对任意 $s, t geq 0$，
+$ cov(X(s), X(t)) = D(X(min{s, t})) $
+
+#proof()[
+    不妨设 $0 leq s < t$。记 $Y(u) = X(u) - E[X(u)]$，则 $Y(u)$ 仍具有独立增量且 $Y(0) = 0, E[Y(u)] = 0$。于是
+    $ cov(X(s), X(t)) &= cov(X(s), X(t) - X(s) + X(s))\
+    &= cov(X(s) - X(0), X(t) - X(s)) + cov(X(s), X(s))\
+    &= cov(X(s), X(s)) = D(X(s)). $
+    由 $X(s) - X(0)$ 与 $X(t) - X(s)$ 独立，得其协方差为 $0$。$t leq s$ 时同理。
+]
+
+== 泊松过程
+
+=== 计数过程
+
+称随机过程 ${N(t), t geq 0}$ 为计数过程，若 $N(t)$ 表示 $[0, t]$ 内事件 $A$（或质点）出现的次数，且满足：
++ #[$N(t) geq 0$；]
++ #[$N(t)$ 取非负整数；]
++ #[若 $0 leq s < t$，则 $N(s) leq N(t)$（单调不减）；]
++ #[当 $s < t$ 时，$N(t) - N(s)$ 等于区间 $(s, t]$ 上事件 $A$ 发生的次数。]
+
+记 $N(s, t) := N(t) - N(s)$（$0 leq s < t$）。
+
+=== 等价定义
+
+==== 基于泊松分布与独立增量
+
+称计数过程 ${N(t), t geq 0}$ 为参数（速率/强度）为 $lambda > 0$ 的泊松过程，若满足：
++ #[$N(0) = 0$；]
++ #[独立增量：在互不相交时段内事件发生的次数相互独立；]
++ #[平稳泊松增量：对任意 $s, t geq 0$，$N(t + s) - N(s) tilde pi(lambda t)$，即
+    $ P{N(t + s) - N(s) = k} = (lambda t)^k / (k!) exp(-lambda t), quad k = 0, 1, 2, dots.c $
+]
+
+==== 基于无穷小条件
+
+称计数过程 ${N(t), t geq 0}$ 为参数 $lambda > 0$ 的泊松过程，若满足：
++ #[$N(0) = 0$；]
++ #[独立增量：在互不相交时段内事件发生的次数相互独立；]
++ #[短时间内至多发生一次（普通性/稀疏性）与强度条件：对任意 $t geq 0$，当 $Delta t to 0^+$ 时，
+    $ P{N(t, t + Delta t) = 1} = lambda Delta t + o(Delta t), \
+      P{N(t, t + Delta t) geq 2} = o(Delta t). $
+]
+
+注：教材命题 2.1.18 给出了等价表述：若独立增量计数过程满足 $lim_(s to 0^+) P(N_(t+s) - N_t != 0)/s = lim_(s to 0^+) P(N_(t+s) - N_t = 1)/s = lambda$，则为速率 $lambda$ 的泊松过程。
+
+==== 基于指数分布与等待时间
+
+设 $xi_1, xi_2, dots.c$ 独立同分布，且 $xi_i tilde "Exp"(lambda)$（称为等待时间）。令 $S_0 := 0$，第 $n$ 次到达时刻为
+$ S_n = xi_1 + xi_2 + dots.c + xi_n, quad n geq 1, $
+称 ${S_n : n geq 1}$ 为泊松流。定义
+$ N(t) := |{n geq 1 : S_n leq t}| = sup{n geq 0 : S_n leq t}, quad t geq 0, $
+则 ${N(t), t geq 0}$ 为速率 $lambda$ 的泊松过程。反之，也可由泊松过程恢复到达时刻与等待时间：
+$ S_n = inf{t geq 0 : N(t) geq n}, quad xi_n = S_n - S_(n-1). $
+
+#proof()[（验证 $N(t) tilde pi(lambda t)$）
+    $k = 0$ 时，$P{N(t) = 0} = P{xi_1 > t} = exp(-lambda t)$。
+
+    $k geq 1$ 时，${N(t) = k} = {S_k leq t < S_(k+1)}$。记 $s_k = x_1 + dots.c + x_k$，锥形区域 $C(k; t) = {arrow(x) in RR^k : x_i geq 0, space s_k leq t}$，其体积为 $t^k / (k!)$。对 $(xi_1, dots.c, xi_(k+1))$ 的联合密度积分：
+    $ P{N(t) = k} &= integral_(C(k; t)) lambda^k e^(-lambda s_k) (integral_(t - s_k)^oo lambda e^(-lambda x_(k+1)) dif x_(k+1)) dif x_1 dots.c dif x_k \
+    &= integral_(C(k; t)) lambda^k e^(-lambda t) dif x_1 dots.c dif x_k = (lambda t)^k / (k!) exp(-lambda t). $
+    由指数分布的无记忆性，对任意固定 $T > 0$，剩余等待时间仍服从 $"Exp"(lambda)$ 且与 $N(T)$ 独立，从而可得独立平稳增量性。
+]
+
+=== 基本性质
+
+==== 数字特征与马氏性
+
+- 均值函数：$mu_N (t) = E[N(t)] = lambda t$（$lambda$ 表示单位时间内的平均到达次数）。
+- 方差函数：$D[N(t)] = lambda t$。
+- 协方差函数与自相关函数：由独立增量过程的协方差性质，
+  $ cov(N(s), N(t)) = lambda min{s, t}, \
+    R_N (s, t) = E[N(s) N(t)] = lambda min{s, t} + lambda^2 s t. $
+- 马氏性（推论 2.1.8）：对任意 $0 leq t_1 < dots.c < t_r < t < t + s$ 及 $0 leq k_1 leq dots.c leq k_r leq k leq l$，
+  $ P(N(t+s) = l | N(t) = k, N(t_1) = k_1, dots.c, N(t_r) = k_r) = P(N(t+s) = l | N(t) = k) = P(N(s) = l - k). $
+- 独立增量等价刻画：上述三种定义等价。
+
+==== 到达时刻的条件分布
+
+将泊松流视作 $RR_+$ 的随机子集 $Xi = {S_1, S_2, dots.c}$。给定 $T > 0$ 与事件 ${N(T) = k}$（$k geq 1$）：
+- $k = 1$ 时，$P(S_1 leq s | N(T) = 1) = s/T$（$0 < s < T$），即 $S_1 | {N(T) = 1} tilde U(0, T)$。
+- 一般 $k geq 1$ 时，$(S_1, dots.c, S_k)$ 在 ${N(T) = k}$ 下的条件联合密度为
+  $ f_(S_1, dots.c, S_k | N(T) = k) (s_1, dots.c, s_k) = (k!) / (T^k) dot bold(1)_({0 < s_1 < dots.c < s_k < T}), $
+  即与 $k$ 个独立同分布的 $U(0, T)$ 随机变量的顺序统计量 $U_((1)), dots.c, U_((k))$ 同分布。
+
+#proof()[（$k = 1$）
+    $ P(S_1 leq s | N(T) = 1) &= P(xi_1 leq s, xi_2 > T - xi_1) / P(N(T) = 1) \
+    &= (integral_0^s integral_(T-u)^oo lambda e^(-lambda u) lambda e^(-lambda v) dif v dif u) / (e^(-lambda T) lambda T) = (integral_0^s lambda e^(-lambda T) dif u) / (e^(-lambda T) lambda T) = s/T. $
+]
+
+==== 由泊松分布与均匀分布构造
+
+将 $[0, oo)$ 划分为长度为 $1$ 的区间 $[n-1, n)$（$n = 1, 2, dots.c$）。设 $Z_n$ 与 $U_(n, i)$（$n, i geq 1$）相互独立，且 $Z_n tilde pi(lambda)$，$U_(n, i) tilde U(n-1, n)$，则
+$ Xi := union.big_(n=1)^oo {U_(n, 1), dots.c, U_(n, Z_n)} $
+构成速率为 $lambda$ 的泊松流。
+
+=== 合并与细分
+
+==== 泊松流/泊松过程的合并
+
+- 设 $Xi$ 与 $hat(Xi)$ 是相互独立的泊松流，速率分别为 $lambda_1, lambda_2$，则 $Xi union hat(Xi)$ 是速率为 $lambda_1 + lambda_2$ 的泊松流。
+- 等价地，设 ${X(t)}$ 与 ${Y(t)}$ 是相互独立的泊松过程，速率分别为 $lambda_1, lambda_2$，则 $Z(t) = X(t) + Y(t)$ 是速率为 $lambda_1 + lambda_2$ 的泊松过程。
+
+直观解释：两个独立指数闹钟（$xi tilde "Exp"(lambda_1), eta tilde "Exp"(lambda_2)$）同时工作，下一个响铃时刻 $min{xi, eta} tilde "Exp"(lambda_1 + lambda_2)$，且由 $X$ 先响的概率为 $lambda_1 / (lambda_1 + lambda_2)$。
+
+==== 泊松流的细分
+
+设 $Xi = {S_1, S_2, dots.c}$ 是速率为 $lambda$ 的泊松流。对每个到达时刻 $S_n$，独立地以概率 $p$ 归入第一类（标记 $phi_n = 1$）、以概率 $1 - p$ 归入第二类（标记 $phi_n = 0$），设 ${phi_n}$ i.i.d. 且独立于 $Xi$。则拆分得到的两条流 $tilde(Xi)$ 与 $hat(Xi)$ 是相互独立的泊松流，速率分别为 $lambda p$ 与 $lambda (1 - p)$。
+
+直观解释：若 $V tilde "Geom"(p)$ 独立于 i.i.d. 的 $zeta_n tilde "Exp"(lambda)$，则 $zeta_1 + dots.c + zeta_V tilde "Exp"(lambda p)$。
+
+=== 推广
+
+==== 复合泊松过程
+
+设 ${N(t), t geq 0}$ 是速率为 $lambda$ 的泊松过程，${Y_n, n geq 1}$ 是独立同分布的随机变量序列且独立于 ${N(t)}$。定义
+$ Z(t) := sum_(k=1)^(N(t)) Y_k quad (N(t) = 0 "时取" 0), $
+称 ${Z(t)}$ 为复合泊松过程。它仍是独立平稳增量过程，且当 $Y_k$ 具有二阶矩时：
+- $E[Z(t)] = lambda t E[Y_1]$；
+- $D[Z(t)] = lambda t E[Y_1^2]$；
+- $cov(Z(s), Z(t)) = lambda min{s, t} E[Y_1^2]$。
+
+常见特例：多个相互独立、速率为 $lambda_k$ 的泊松过程按权重 $a_k$ 线性叠加 $sum_k a_k X^((k))(t)$ 也是复合泊松过程。
+
+==== 泊松点过程
+
+将泊松流 $Xi$ 作为 $RR_+$ 的随机子集，推广到一般空间与测度 $lambda$，若满足：
++ #[若 $lambda(A) < oo$，则 $|Xi inter A| tilde pi(lambda(A))$；]
++ #[若 $A inter B = emptyset$，则 $|Xi inter A|$ 与 $|Xi inter B|$ 相互独立，]
+则称 $Xi$ 为（强度测度为 $lambda$ 的）泊松点过程。$RR_+$ 上取 $lambda$ 为勒贝格测度的常数倍时即退化为普通泊松流。
+
+== 高斯过程（正态过程）
+
+=== 高斯分布与特征函数
+
+设随机向量 $arrow(X) = (X_1, dots.c, X_n)$。若 $Sigma$ 为 $n times n$ 正定矩阵且联合密度为
+$ f(arrow(x)) = 1 / sqrt((2 pi)^n |Sigma|) exp(-1/2 (arrow(x) - arrow(m)) Sigma^(-1) (arrow(x) - arrow(m))^T), $
+则称 $arrow(X) tilde N(arrow(m), Sigma)$ 服从 $n$ 维正态分布，其特征函数为
+$ phi_(arrow(X)) (arrow(t)) = E[exp(i arrow(t) arrow(X)^T)] = exp(i arrow(m) arrow(t)^T - 1/2 arrow(t) Sigma arrow(t)^T). $
+
+一般地，若 $Sigma$ 为半正定矩阵（允许不可逆/退化），且 $arrow(X)$ 的特征函数具有上述形式，则称 $arrow(X)$ 服从 $n$ 维高斯分布。高斯分布对任意线性变换封闭（$A arrow(X) + arrow(b) tilde N(A arrow(m) + arrow(b), A Sigma A^T)$），而正态分布仅对非退化线性变换封闭。
+
+=== 定义
+
+设随机过程 ${X(t), t in T}$。若对任意正整数 $n$ 及任意 $t_1, dots.c, t_n in T$，随机向量 $(X(t_1), dots.c, X(t_n))$ 服从 $n$ 维高斯（正态）分布，则称 ${X(t), t in T}$ 为高斯过程（正态过程）。
+
+高斯过程必为二阶矩过程，记其均值函数为 $mu_X (t) = E[X(t)]$，协方差函数为 $C_X (s, t) = cov(X(s), X(t))$。
+
+=== 性质
+
++ #[
+    *统计特性完全由一、二阶矩决定*：对任意 $t_1, dots.c, t_n in T$，$(X(t_1), dots.c, X(t_n))$ 的分布完全由 $mu_X (t)$ 与 $C_X (s, t)$ 确定。反之，给定任意实函数 $mu(t)$ 与对称非负定二元函数 $C(s, t)$，存在高斯过程使其均值和协方差函数恰好为 $mu$ 和 $C$。
+]
++ #[
+    *独立过程判别*：称 ${X(t), t in T}$ 为独立随机过程，若对任意 $n geq 2$ 及互异的 $t_1, dots.c, t_n in T$，$X(t_1), dots.c, X(t_n)$ 相互独立。高斯过程是独立随机过程的充要条件是对任意 $s != t$ 有 $C_X (s, t) = 0$（对高斯向量，两两不相关等价于相互独立）。
+]
++ #[
+    *线性组合判别*：${X(t)}$ 为高斯过程 $iff$ 其任意有限多个随机变量的任意实线性组合为一维高斯（正态）随机变量。
+]
+
+#example()[
+    设 $X(t) = U cos omega_0 t + V sin omega_0 t$（$t geq 0$），其中 $U, V$ 独立且均服从 $N(0, sigma^2)$。对任意 $a_1, dots.c, a_n$ 与 $t_1, dots.c, t_n$，
+    $ sum_(k=1)^n a_k X(t_k) = (sum_(k=1)^n a_k cos omega_0 t_k) U + (sum_(k=1)^n a_k sin omega_0 t_k) V $
+    是两独立正态变量的线性组合，仍为正态变量，故 ${X(t)}$ 为高斯过程。其 $mu_X (t) = 0$，$C_X (t_1, t_2) = sigma^2 cos omega_0 (t_1 - t_2)$。
+]
+
+== 维纳过程（布朗运动）
+
+=== 定义与构造
+
+==== 定义
 
 是独立增量过程。
 
@@ -1731,7 +1921,153 @@ $cov(X(s), X(t)) = D(X(min{s, t}))$
 
 $ vec(W(1), W(2)) = mat(1, 0; 1, 1) vec(W(1) - W(0), W(2) - W(1)) $
 
+一般定义：给定随机过程 ${W(t), t geq 0}$，若满足：
++ #[$W(0) = 0$；]
++ #[独立增量过程：对任意 $0 leq t_0 < t_1 < dots.c < t_n$，$W(t_1) - W(t_0), dots.c, W(t_n) - W(t_(n-1))$ 相互独立；]
++ #[平稳正态增量：对任意 $t > s geq 0$，$W(t) - W(s) tilde N(0, sigma^2 (t - s))$；]
++ #[轨道连续性（教材定义 3.2.1）：$P(W(t) "关于" t "连续") = 1$。]
+
+当 $sigma = 1$ 时称为（一维）标准布朗运动（或标准维纳过程），常记为 ${B_t : t geq 0}$。
+
+注：与泊松过程对比，二者均为从 $0$ 出发的独立平稳增量过程；区别在于泊松过程取离散整数值、轨道为右连续阶梯函数、增量为泊松分布；维纳过程取连续实数值、轨道几乎处处连续、增量为正态分布。
+
+==== 正态过程与数字特征
+
+维纳过程 ${W(t), t geq 0}$ 是高斯（正态）过程。
+
+#proof()[
+    任取 $0 leq t_1 < dots.c < t_n$ 与 $u_1, dots.c, u_n in RR$，利用 $W(t_k) = sum_(j=1)^k (W(t_j) - W(t_(j-1)))$ 并交换求和次序，可将 $sum_(k=1)^n u_k W(t_k)$ 写为独立正态增量 $W(t_j) - W(t_(j-1))$ 的线性组合，故仍服从正态分布。
+]
+
+其数字特征为：
+- 均值函数：$mu_W (t) = E[W(t)] = 0$；
+- 协方差函数与自相关函数：$C_W (s, t) = R_W (s, t) = sigma^2 min{s, t}$（由独立增量过程性质直接得到）。
+
+对 $0 < t_1 < dots.c < t_n$，标准布朗运动 $(B_(t_1), dots.c, B_(t_n))$ 的联合密度为
+$ p_(t_1, dots.c, t_n) (x_1, dots.c, x_n) = product_(k=1)^n p_(t_k - t_(k-1)) (x_(k-1), x_k), $
+其中 $t_0 = 0, x_0 = 0$，转移密度 $p_t (x, y) = 1 / sqrt(2 pi t) exp(-(y - x)^2 / (2 t))$。
+
+==== 变换不变性
+
+若 ${W(t), t geq 0}$ 是标准维纳过程（$sigma = 1$），则下列变换得到的新过程仍为标准维纳过程：
++ #[缩放不变性：对任意 $c > 0$，$W_1 (t) = c W(t / c^2)$（$t geq 0$）；]
++ #[时间反演：$W_2 (t) = cases(t W(1/t) & t > 0, 0 & t = 0)$；]
++ #[时间平移增量：对任意 $h > 0$，$W_3 (t) = W(t + h) - W(h)$（$t geq 0$）；]
++ #[对称性：$W_4 (t) = -W(t)$（$t geq 0$）。]
+
+注：验证时只需说明新过程为均值 $0$、协方差函数为 $min{s, t}$ 且轨道几乎处处连续的高斯过程（并注意 $W_2$ 在 $t = 0$ 处的连续性）。
+
+==== 莱维构造
+
+用于证明标准布朗运动的存在性（在 $[0, 1]$ 上构造，再拼接到 $[0, oo)$）。核心引理：若 $X, tilde(X)$ 独立同分布于 $N(0, sigma^2)$，则
+$ Y := 1/2 (X + tilde(X)), quad Z := 1/2 (X - tilde(X)) $
+独立同分布于 $N(0, sigma^2 / 2)$，且 $X = Y + Z$。
+
+构造步骤：
++ #[令 $B_0 = 0$，取 $B_1 = xi_(0, 1) tilde N(0, 1)$。]
++ #[利用上述引理不断将区间二等分，递归地将第 $n$ 层的增量 $xi_(n, i) = B_(i/2^n) - B_((i-1)/2^n) tilde N(0, 2^(-n))$ 分解为第 $n+1$ 层的两个独立同分布增量 $xi_(n+1, 2i-1), xi_(n+1, 2i) tilde N(0, 2^(-(n+1)))$，并定义所有二进分点上的值 $B_(i/2^n)$。]
++ #[用分段线性函数插值得到连续函数列 ${B^((n))_t : 0 leq t leq 1}$，可证其以概率 $1$ 一致收敛到一条连续轨道 ${B_t : 0 leq t leq 1}$，且满足独立正态增量性。]
+
+=== 轨道性质
+
+==== 首达时与强马氏性
+
+对任意 $a in RR$，定义标准布朗运动首次到达 $a$ 的时刻（首达时）为
+$ tau_a := inf{t geq 0 : B_t = a}. $
+- *强马氏性*（定理 3.4.1）：设 $tau$ 为首达时（如 $tau_a$ 或 $r$ 时刻之后首达 $a$ 的时刻 $tau_a^((r))$），令 $hat(B)_t = B_(tau + t) - B_tau$，则在已知 ${tau < oo}$ 条件下，${hat(B)_t : t geq 0}$ 是标准布朗运动，且与 $tau$ 相互独立。
+- *反射原理*（推论 3.4.2）：对任意 $a > 0$，
+  $ P_0 (tau_a < t, B_t > a) = P_0 (tau_a < t, B_t < a). $
+- *首达时分布*（命题 3.4.3）：对任意 $a > 0$，$P_0 (tau_a leq t) = 2 P_0 (B_t > a)$，其概率密度函数为
+  $ p(t) = cases(a / sqrt(2 pi t^3) exp(-a^2 / (2 t)) & t > 0, 0 & "其他") $
+  特别地，$P_0 (tau_a < oo) = 1$（常返），但 $E[tau_a] = oo$（零常返）。
+- *首达时过程*：将 $a geq 0$ 视为时间参数，${tau_a : a geq 0}$ 为独立平稳增量过程，且由缩放不变性满足 $tau_(a c) =^d c^2 tau_a$。
+
+==== 局部性质与不可微性
+
+- *任意区间内非单调*：以概率 $1$，布朗运动轨道在任意非空开区间 $(a, b)$ 上都不是单调的。
+  #proof()[（思路）将 $[r, s]$（$r, s in QQ$）$n$ 等分，若单调则 $n$ 个独立正态增量必须全部同号，概率不超过 $2 dot 2^(-n) to 0$；再对可数个有理端点区间取并即得。]
+- *处处不可微*（命题 3.4.11）：布朗运动的轨道以概率 $1$ 处处不可微。
+
+==== 反正弦律
+
+令 $L_t := sup{s in [0, t] : B_s = 0}$ 表示 $[0, t]$ 内布朗运动最后一次经过零点的时刻。对任意 $t geq s geq 0$，
+$ P_0 (L_t leq s) = 2 / pi arcsin sqrt(s / t), $
+其概率密度函数为
+$ p(s) = cases(1 / (pi sqrt(s(t - s))) & s in (0, t), 0 & "其他") $
+含义：布朗运动在 $[0, t]$ 内的最后零点反而更容易落在靠近端点 $0$ 或 $t$ 的位置，而非中间。
+
+= 随机分析
+
+== 均方收敛
+
+=== 定义
+
+设二阶矩随机序列 ${X_n, n = 1, 2, dots.c}$ 与随机变量 $X$ 满足 $E[|X|^2] < oo$。若
+$ lim_(n -> oo) E(|X_n - X|^2) = 0, $
+则称 ${X_n}$ 均方收敛于 $X$，记作 $"l.i.m"_(n -> oo) X_n = X$（limit in mean）。
+
+=== 均方极限的性质
+
+设 $E[X_n^2] < oo, E[Y_n^2] < oo$：
++ #[若 $"l.i.m"_(n -> oo) X_n = X$，则 $E[X^2] < oo$。]
++ #[唯一性（均方意义下）：若 $"l.i.m"_(n -> oo) X_n = X$ 且 $"l.i.m"_(n -> oo) X_n = Y$，则 $E[(X - Y)^2] = 0$。]
++ #[线性性：若 $"l.i.m"_(n -> oo) X_n = X, "l.i.m"_(n -> oo) Y_n = Y$，则 $"l.i.m"_(n -> oo) (alpha X_n + beta Y_n) = alpha X + beta Y$。]
+
+=== 与期望的关系
+
+若 $"l.i.m"_(n -> oo) X_n = X$，$"l.i.m"_(n -> oo) Y_n = Y$，则：
++ #[$lim_(n -> oo) E(X_n) = E(X)$（即 $lim E = E "l.i.m"$）；]
++ #[$lim_(n -> oo) E(X_n^2) = E(X^2)$；]
++ #[$lim_(n, m -> oo) E(X_n Y_m) = E(X Y)$。]
+
+=== 均方收敛准则
+
+设 $E[X_n^2] < oo$，以下条件等价：
++ #[存在 $X$ 使得 $"l.i.m"_(n -> oo) X_n = X$；]
++ #[存在实数 $C$ 使得 $lim_(n, m -> oo) E(X_n X_m) = C$；]
++ #[$lim_(n, m -> oo) E|X_n - X_m|^2 = 0$（柯西准则）。]
+
+== 均方连续
+
+=== 定义
+
+设 ${X(t), t in T}$ 为二阶矩过程。若对某 $t_0 in T$ 有
+$ "l.i.m"_(t -> t_0) X(t) = X(t_0) quad ("即" lim_(h -> 0) E|X(t_0 + h) - X(t_0)|^2 = 0), $
+则称 ${X(t)}$ 在 $t_0$ 处均方连续；若对任意 $t in T$ 均方连续，则称在 $T$ 上均方连续。
+
+=== 与期望函数的关系
+
+若 ${X(t), t in T}$ 在 $T$ 上均方连续，则其期望函数 $mu_X (t) = E[X(t)]$ 在 $T$ 上连续。
+
+=== 与自相关函数的关系
+
+- 定理：${X(t), t in T}$ 在 $t in T$ 处均方连续 $iff$ 其自相关函数 $R_X (s, t) = E[X(s) X(t)]$ 在 $(t, t)$ 点连续。
+- 推论：若 $R_X (s, t)$ 在一切 $(t, t)$ 点连续，则在一切 $(s, t)$ 点连续。
+
+== 均方积分
+
+=== 定义与推广
+
+设 ${X(t), t in T}$ 为二阶矩过程，$[a, b] subset T$，$f(t)$ 为 $[a, b]$ 上的普通实值函数。对任意分划 $Delta: a = t_0 < t_1 < dots.c < t_n = b$，任取 $u_j in [t_(j-1), t_j]$，记 $Delta t_j = t_j - t_(j-1)$，$|Delta| = max_j Delta t_j$。若存在与分划和选点无关的随机变量 $Y$ 使得
+$ "l.i.m"_(|Delta| -> 0) sum_(j=1)^n f(u_j) X(u_j) Delta t_j = Y, $
+则称 $f(t) X(t)$ 在 $[a, b]$ 上均方可积，记作 $Y = integral_a^b f(t) X(t) dif t$。
+
+推广：
++ #[$f(t)$ 可推广为复值函数（按复模定义均方收敛）；]
++ #[$f(t)$ 可推广为二元函数 $h(s, t)$，定义新的随机过程 $Y(s) = integral_a^b h(s, t) X(t) dif t$；]
++ #[积分区间可推广为 $[a, +oo)$ 或 $(-oo, +oo)$。]
+
+=== 与期望、相关函数的关系
+
+设 ${X(t)}$ 为随机过程，$f(t), g(t)$ 为 $[a, b]$ 上的实值连续函数，则积分与期望可交换次序：
++ #[$E[integral_a^b f(t) X(t) dif t] = integral_a^b f(t) mu_X (t) dif t$；]
++ #[$E[integral_a^b f(s) X(s) dif s integral_a^b g(t) X(t) dif t] = integral_a^b integral_a^b f(s) g(t) R_X (s, t) dif s dif t$。]
+
+（复值函数情形下，第 (2) 式中将 $g(t)$ 替换为其共轭 $overline(g(t))$。）
+
 = 平稳过程
+
+== 定义
 
 motivation: if cannot find d.f. of $X$
 
@@ -1745,41 +2081,188 @@ try to find:
 
 因此关键是 $E X$ 和 $E(X_s X_t)$
 
+=== 严平稳过程
+
+对任意正整数 $n$，任意 $t_1, dots.c, t_n in T$ 及任意 $h$（满足 $t_k + h in T$），$(X(t_1), dots.c, X(t_n))$ 与 $(X(t_1 + h), dots.c, X(t_n + h))$ 具有相同的联合分布函数。
+
+=== 宽平稳过程
+
 （宽）平稳过程：
 - #[
     $forall t$，$E(X^2 (t))$ 存在 i.e. 二阶矩过程
 ]
 - #[
-    $M_X (t)$ 是关于 $t$ 的常值函数
+    $M_X (t)$ 是关于 $t$ 的常值函数（记作 $mu_X$）
 ]
 - #[
-    $R_X (t, t + tau) := E(X(t) X(t + tau))$ 是只和 $tau$ 有关，和 $t$ 无关的函数。
+    $R_X (t, t + tau) := E(X(t) X(t + tau))$ 是只和 $tau$ 有关，和 $t$ 无关的函数（记作 $R_X (tau)$；离散时间记作 $R_X (m)$）。
 ]
 
 维纳过程不是平稳过程。第三点不满足。
 
-自相关函数
+=== 高斯过程的平稳性
+
+若 ${X(t)}$ 为高斯（正态）过程，则其为严平稳过程 $iff$ 其为宽平稳过程（因高斯过程的有限维分布完全由均值函数与自相关函数决定）。
+
+== 相关函数
+
+=== 自相关函数的性质
+
+设平稳过程 ${X(t)}$ 的自相关函数为 $R_X (tau)$：
++ #[$R_X (0) = E[X^2 (t)] geq 0$；]
++ #[偶函数：$R_X (-tau) = R_X (tau)$；]
++ #[有界性：$|R_X (tau)| leq R_X (0)$（柯西-施瓦兹不等式）；]
++ #[非负定性：对任意 $n$、任意实数 $a_1, dots.c, a_n$、任意 $t_1, dots.c, t_n in T$，有
+    $ sum_(i=1)^n sum_(j=1)^n a_i a_j R_X (t_i - t_j) geq 0; $
+]
++ #[周期性：若 $X(t) = X(t + k)$，则 $R_X (tau)$ 以 $k$ 为周期。]
 
 #example()[
     $W = X + Y$，若 $X, Y$ 是平稳过程，则 $W$？
 
     非负可测函数的期望存在；$E[W^2] = E[(X + Y)^2] leq E[2X^2 + 2Y^2] < oo$。于是 $W$ 是二阶矩过程。
-
-
+    进一步地，若 $X, Y$ 平稳相关（见下），则 $R_W (tau) = R_X (tau) + R_(X Y) (tau) + R_(X Y) (-tau) + R_Y (tau)$ 仅依赖于 $tau$，故 $W$ 也为平稳过程。
 ]
 
-互相关函数
+=== 联合平稳与互相关函数
 
-$R_(X Y) (tau) = R_(Y X) (-tau)$，不说明 $R_(X Y)$ / $R_(Y X)$ 的奇偶性。
+设 ${X(t)}, {Y(t)}$ 为两个平稳过程。若互相关函数 $R_(X Y) (t, t + tau) = E[X(t) Y(t + tau)]$ 仅依赖于 $tau$，记作 $R_(X Y) (tau)$，则称二者平稳相关或联合平稳。
 
-== 随机分析
+基本性质：
++ #[$R_(X Y) (tau) = R_(Y X) (-tau)$，不说明 $R_(X Y)$ / $R_(Y X)$ 的奇偶性；]
++ #[$|R_(X Y) (tau)| leq sqrt(R_X (0) R_Y (0)) leq 1/2 (R_X (0) + R_Y (0))$。]
 
-均方收敛：$lim_(n -> oo) E(|X_n - X|^2) = 0$，记作 l.i.m (a.k.a. limit in mean)
+=== 均方连续性与自相关函数的关系
 
-连续性：$lim E = E "l.i.m"$
+设平稳过程 ${X(t), t in T}$ 的自相关函数为 $R_X (tau)$，则以下条件等价：
++ #[${X(t)}$ 在 $T$ 上均方连续；]
++ #[${X(t)}$ 在 $t = 0$ 处均方连续；]
++ #[$R_X (tau)$ 在 $tau = 0$ 处连续；]
++ #[$R_X (tau)$ 在 $T$ 上连续。]
 
-== 谱分析
+== 各态历经性（遍历性）
+
+=== 时间平均与定义
+
+思想：用单条样本轨道的时间平均替代集合（统计）平均。定义时间均值与时间相关函数：
+$ chevron.l X(t) chevron.r := lim_(T -> +oo) 1 / (2 T) integral_(-T)^T X(t) dif t, \
+  chevron.l X(t) X(t + tau) chevron.r := lim_(T -> +oo) 1 / (2 T) integral_(-T)^T X(t) X(t + tau) dif t. $
+
+定义（均方遍历性）：
++ #[设 ${X(t)}$ 为均方连续的平稳过程，若时间均值在均方意义下存在且 $chevron.l X(t) chevron.r = mu_X$，称关于均值具有遍历性。]
++ #[若对固定 $tau$，${X(t) X(t + tau)}$ 也为均方连续的平稳过程，且 $chevron.l X(t) X(t + tau) chevron.r = R_X (tau)$，称关于自相关函数具有遍历性。]
++ #[若 (1)、(2) 均成立，则称 ${X(t)}$ 为遍历过程。]
+
+（注：定义在 $[0, +oo)$ 上的平稳过程，将积分区间替换为 $[0, T]$ 并除以 $T$。）
+
+=== 均值遍历性定理
+
+均方连续的平稳过程关于均值具有遍历性
+$ iff lim_(T -> +oo) 1/T integral_0^(2 T) (1 - tau / (2 T)) [R_X (tau) - mu_X^2] dif tau = 0. $
+
+- 推论 1：等价于 $lim_(T -> +oo) 1/T integral_0^(2 T) (1 - tau / (2 T)) R_X (tau) dif tau = mu_X^2$。
+- 推论 2：若 $integral_(-oo)^(+oo) |R_X (tau)| dif tau < +oo$，则关于均值具有均方遍历性 $iff mu_X = 0$。
+
+=== 自相关函数遍历性定理
+
+设 ${X(t)}$ 均方连续平稳，且对给定 $tau$，${X(t) X(t + tau)}$ 也是均方连续的平稳过程，则 ${X(t)}$ 关于自相关函数具有遍历性
+$ iff lim_(T -> +oo) 1/T integral_0^(2 T) (1 - tau_1 / (2 T)) [B(tau_1) - R_X^2 (tau)] dif tau_1 = 0, $
+其中 $B(tau_1) = E[X(t) X(t + tau) X(t + tau_1) X(t + tau + tau_1)]$。
+
+= 谱分析
+
+== 功率谱密度
+
+=== 时间函数的能谱密度
 
 $scr(F)(x(t)) := $ $x(t)$ 的傅里叶变换
 
 傅里叶变换是正交变换，线性映射，保距。
+
+若 $x(t)$（$-oo < t < +oo$）绝对可积且满足狄利克雷条件，其傅里叶变换与反变换为
+$ F(omega) = integral_(-oo)^(+oo) x(t) e^(-i omega t) dif t, quad x(t) = 1 / (2 pi) integral_(-oo)^(+oo) F(omega) e^(i omega t) dif omega. $
+巴塞瓦尔（Parseval）等式：
+$ integral_(-oo)^(+oo) x^2 (t) dif t = 1 / (2 pi) integral_(-oo)^(+oo) |F(omega)|^2 dif omega, $
+称 $S(omega) = |F(omega)|^2$ 为能谱密度。
+
+=== 时间函数的功率谱密度
+
+对总能量无限的函数，作截尾函数 $x_T (t) = x(t) bold(1)_(|t| leq T)$，其傅里叶变换记作 $F_T (omega)$。平均功率的谱表示为
+$ lim_(T -> +oo) 1 / (2 T) integral_(-T)^T x^2 (t) dif t = 1 / (2 pi) integral_(-oo)^(+oo) (lim_(T -> +oo) |F_T (omega)|^2 / (2 T)) dif omega. $
+
+=== 随机过程的平均功率与功率谱密度
+
+设 ${X(t), -oo < t < +oo}$ 为均方连续随机过程，截尾过程 $X_T (t) = X(t) bold(1)_(|t| leq T)$ 的傅里叶变换为 $F_X (omega, T) = integral_(-T)^T X(t) e^(-i omega t) dif t$。定义：
+- 平均功率：$P = lim_(T -> +oo) 1 / (2 T) integral_(-T)^T E[X^2 (t)] dif t$（平稳过程时即 $R_X (0)$）；
+- 功率谱密度（自谱密度）：
+  $ S_X (omega) = lim_(T -> +oo) 1 / (2 T) E[|F_X (omega, T)|^2], $
+  满足 $P = 1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) dif omega$。
+
+=== 平稳序列的谱密度
+
+设 ${X_n, n = 0, plus.minus 1, plus.minus 2, dots.c}$ 为平稳序列，若 $sum_(m=-oo)^(+oo) |R_X (m)| < +oo$，定义其谱密度为
+$ S_X (omega) = sum_(m=-oo)^(+oo) R_X (m) e^(-i m omega), quad omega in [-pi, pi]. $
+
+== 功率谱密度的性质
+
+=== 基本性质
+
++ #[$S_X (omega)$ 是 $omega$ 的实的、非负的偶函数；]
++ #[可积性：$integral_(-oo)^(+oo) S_X (omega) dif omega = 2 pi R_X (0) < +oo$；]
++ #[若 $S_X (omega)$ 为 $omega$ 的有理函数，则必为偶数次多项式之比，且 $S_0 > 0$，分母次数大于分子次数、无实根。]
+
+=== 维纳-辛钦公式
+
+若平稳过程 ${X(t)}$ 的自相关函数 $R_X (tau)$ 绝对可积（$integral_(-oo)^(+oo) |R_X (tau)| dif tau < +oo$），则 $R_X (tau)$ 与 $S_X (omega)$ 构成傅里叶变换对：
+$ S_X (omega) = integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau, \
+  R_X (tau) = 1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) e^(i omega tau) dif omega. $
+因二者均为偶函数，也可写成余弦变换形式：
+$ S_X (omega) = 2 integral_0^(+oo) R_X (tau) cos(omega tau) dif tau, \
+  R_X (tau) = 1 / pi integral_0^(+oo) S_X (omega) cos(omega tau) dif omega. $
+
+=== 白噪声
+
+==== 理想白噪声
+
+均值为 $0$、功率谱密度在全频轴上为正常数的平稳过程：
+$ S_N (omega) = N_0 / 2 quad (omega in RR), quad R_N (tau) = N_0 / 2 delta(tau). $
+
+==== 限带白噪声
+
+功率谱密度仅在有限频带上为正常数、频带外为 $0$：
+- 低通型：$S_N (omega) = N_0 / 2 bold(1)_(|omega| leq W)$；
+- 带通型：$S_N (omega) = N_0 / 2 bold(1)_(omega_0 - W/2 leq |omega| leq omega_0 + W/2)$。
+
+=== 复平稳过程的功率谱密度
+
+对复平稳过程 $Z(t)$，定义 $S_Z (omega) = integral_(-oo)^(+oo) R_Z (tau) e^(-i omega tau) dif tau$，$R_Z (tau) = 1 / (2 pi) integral_(-oo)^(+oo) S_Z (omega) e^(i omega tau) dif omega$。此时 $S_Z (omega)$ 为实值（但未必是偶函数）。
+
+== 联合平稳过程的互谱密度
+
+=== 定义
+
+设联合平稳过程 $X(t), Y(t)$ 的互相关函数 $R_(X Y) (tau)$ 绝对可积，称其傅里叶变换为互谱密度：
+$ S_(X Y) (omega) = integral_(-oo)^(+oo) R_(X Y) (tau) e^(-i omega tau) dif tau. $
+
+=== 性质
+
++ #[傅里叶变换对：$R_(X Y) (tau) = 1 / (2 pi) integral_(-oo)^(+oo) S_(X Y) (omega) e^(i omega tau) dif omega$；]
++ #[共轭对称性：$S_(X Y) (omega) = overline(S_(Y X) (omega)) = S_(Y X) (-omega)$；]
++ #[截尾表示：$S_(X Y) (omega) = lim_(T -> +oo) 1 / (2 T) E[F_X (omega, T) overline(F_Y (omega, T))]$。]
+
+== 线性系统中的平稳过程
+
+=== 线性时不变系统
+
+用脉冲响应函数 $h(t)$ 描述线性时不变系统，输入 $x(t)$ 与输出 $y(t)$ 满足卷积关系：
+$ y(t) = integral_(-oo)^(+oo) h(u) x(t - u) dif u. $
+系统的频率响应函数为 $H(omega) = scr(F)(h(t)) = integral_(-oo)^(+oo) h(t) e^(-i omega t) dif t$。
+
+=== 随机过程通过线性系统
+
+设输入平稳过程 ${X(t)}$ 通过脉冲响应为 $h(t)$、频率响应为 $H(omega)$ 的线性时不变系统，输出为 ${Y(t)}$。则 ${Y(t)}$ 也是平稳过程，且与 ${X(t)}$ 联合平稳，满足：
++ #[$mu_Y = mu_X integral_(-oo)^(+oo) h(t) dif t$；]
++ #[$R_Y (tau) = integral_(-oo)^(+oo) integral_(-oo)^(+oo) h(tau_1) h(tau_2) R_X (tau + tau_1 - tau_2) dif tau_1 dif tau_2$；]
++ #[$R_(X Y) (tau) = integral_(-oo)^(+oo) R_X (lambda) h(tau - lambda) dif lambda$；]
++ #[$S_Y (omega) = |H(omega)|^2 S_X (omega)$；]
++ #[$S_(X Y) (omega) = H(omega) S_X (omega)$。]
