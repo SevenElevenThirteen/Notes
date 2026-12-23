@@ -1787,7 +1787,61 @@ $ cov(X(s), X(t)) = D(X(min{s, t})) $
       P{N(t, t + Delta t) geq 2} = o(Delta t). $
 ]
 
-注：教材命题 2.1.18 给出了等价表述：若独立增量计数过程满足 $lim_(s to 0^+) P(N_(t+s) - N_t != 0)/s = lim_(s to 0^+) P(N_(t+s) - N_t = 1)/s = lambda$，则为速率 $lambda$ 的泊松过程。
+注：教材命题 2.1.18 给出了等价表述：若独立增量计数过程满足
+$ lim_(s to 0^+) (P(N_(t+s) - N_t != 0)) / s
+  = lim_(s to 0^+) (P(N_(t+s) - N_t = 1)) / s
+  = lambda, $
+则为速率 $lambda$ 的泊松过程。
+
+#proof()[（与“基于泊松分布与独立增量”定义等价）
+    设前者为条件 (A)，本条为条件 (B)。
+
+    *(A) $imply$ (B)*：条件 (1)、(2) 相同。对任意 $t geq 0$ 与 $Delta t > 0$，由 $N(t, t + Delta t) tilde pi(lambda Delta t)$ 及泰勒展开：
+    $ P{N(t, t + Delta t) = 1}
+      &= lambda Delta t dot e^(-lambda Delta t) \
+      &= lambda Delta t (1 - lambda Delta t + o(Delta t))
+      = lambda Delta t + o(Delta t), $
+    $ P{N(t, t + Delta t) geq 2}
+      &= 1 - P{N(t, t + Delta t) = 0} - P{N(t, t + Delta t) = 1} \
+      &= 1 - (1 + lambda Delta t) e^(-lambda Delta t) \
+      &= 1 - (1 + lambda Delta t)(1 - lambda Delta t + (lambda Delta t)^2 / 2 + o((Delta t)^2)) \
+      &= (lambda Delta t)^2 / 2 + o((Delta t)^2) = o(Delta t). $
+
+    *(B) $imply$ (A)*：设 $o(Delta t)$ 条件配合平稳增量（或过程随机连续/余项关于 $t$ 一致）保证概率函数连续。固定 $s geq 0$，记
+    $ P_k (t) := P{N(s, s + t) = k}, quad t geq 0, space k = 0, 1, 2, dots.c $
+    由 $N(s, s) = 0$，有初始条件 $P_0 (0) = 1$，$P_k (0) = 0$（$k geq 1$）。注意到
+    $ P{N(t, t + Delta t) = 0}
+      &= 1 - P{N(t, t + Delta t) = 1} - P{N(t, t + Delta t) geq 2} \
+      &= 1 - lambda Delta t + o(Delta t). $
+
+    - 当 $k = 0$ 时，对任意 $t geq 0$ 和 $Delta t > 0$，由独立增量性：
+      $ P_0 (t + Delta t)
+        &= P{N(s, s + t) = 0, space N(s + t, s + t + Delta t) = 0} \
+        &= P_0 (t) [1 - lambda Delta t + o(Delta t)]. $
+      移项除以 $Delta t$ 并令 $Delta t to 0^+$，得 $P_0' (t^+) = -lambda P_0 (t)$。同理对 $t > 0$ 考虑 $t - Delta t$ 到 $t$ 的分解得左导数也为 $-lambda P_0 (t)$，故
+      $ P_0' (t) = -lambda P_0 (t), quad P_0 (0) = 1. $
+      解此微分方程得 $P_0 (t) = e^(-lambda t)$。
+
+    - 当 $k geq 1$ 时，按 $N(s + t, s + t + Delta t)$ 的取值 $0, 1, geq 2$ 分解并利用独立增量性：
+      $ P_k (t + Delta t)
+        &= P_k (t) [1 - lambda Delta t + o(Delta t)]
+           + P_(k-1) (t) [lambda Delta t + o(Delta t)] \
+        &quad + sum_(j=2)^k P_(k-j) (t) P{N(s + t, s + t + Delta t) = j}. $
+      其中最后一项满足
+      $ 0 &leq sum_(j=2)^k P_(k-j) (t) P{N(s + t, s + t + Delta t) = j} \
+          &leq P{N(s + t, s + t + Delta t) geq 2} = o(Delta t). $
+      故移项除以 $Delta t$ 并令 $Delta t to 0^+$（左导数同理），得柯尔莫哥洛夫前向微分方程：
+      $ P_k' (t) = -lambda P_k (t) + lambda P_(k-1) (t), quad P_k (0) = 0. $
+
+    下面用数学归纳法求解。假设 $P_(k-1) (t) = (lambda t)^(k-1) / ((k-1)!) e^(-lambda t)$（$k = 1$ 时即已证的 $P_0 (t) = e^(-lambda t)$）。两边同乘积分因子 $e^(lambda t)$：
+    $ dif / (dif t) (e^(lambda t) P_k (t))
+      = lambda e^(lambda t) P_(k-1) (t)
+      = lambda dot (lambda t)^(k-1) / ((k-1)!). $
+    从 $0$ 到 $t$ 积分并代入 $P_k (0) = 0$，得
+    $ e^(lambda t) P_k (t) = (lambda t)^k / (k!)
+      imply P_k (t) = (lambda t)^k / (k!) e^(-lambda t). $
+    该结果不依赖于 $s$，故对任意 $s, t geq 0$ 均有 $N(s + t) - N(s) tilde pi(lambda t)$。
+]
 
 ==== 基于指数分布与等待时间
 
@@ -1801,9 +1855,13 @@ $ S_n = inf{t geq 0 : N(t) geq n}, quad xi_n = S_n - S_(n-1). $
 #proof()[（验证 $N(t) tilde pi(lambda t)$）
     $k = 0$ 时，$P{N(t) = 0} = P{xi_1 > t} = exp(-lambda t)$。
 
-    $k geq 1$ 时，${N(t) = k} = {S_k leq t < S_(k+1)}$。记 $s_k = x_1 + dots.c + x_k$，锥形区域 $C(k; t) = {arrow(x) in RR^k : x_i geq 0, space s_k leq t}$，其体积为 $t^k / (k!)$。对 $(xi_1, dots.c, xi_(k+1))$ 的联合密度积分：
-    $ P{N(t) = k} &= integral_(C(k; t)) lambda^k e^(-lambda s_k) (integral_(t - s_k)^oo lambda e^(-lambda x_(k+1)) dif x_(k+1)) dif x_1 dots.c dif x_k \
-    &= integral_(C(k; t)) lambda^k e^(-lambda t) dif x_1 dots.c dif x_k = (lambda t)^k / (k!) exp(-lambda t). $
+    $k geq 1$ 时，${N(t) = k} = {S_k leq t < S_(k+1)}$。记 $s_k = x_1 + dots.c + x_k$，锥形区域 $C(k; t) = {bold(x) in RR^k : x_i geq 0, space s_k leq t}$，其体积为 $t^k / (k!)$。对 $(xi_1, dots.c, xi_(k+1))$ 的联合密度积分：
+    $ P{N(t) = k}
+      &= integral_(C(k; t)) lambda^k e^(-lambda s_k)
+         (integral_(t - s_k)^oo lambda e^(-lambda x_(k+1)) dif x_(k+1))
+         dif x_1 dots.c dif x_k \
+      &= integral_(C(k; t)) lambda^k e^(-lambda t) dif x_1 dots.c dif x_k \
+      &= (lambda t)^k / (k!) exp(-lambda t). $
     由指数分布的无记忆性，对任意固定 $T > 0$，剩余等待时间仍服从 $"Exp"(lambda)$ 且与 $N(T)$ 独立，从而可得独立平稳增量性。
 ]
 
@@ -1817,7 +1875,8 @@ $ S_n = inf{t geq 0 : N(t) geq n}, quad xi_n = S_n - S_(n-1). $
   $ cov(N(s), N(t)) = lambda min{s, t}, \
     R_N (s, t) = E[N(s) N(t)] = lambda min{s, t} + lambda^2 s t. $
 - 马氏性（推论 2.1.8）：对任意 $0 leq t_1 < dots.c < t_r < t < t + s$ 及 $0 leq k_1 leq dots.c leq k_r leq k leq l$，
-  $ P(N(t+s) = l | N(t) = k, N(t_1) = k_1, dots.c, N(t_r) = k_r) = P(N(t+s) = l | N(t) = k) = P(N(s) = l - k). $
+  $ &quad P(N(t+s) = l | N(t) = k, N(t_1) = k_1, dots.c, N(t_r) = k_r) \
+    &= P(N(t+s) = l | N(t) = k) = P(N(s) = l - k). $
 - 独立增量等价刻画：上述三种定义等价。
 
 ==== 到达时刻的条件分布
@@ -1825,12 +1884,15 @@ $ S_n = inf{t geq 0 : N(t) geq n}, quad xi_n = S_n - S_(n-1). $
 将泊松流视作 $RR_+$ 的随机子集 $Xi = {S_1, S_2, dots.c}$。给定 $T > 0$ 与事件 ${N(T) = k}$（$k geq 1$）：
 - $k = 1$ 时，$P(S_1 leq s | N(T) = 1) = s/T$（$0 < s < T$），即 $S_1 | {N(T) = 1} tilde U(0, T)$。
 - 一般 $k geq 1$ 时，$(S_1, dots.c, S_k)$ 在 ${N(T) = k}$ 下的条件联合密度为
-  $ f_(S_1, dots.c, S_k | N(T) = k) (s_1, dots.c, s_k) = (k!) / (T^k) dot bold(1)_({0 < s_1 < dots.c < s_k < T}), $
+  $ &quad f_(S_1, dots.c, S_k | N(T) = k) (s_1, dots.c, s_k) \
+    &= (k!) / (T^k) dot bold(1)_({0 < s_1 < dots.c < s_k < T}), $
   即与 $k$ 个独立同分布的 $U(0, T)$ 随机变量的顺序统计量 $U_((1)), dots.c, U_((k))$ 同分布。
 
 #proof()[（$k = 1$）
-    $ P(S_1 leq s | N(T) = 1) &= P(xi_1 leq s, xi_2 > T - xi_1) / P(N(T) = 1) \
-    &= (integral_0^s integral_(T-u)^oo lambda e^(-lambda u) lambda e^(-lambda v) dif v dif u) / (e^(-lambda T) lambda T) = (integral_0^s lambda e^(-lambda T) dif u) / (e^(-lambda T) lambda T) = s/T. $
+    $ P(S_1 leq s | N(T) = 1)
+      &= P(xi_1 leq s, xi_2 > T - xi_1) / P(N(T) = 1) \
+      &= (integral_0^s integral_(T-u)^oo lambda e^(-lambda u) lambda e^(-lambda v) dif v dif u) / (e^(-lambda T) lambda T) \
+      &= (integral_0^s lambda e^(-lambda T) dif u) / (e^(-lambda T) lambda T) = s/T. $
 ]
 
 ==== 由泊松分布与均匀分布构造
@@ -1878,34 +1940,99 @@ $ Z(t) := sum_(k=1)^(N(t)) Y_k quad (N(t) = 0 "时取" 0), $
 
 === 高斯分布与特征函数
 
-设随机向量 $arrow(X) = (X_1, dots.c, X_n)$。若 $Sigma$ 为 $n times n$ 正定矩阵且联合密度为
-$ f(arrow(x)) = 1 / sqrt((2 pi)^n |Sigma|) exp(-1/2 (arrow(x) - arrow(m)) Sigma^(-1) (arrow(x) - arrow(m))^T), $
-则称 $arrow(X) tilde N(arrow(m), Sigma)$ 服从 $n$ 维正态分布，其特征函数为
-$ phi_(arrow(X)) (arrow(t)) = E[exp(i arrow(t) arrow(X)^T)] = exp(i arrow(m) arrow(t)^T - 1/2 arrow(t) Sigma arrow(t)^T). $
+设列随机向量 $bold(X) = (X_1, dots.c, X_n)^T$。若 $Sigma$ 为 $n times n$ 实对称正定矩阵且联合密度为
+$ f(bold(x))
+  = 1 / sqrt((2 pi)^n |Sigma|)
+    exp(-1/2 (bold(x) - bold(m))^T Sigma^(-1) (bold(x) - bold(m))), $
+则称 $bold(X) tilde N(bold(m), Sigma)$ 服从 $n$ 维正态分布，其特征函数为
+$ phi_(bold(X)) (bold(t))
+  = E[exp(i bold(t)^T bold(X))]
+  = exp(i bold(t)^T bold(m) - 1/2 bold(t)^T Sigma bold(t)). $
 
-一般地，若 $Sigma$ 为半正定矩阵（允许不可逆/退化），且 $arrow(X)$ 的特征函数具有上述形式，则称 $arrow(X)$ 服从 $n$ 维高斯分布。高斯分布对任意线性变换封闭（$A arrow(X) + arrow(b) tilde N(A arrow(m) + arrow(b), A Sigma A^T)$），而正态分布仅对非退化线性变换封闭。
+#proof()[（特征函数）
+    因 $Sigma$ 对称正定，存在可逆对称正定矩阵 $Sigma^(1/2)$ 使得 $Sigma = (Sigma^(1/2))^2$。作变量代换 $bold(z) = Sigma^(-1/2) (bold(x) - bold(m))$，雅可比行列式为 $|Sigma^(1/2)| = sqrt(|Sigma|)$，于是 $bold(Z) = Sigma^(-1/2) (bold(X) - bold(m))$ 的联合密度为
+    $ f_(bold(Z)) (bold(z))
+      = 1 / sqrt((2 pi)^n) exp(-1/2 bold(z)^T bold(z))
+      = product_(k=1)^n 1 / sqrt(2 pi) exp(-z_k^2 / 2), $
+    即 $Z_1, dots.c, Z_n$ 相互独立且均服从 $N(0, 1)$。利用一维标准正态分布的特征函数 $phi_(Z_k) (u_k) = e^(-u_k^2 / 2)$，得
+    $ phi_(bold(Z)) (bold(u))
+      = E[exp(i bold(u)^T bold(Z))]
+      = product_(k=1)^n exp(-u_k^2 / 2)
+      = exp(-1/2 bold(u)^T bold(u)). $
+    又因 $bold(X) = bold(m) + Sigma^(1/2) bold(Z)$，令 $bold(u) = Sigma^(1/2) bold(t)$，即得
+    $ phi_(bold(X)) (bold(t))
+      &= E[exp(i bold(t)^T (bold(m) + Sigma^(1/2) bold(Z)))] \
+      &= exp(i bold(t)^T bold(m)) phi_(bold(Z)) (Sigma^(1/2) bold(t)) \
+      &= exp(i bold(t)^T bold(m) - 1/2 bold(t)^T Sigma bold(t)). $
+]
+
+一般地，若 $Sigma$ 为实对称半正定矩阵（允许不可逆/退化），且 $bold(X)$ 的特征函数具有上述形式，则称 $bold(X)$ 服从 $n$ 维高斯分布。高斯分布对任意线性变换封闭，而正态分布仅对非退化线性变换封闭：
+
+*引理（线性变换封闭性）*：若 $bold(X) tilde N(bold(m), Sigma)$，则对任意 $bold(A) in RR^(k times n)$ 与 $bold(b) in RR^k$，有
+$ bold(Y) = bold(A) bold(X) + bold(b)
+  tilde N(bold(A) bold(m) + bold(b), space bold(A) Sigma bold(A)^T). $
+
+#proof()[
+    对任意 $bold(s) in RR^k$，
+    $ phi_(bold(Y)) (bold(s))
+      &= E[exp(i bold(s)^T (bold(A) bold(X) + bold(b)))]
+      = exp(i bold(s)^T bold(b)) phi_(bold(X)) (bold(A)^T bold(s)) \
+      &= exp(i bold(s)^T (bold(A) bold(m) + bold(b))
+         - 1/2 bold(s)^T (bold(A) Sigma bold(A)^T) bold(s)). $
+    且 $bold(A) Sigma bold(A)^T$ 实对称，对任意 $bold(s) in RR^k$ 有 $bold(s)^T bold(A) Sigma bold(A)^T bold(s) = (bold(A)^T bold(s))^T Sigma (bold(A)^T bold(s)) geq 0$，故半正定。由特征函数唯一性定理即得结论。特别地，若 $Sigma$ 正定且 $"rank"(bold(A)) = k$，则 $bold(A) Sigma bold(A)^T$ 正定，此时 $bold(Y)$ 仍为非退化正态分布。
+]
 
 === 定义
 
-设随机过程 ${X(t), t in T}$。若对任意正整数 $n$ 及任意 $t_1, dots.c, t_n in T$，随机向量 $(X(t_1), dots.c, X(t_n))$ 服从 $n$ 维高斯（正态）分布，则称 ${X(t), t in T}$ 为高斯过程（正态过程）。
+设随机过程 ${X(t), t in T}$。若对任意正整数 $n$ 及任意 $t_1, dots.c, t_n in T$，随机向量 $(X(t_1), dots.c, X(t_n))^T$ 服从 $n$ 维高斯（正态）分布，则称 ${X(t), t in T}$ 为高斯过程（正态过程）。
 
 高斯过程必为二阶矩过程，记其均值函数为 $mu_X (t) = E[X(t)]$，协方差函数为 $C_X (s, t) = cov(X(s), X(t))$。
 
 === 性质
 
 + #[
-    *统计特性完全由一、二阶矩决定*：对任意 $t_1, dots.c, t_n in T$，$(X(t_1), dots.c, X(t_n))$ 的分布完全由 $mu_X (t)$ 与 $C_X (s, t)$ 确定。反之，给定任意实函数 $mu(t)$ 与对称非负定二元函数 $C(s, t)$，存在高斯过程使其均值和协方差函数恰好为 $mu$ 和 $C$。
+    *统计特性完全由一、二阶矩决定*：对任意 $t_1, dots.c, t_n in T$，$(X(t_1), dots.c, X(t_n))^T$ 的分布完全由 $mu_X (t)$ 与 $C_X (s, t)$ 确定。反之，给定任意实函数 $mu(t)$ 与对称非负定二元函数 $C(s, t)$，存在高斯过程使其均值和协方差函数恰好为 $mu$ 和 $C$。
+
+    #proof()[
+        对任意 $t_1, dots.c, t_n in T$，均值向量 $bold(m) = (mu_X (t_1), dots.c, mu_X (t_n))^T$ 与协方差矩阵 $Sigma = (C_X (t_i, t_j))_(n times n)$ 完全决定了特征函数 $phi_(bold(X)) (bold(t)) = exp(i bold(t)^T bold(m) - 1/2 bold(t)^T Sigma bold(t))$；由特征函数唯一性定理，全部有限维分布唯一确定。反之，给定 $mu(t)$ 与对称非负定 $C(s, t)$，任意有限时刻集上均存在对应高斯分布，且满足边缘相容性（由线性变换封闭性取坐标投影即得），故由柯尔莫哥洛夫扩张定理存在相应高斯过程。
+    ]
 ]
 + #[
     *独立过程判别*：称 ${X(t), t in T}$ 为独立随机过程，若对任意 $n geq 2$ 及互异的 $t_1, dots.c, t_n in T$，$X(t_1), dots.c, X(t_n)$ 相互独立。高斯过程是独立随机过程的充要条件是对任意 $s != t$ 有 $C_X (s, t) = 0$（对高斯向量，两两不相关等价于相互独立）。
+
+    #proof()[
+        必要性：相互独立蕴含两两独立，且高斯过程具有二阶矩，故对任意 $s != t$ 有 $C_X (s, t) = cov(X(s), X(t)) = 0$。
+
+        充分性：任取 $n geq 2$ 及互异的 $t_1, dots.c, t_n in T$，记 $bold(X) = (X(t_1), dots.c, X(t_n))^T$，均值 $m_k = mu_X (t_k)$，方差 $sigma_k^2 = C_X (t_k, t_k)$。由条件知协方差矩阵为对角阵 $Sigma = "diag"(sigma_1^2, dots.c, sigma_n^2)$，故特征函数分解为
+        $ phi_(bold(X)) (bold(t))
+          &= exp(i sum_(k=1)^n m_k t_k - 1/2 sum_(k=1)^n sigma_k^2 t_k^2) \
+          &= product_(k=1)^n exp(i m_k t_k - 1/2 sigma_k^2 t_k^2)
+          = product_(k=1)^n phi_(X(t_k)) (t_k). $
+        由特征函数唯一性定理知 $X(t_1), dots.c, X(t_n)$ 相互独立。
+    ]
 ]
 + #[
     *线性组合判别*：${X(t)}$ 为高斯过程 $iff$ 其任意有限多个随机变量的任意实线性组合为一维高斯（正态）随机变量。
+
+    #proof()[
+        任取 $t_1, dots.c, t_n in T$，记 $bold(X) = (X(t_1), dots.c, X(t_n))^T$。
+
+        必要性：对任意 $bold(a) in RR^n$，一维变量 $bold(a)^T bold(X)$ 是高斯向量 $bold(X)$ 的线性变换，由引理知其服从一维高斯分布 $N(bold(a)^T bold(m), bold(a)^T Sigma bold(a))$。
+
+        充分性：假设对任意 $bold(a) in RR^n$，$bold(a)^T bold(X)$ 服从一维高斯分布。特别地，取 $bold(a)$ 为标准基向量知每个 $X(t_k)$ 为一维高斯变量，故具有有限二阶矩，从而存在均值向量 $bold(m) = E[bold(X)]$ 与半正定协方差矩阵 $Sigma = cov(bold(X))$。对任意 $bold(t) in RR^n$，一维高斯变量 $Y = bold(t)^T bold(X)$ 满足 $E[Y] = bold(t)^T bold(m)$ 与 $D[Y] = bold(t)^T Sigma bold(t)$，于是
+        $ phi_(bold(X)) (bold(t))
+          = E[exp(i bold(t)^T bold(X))]
+          = phi_Y (1)
+          = exp(i bold(t)^T bold(m) - 1/2 bold(t)^T Sigma bold(t)). $
+        因此 $bold(X) tilde N(bold(m), Sigma)$，即 ${X(t)}$ 为高斯过程。
+    ]
 ]
 
 #example()[
     设 $X(t) = U cos omega_0 t + V sin omega_0 t$（$t geq 0$），其中 $U, V$ 独立且均服从 $N(0, sigma^2)$。对任意 $a_1, dots.c, a_n$ 与 $t_1, dots.c, t_n$，
-    $ sum_(k=1)^n a_k X(t_k) = (sum_(k=1)^n a_k cos omega_0 t_k) U + (sum_(k=1)^n a_k sin omega_0 t_k) V $
+    $ sum_(k=1)^n a_k X(t_k)
+      &= (sum_(k=1)^n a_k cos omega_0 t_k) U \
+      &quad + (sum_(k=1)^n a_k sin omega_0 t_k) V $
     是两独立正态变量的线性组合，仍为正态变量，故 ${X(t)}$ 为高斯过程。其 $mu_X (t) = 0$，$C_X (t_1, t_2) = sigma^2 cos omega_0 (t_1 - t_2)$。
 ]
 
@@ -1974,19 +2101,134 @@ $ Y := 1/2 (X + tilde(X)), quad Z := 1/2 (X - tilde(X)) $
 
 对任意 $a in RR$，定义标准布朗运动首次到达 $a$ 的时刻（首达时）为
 $ tau_a := inf{t geq 0 : B_t = a}. $
-- *强马氏性*（定理 3.4.1）：设 $tau$ 为首达时（如 $tau_a$ 或 $r$ 时刻之后首达 $a$ 的时刻 $tau_a^((r))$），令 $hat(B)_t = B_(tau + t) - B_tau$，则在已知 ${tau < oo}$ 条件下，${hat(B)_t : t geq 0}$ 是标准布朗运动，且与 $tau$ 相互独立。
+（类似地，对任意 $r geq 0$，可定义时刻 $r$ 之后首达 $a$ 的时刻 $tau_a^((r)) := inf{t geq r : B_t = a}$。）
+
+- *强马氏性*（定理 3.4.1）：设 $tau$ 为首达时（如 $tau_a$ 或 $tau_a^((r))$），令 $hat(B)_t = B_(tau + t) - B_tau$，则在已知 ${tau < oo}$ 条件下，${hat(B)_t : t geq 0}$ 是标准布朗运动，且与 $tau$ 相互独立。
+
+  #proof()[
+      首先注意到由轨道连续性，对任意 $s geq 0$，
+      $ {tau_a leq s}
+        = {inf_(q in QQ inter [0, s]) |B_q - a| = 0}
+        in sigma(B_u : 0 leq u leq s), $
+      故 $tau$ 为停时（$tau_a^((r))$ 同理）。作二进离散逼近：在 ${(k-1)/2^n leq tau < k/2^n}$（$k geq 1$）上定义 $tau_n := k/2^n$，在 ${tau = oo}$ 上令 $tau_n = oo$。于是 $tau_n$ 仅取可数个值，$tau_n arrow.b tau$，且每个事件 ${tau_n = k/2^n}$ 仅依赖时刻 $k/2^n$ 之前的轨道。
+
+      任取 $0 < t_1 < dots.c < t_m$，任意有界连续函数 $f: RR^m to RR$，以及任意事件 $A = {tau leq u}$（$u geq 0$，满足 $A subset {tau < oo}$）。记 $A_(n, k) := A inter {tau_n = k/2^n}$，其仍仅依赖时刻 $k/2^n$ 之前的轨道。由独立平稳增量性，在固定时刻 $k/2^n$ 之后，增量向量 $(B_(k/2^n + t_1) - B_(k/2^n), dots.c, B_(k/2^n + t_m) - B_(k/2^n))$ 与 $A_(n, k)$ 独立，且与 $(B_(t_1), dots.c, B_(t_m))$ 同分布。对 $k geq 1$ 求和得
+      $ &quad E[f(B_(tau_n + t_1) - B_(tau_n), dots.c, B_(tau_n + t_m) - B_(tau_n)) bold(1)_A] \
+        &= sum_(k=1)^oo E[f(B_(k/2^n + t_1) - B_(k/2^n), dots.c, B_(k/2^n + t_m) - B_(k/2^n)) bold(1)_(A_(n, k))] \
+        &= sum_(k=1)^oo E[f(B_(t_1), dots.c, B_(t_m))] P(A_(n, k)) \
+        &= E[f(B_(t_1), dots.c, B_(t_m))] P(A). $
+      在 ${tau < oo}$ 上，因 $tau_n arrow.b tau$ 且布朗轨道几乎处处连续，有 $B_(tau_n + t_j) - B_(tau_n) to B_(tau + t_j) - B_tau = hat(B)_(t_j)$（a.s.）。由 $f$ 的有界连续性及控制收敛定理，令 $n to oo$ 得
+      $ E[f(hat(B)_(t_1), dots.c, hat(B)_(t_m)) bold(1)_A]
+        = E[f(B_(t_1), dots.c, B_(t_m))] P(A). $
+      （上述等式对 $A = {tau < oo}$ 同样成立，只需令 $u to oo$。）由此可见：在条件 $P(dot | tau < oo)$ 下，${hat(B)_t}$ 的全部有限维分布与 ${B_t}$ 相同，且轨道几乎处处连续，故为标准布朗运动；同时它与 ${tau leq u}$（任意 $u geq 0$）相互独立，即与 $tau$ 相互独立。
+  ]
+
 - *反射原理*（推论 3.4.2）：对任意 $a > 0$，
   $ P_0 (tau_a < t, B_t > a) = P_0 (tau_a < t, B_t < a). $
+
+  #proof()[
+      令 $hat(B)_s := B_(tau_a + s) - B_(tau_a) = B_(tau_a + s) - a$（$s geq 0$）。在 ${tau_a < t}$ 上有 $tau_a < oo$ 及 $B_t - a = hat(B)_(t - tau_a)$。由强马氏性，在 ${tau_a < oo}$ 条件下 ${hat(B)_s}$ 为标准布朗运动且与 $tau_a$ 独立。利用正态分布关于 $0$ 的对称性，对任意 $u in [0, t)$ 均有 $P(hat(B)_(t - u) > 0) = P(hat(B)_(t - u) < 0) = 1/2$。按 $tau_a$ 取条件（或用全概率公式/积分），得
+      $ P_0 (tau_a < t, B_t > a)
+        &= P_0 (tau_a < t, hat(B)_(t - tau_a) > 0) \
+        &= 1/2 P_0 (tau_a < t) \
+        &= P_0 (tau_a < t, hat(B)_(t - tau_a) < 0)
+        = P_0 (tau_a < t, B_t < a). $
+  ]
+
 - *首达时分布*（命题 3.4.3）：对任意 $a > 0$，$P_0 (tau_a leq t) = 2 P_0 (B_t > a)$，其概率密度函数为
   $ p(t) = cases(a / sqrt(2 pi t^3) exp(-a^2 / (2 t)) & t > 0, 0 & "其他") $
   特别地，$P_0 (tau_a < oo) = 1$（常返），但 $E[tau_a] = oo$（零常返）。
-- *首达时过程*：将 $a geq 0$ 视为时间参数，${tau_a : a geq 0}$ 为独立平稳增量过程，且由缩放不变性满足 $tau_(a c) =^d c^2 tau_a$。
+
+  #proof()[
+      因 $P_0 (B_t = a) = 0$，结合反射原理得
+      $ P_0 (tau_a < t)
+        &= P_0 (tau_a < t, B_t > a) + P_0 (tau_a < t, B_t < a) \
+        &= 2 P_0 (tau_a < t, B_t > a). $
+      又因 $B_0 = 0 < a$ 且轨道连续，由介值定理有 ${B_t > a} subset {tau_a < t}$，且 $B_t / sqrt(t) =^d B_1 tilde N(0, 1)$，于是
+      $ P_0 (tau_a < t) = 2 P_0 (B_t > a) = 2 P_0 (B_1 > a / sqrt(t)). $
+      令 $t to oo$，得 $P_0 (tau_a < oo) = 2 P_0 (B_1 > 0) = 1$。再对 $s to t^+$ 取极限得分布函数
+      $ P_0 (tau_a leq t)
+        = lim_(s -> t^+) P_0 (tau_a < s)
+        = 2 P_0 (B_1 > a / sqrt(t))
+        = 2 (1 - Phi(a / sqrt(t))). $
+      对 $t > 0$ 求导得密度函数：
+      $ p(t)
+        &= dif / (dif t) [2 (1 - Phi(a / sqrt(t)))]
+        = -2 phi(a / sqrt(t)) dot (-a / (2 sqrt(t^3))) \
+        &= a / sqrt(2 pi t^3) exp(-a^2 / (2 t)). $
+      最后，因当 $t to oo$ 时 $exp(-a^2 / (2 t)) to 1$ 且 $integral_1^oo t^(-1/2) dif t = oo$，有
+      $ E[tau_a]
+        = a / sqrt(2 pi) integral_0^oo t^(-1/2) exp(-a^2 / (2 t)) dif t
+        = oo. $
+  ]
+
+- *首达时过程*（例 3.4.5–3.4.6）：将 $a geq 0$ 视为时间参数，${tau_a : a geq 0}$ 为独立平稳增量过程，满足尺度关系 $tau_(a c) =^d c^2 tau_a$（$c > 0$），且其拉普拉斯变换为
+  $ f(lambda, a) := E[e^(-lambda tau_a)] = e^(beta sqrt(lambda) a) quad (lambda > 0, space beta < 0), $
+  其中具体常数 $beta = -sqrt(2)$。
+
+  #proof()[
+      对任意 $a, b > 0$，因轨道连续，由 $B_0 = 0$ 出发到达 $a + b$ 必先经过 $a$，故 $tau_(a+b) - tau_a$ 恰好是新布朗运动 $hat(B)_t := B_(tau_a + t) - B_(tau_a)$ 首次到达 $b$ 的时刻。由强马氏性，$tau_(a+b) - tau_a$ 与 $tau_a$ 相互独立且与 $tau_b$ 同分布（多段增量同理），故 ${tau_a : a geq 0}$ 是独立平稳增量过程。
+
+      对尺度变换，取 $c > 0$，令 $X_t := B_(c^2 t) / c$，则 ${X_t}$ 仍是标准布朗运动，其首达 $a$ 的时刻满足
+      $ hat(tau)_a
+        = inf{t : B_(c^2 t) = a c}
+        = 1 / c^2 inf{s : B_s = a c}
+        = 1 / c^2 tau_(a c), $
+      从而 $tau_(a c) =^d c^2 tau_a$。
+
+      对拉普拉斯变换，固定 $lambda > 0$，由独立平稳增量性：
+      $ f(lambda, a + b)
+        &= E[e^(-lambda tau_a) e^(-lambda (tau_(a+b) - tau_a))] \
+        &= E[e^(-lambda tau_a)] E[e^(-lambda tau_b)]
+        = f(lambda, a) f(lambda, b). $
+      又因 $a mapsto tau_a$ 单调递增，故 $ln f(lambda, a)$ 关于 $a$ 单调递减且可加，必为线性函数 $ln f(lambda, a) = beta(lambda) a$，其中 $beta(lambda) = ln f(lambda, 1) < 0$。再由 $tau_a =^d a^2 tau_1$ 得
+      $ f(a^2 lambda, 1) = E[e^(-lambda a^2 tau_1)] = E[e^(-lambda tau_a)] = f(lambda, a)
+        imply beta(a^2 lambda) = beta(lambda) a. $
+      取 $lambda = 1$ 并把 $a^2$ 记为 $lambda$，得 $beta(lambda) = beta(1) sqrt(lambda)$。记 $beta := beta(1) < 0$ 即得 $f(lambda, a) = e^(beta sqrt(lambda) a)$。（直接积分首达时密度或由鞅 $e^(sqrt(2 lambda) B_t - lambda t)$ 可得 $beta = -sqrt(2)$。）
+  ]
 
 ==== 局部性质与不可微性
 
-- *任意区间内非单调*：以概率 $1$，布朗运动轨道在任意非空开区间 $(a, b)$ 上都不是单调的。
-  #proof()[（思路）将 $[r, s]$（$r, s in QQ$）$n$ 等分，若单调则 $n$ 个独立正态增量必须全部同号，概率不超过 $2 dot 2^(-n) to 0$；再对可数个有理端点区间取并即得。]
+- *任意区间内非单调*（命题 3.4.10）：以概率 $1$，布朗运动轨道在任意非空开区间 $(a, b)$ 上都不是单调的。
+
+  #proof()[
+      对任意 $0 < r < s$，记事件 $A_(r, s) := {B_t "在" [r, s] "上单调"}$。对任意正整数 $n$，将 $[r, s]$ 作 $n$ 等分，记 $r_(n, m) = r + m(s - r)/n$（$m = 0, 1, dots.c, n$）。则 $n$ 个增量 $B_(r_(n, m)) - B_(r_(n, m-1))$ 独立同分布于 $N(0, (s - r)/n)$。若 $A_(r, s)$ 发生，则这 $n$ 个增量必须全部 $geq 0$ 或全部 $leq 0$，于是
+      $ P_0 (A_(r, s))
+        &leq P_0 (B_(r_(n, m)) - B_(r_(n, m-1)) geq 0, space forall m) \
+        &quad + P_0 (B_(r_(n, m)) - B_(r_(n, m-1)) leq 0, space forall m) \
+        &= 2 dot 2^(-n). $
+      由 $n$ 的任意性得 $P_0 (A_(r, s)) = 0$。对任意开区间 $(a, b)$（$a < b$），总存在有理数 $r, s in QQ$ 满足 $a < r < s < b$，若 $B_t$ 在 $(a, b)$ 上单调则必在 $[r, s]$ 上单调，故由可数次可加性：
+      $ &quad P_0 (exists a < b, space B_t "在" (a, b) "上单调") \
+        &leq P_0 (union.big_(r, s in QQ, space 0 < r < s) A_(r, s)) \
+        &leq sum_(r, s in QQ, space 0 < r < s) P_0 (A_(r, s))
+        = 0. $
+  ]
+
 - *处处不可微*（命题 3.4.11）：布朗运动的轨道以概率 $1$ 处处不可微。
+
+  #proof()[
+      对整数 $N geq 0$，记事件
+      $ A_N := {exists t_0 in [N, N + 1], space lim_(t in [N, N+1], space t -> t_0) (B_t - B_(t_0)) / (t - t_0) "存在"}. $
+      由平稳增量性知 $P_0 (A_N) = P_0 (A_0)$，又 ${exists t_0 geq 0 "处可微"} subset union.big_(N=0)^oo A_N$，故只需证明 $P_0 (A_0) = 0$。
+
+      若 $A_0$ 发生且 $t_0 in [0, 1]$ 为可微点，则存在正整数 $M$ 及充分小的 $delta > 0$，使得
+      $ |B_t - B_(t_0)| leq M |t - t_0|, quad forall t in [0, 1] inter [t_0 - delta, t_0 + delta]. $
+      取整数 $N_0 geq 8$ 使得 $4 / N_0 < delta$。对任意 $n geq N_0$，由于 $4 / n leq 1/2$，必存在 $0 leq k leq n - 3$ 使得 $(k + i)/n in [0, 1] inter [t_0 - delta, t_0 + delta]$（$i = 0, 1, 2, 3$）：若 $t_0 leq 1/2$ 可取 $k = ceil(n t_0)$，若 $t_0 > 1/2$ 可取 $k = floor(n t_0) - 3$。于是对 $i = 0, 1, 2, 3$ 有 $|B_((k+i)/n) - B_(t_0)| leq 4 M / n$，由三角不等式得
+      $ |B_((k+i)/n) - B_((k+i-1)/n)| leq 8 M / n, quad i = 1, 2, 3. $
+      记该事件为 $A_(M, n, k)$，则有包含关系
+      $ A_0 subset union.big_(M=1)^oo union.big_(N_0=8)^oo inter.big_(n=N_0)^oo union.big_(k=0)^(n-3) A_(M, n, k). $
+      固定 $M, n, k$，三个增量 $B_((k+i)/n) - B_((k+i-1)/n)$（$i = 1, 2, 3$）相互独立且均与 $B_1 / sqrt(n)$ 同分布。由于
+      $ P_0 (1 / sqrt(n) |B_1| leq (8 M) / n)
+        = integral_(-8M / sqrt(n))^(8M / sqrt(n)) 1 / sqrt(2 pi) e^(-x^2 / 2) dif x
+        leq 16 M / sqrt(2 pi n)
+        leq 8 M / sqrt(n), $
+      得 $P_0 (A_(M, n, k)) leq (8 M / sqrt(n))^3$。因此对任意固定的 $M, N_0$ 及任意 $n geq N_0$，
+      $ P_0 (inter.big_(m=N_0)^oo union.big_(k=0)^(m-3) A_(M, m, k))
+        leq sum_(k=0)^(n-3) P_0 (A_(M, n, k))
+        leq n (8 M / sqrt(n))^3
+        = 512 M^3 / sqrt(n) arrow.r^(n -> oo) 0. $
+      对可数个 $M, N_0$ 取并，即得 $P_0 (A_0) = 0$。
+  ]
 
 ==== 反正弦律
 
@@ -1995,6 +2237,35 @@ $ P_0 (L_t leq s) = 2 / pi arcsin sqrt(s / t), $
 其概率密度函数为
 $ p(s) = cases(1 / (pi sqrt(s(t - s))) & s in (0, t), 0 & "其他") $
 含义：布朗运动在 $[0, t]$ 内的最后零点反而更容易落在靠近端点 $0$ 或 $t$ 的位置，而非中间。
+
+#proof()[（命题 3.4.14）
+    仅需考虑 $s in (0, t)$（端点处由连续性/极限即得）。因 $P_0 (B_s = 0) = 0$，以下默认 $B_s != 0$。事件 ${L_t leq s}$ 即轨道在 $[s, t]$ 中没有零点，等价于时刻 $s$ 之后的第一个零点大于 $t$。令 $tilde(B)_u := B_(u + s) - B_s$（$u geq 0$），则 ${tilde(B)_u}$ 是标准布朗运动且与 $B_s$ 相互独立；记
+    $ tau := inf{u geq 0 : B_(u + s) = 0} = inf{u geq 0 : tilde(B)_u = -B_s}, $
+    则 $P_0 (L_t leq s) = P_0 (tau > t - s)$。
+
+    给定 $B_s = x != 0$，$tau$ 即 ${tilde(B)_u}$ 首达 $-x$ 的时刻 $tilde(tau)_(-x)$。由对称性及首达时分布命题 3.4.3：
+    $ P_0 (tilde(tau)_(-x) > t - s)
+      &= 1 - P_0 (tilde(tau)_(|x|) leq t - s) \
+      &= 1 - 2 P_0 (tilde(B)_(t - s) > |x|)
+      = P_0 (|tilde(B)_(t - s)| leq |x|). $
+    由 $B_s$ 与 ${tilde(B)_u}$ 独立，对 $B_s$ 的密度积分得
+    $ P_0 (L_t leq s)
+      = integral_(-oo)^oo p_s (0, x) P_0 (|tilde(B)_(t - s)| leq |x|) dif x
+      = P_0 (|tilde(B)_(t - s)| leq |B_s|). $
+    作标准化：$W := B_s / sqrt(s)$，$Z := tilde(B)_(t - s) / sqrt(t - s)$，则 $W, Z$ 独立同分布于 $N(0, 1)$。改用极坐标 $W = R cos U$，$Z = R sin U$（$R > 0, U in (-pi, pi)$），由二维标准正态分布的旋转不变性知 $U tilde U(-pi, pi)$。于是
+    $ P_0 (L_t leq s)
+      &= P(sqrt(t - s) |Z| leq sqrt(s) |W|)
+      = P(|tan U| leq sqrt(s / (t - s))) \
+      &= P(|U| leq arcsin sqrt(s / t))
+         + P(|U| geq pi - arcsin sqrt(s / t)) \
+      &= 4 dot 1 / (2 pi) arcsin sqrt(s / t)
+      = 2 / pi arcsin sqrt(s / t). $
+    最后对 $s in (0, t)$ 求导得密度函数：
+    $ p(s)
+      &= 2 / pi dot 1 / sqrt(1 - s / t) dot dif / (dif s) (sqrt(s / t)) \
+      &= 2 / pi sqrt(t / (t - s)) dot 1 / (2 sqrt(s t))
+      = 1 / (pi sqrt(s(t - s))). $
+]
 
 = 随机分析
 
@@ -2061,7 +2332,10 @@ $ "l.i.m"_(|Delta| -> 0) sum_(j=1)^n f(u_j) X(u_j) Delta t_j = Y, $
 
 设 ${X(t)}$ 为随机过程，$f(t), g(t)$ 为 $[a, b]$ 上的实值连续函数，则积分与期望可交换次序：
 + #[$E[integral_a^b f(t) X(t) dif t] = integral_a^b f(t) mu_X (t) dif t$；]
-+ #[$E[integral_a^b f(s) X(s) dif s integral_a^b g(t) X(t) dif t] = integral_a^b integral_a^b f(s) g(t) R_X (s, t) dif s dif t$。]
++ #[
+    $ &quad E[integral_a^b f(s) X(s) dif s integral_a^b g(t) X(t) dif t] \
+      &= integral_a^b integral_a^b f(s) g(t) R_X (s, t) dif s dif t. $
+]
 
 （复值函数情形下，第 (2) 式中将 $g(t)$ 替换为其共轭 $overline(g(t))$。）
 
@@ -2180,7 +2454,8 @@ $scr(F)(x(t)) := $ $x(t)$ 的傅里叶变换
 傅里叶变换是正交变换，线性映射，保距。
 
 若 $x(t)$（$-oo < t < +oo$）绝对可积且满足狄利克雷条件，其傅里叶变换与反变换为
-$ F(omega) = integral_(-oo)^(+oo) x(t) e^(-i omega t) dif t, quad x(t) = 1 / (2 pi) integral_(-oo)^(+oo) F(omega) e^(i omega t) dif omega. $
+$ F(omega) &= integral_(-oo)^(+oo) x(t) e^(-i omega t) dif t, \
+  x(t) &= 1 / (2 pi) integral_(-oo)^(+oo) F(omega) e^(i omega t) dif omega. $
 巴塞瓦尔（Parseval）等式：
 $ integral_(-oo)^(+oo) x^2 (t) dif t = 1 / (2 pi) integral_(-oo)^(+oo) |F(omega)|^2 dif omega, $
 称 $S(omega) = |F(omega)|^2$ 为能谱密度。
@@ -2188,7 +2463,8 @@ $ integral_(-oo)^(+oo) x^2 (t) dif t = 1 / (2 pi) integral_(-oo)^(+oo) |F(omega)
 === 时间函数的功率谱密度
 
 对总能量无限的函数，作截尾函数 $x_T (t) = x(t) bold(1)_(|t| leq T)$，其傅里叶变换记作 $F_T (omega)$。平均功率的谱表示为
-$ lim_(T -> +oo) 1 / (2 T) integral_(-T)^T x^2 (t) dif t = 1 / (2 pi) integral_(-oo)^(+oo) (lim_(T -> +oo) |F_T (omega)|^2 / (2 T)) dif omega. $
+$ &quad lim_(T -> +oo) 1 / (2 T) integral_(-T)^T x^2 (t) dif t \
+  &= 1 / (2 pi) integral_(-oo)^(+oo) (lim_(T -> +oo) |F_T (omega)|^2 / (2 T)) dif omega. $
 
 === 随机过程的平均功率与功率谱密度
 
@@ -2235,7 +2511,10 @@ $ S_N (omega) = N_0 / 2 quad (omega in RR), quad R_N (tau) = N_0 / 2 delta(tau).
 
 === 复平稳过程的功率谱密度
 
-对复平稳过程 $Z(t)$，定义 $S_Z (omega) = integral_(-oo)^(+oo) R_Z (tau) e^(-i omega tau) dif tau$，$R_Z (tau) = 1 / (2 pi) integral_(-oo)^(+oo) S_Z (omega) e^(i omega tau) dif omega$。此时 $S_Z (omega)$ 为实值（但未必是偶函数）。
+对复平稳过程 $Z(t)$，定义
+$ S_Z (omega) &= integral_(-oo)^(+oo) R_Z (tau) e^(-i omega tau) dif tau, \
+  R_Z (tau) &= 1 / (2 pi) integral_(-oo)^(+oo) S_Z (omega) e^(i omega tau) dif omega. $
+此时 $S_Z (omega)$ 为实值（但未必是偶函数）。
 
 == 联合平稳过程的互谱密度
 
@@ -2262,7 +2541,12 @@ $ y(t) = integral_(-oo)^(+oo) h(u) x(t - u) dif u. $
 
 设输入平稳过程 ${X(t)}$ 通过脉冲响应为 $h(t)$、频率响应为 $H(omega)$ 的线性时不变系统，输出为 ${Y(t)}$。则 ${Y(t)}$ 也是平稳过程，且与 ${X(t)}$ 联合平稳，满足：
 + #[$mu_Y = mu_X integral_(-oo)^(+oo) h(t) dif t$；]
-+ #[$R_Y (tau) = integral_(-oo)^(+oo) integral_(-oo)^(+oo) h(tau_1) h(tau_2) R_X (tau + tau_1 - tau_2) dif tau_1 dif tau_2$；]
++ #[
+    $ R_Y (tau)
+      = integral_(-oo)^(+oo) integral_(-oo)^(+oo)
+        h(tau_1) h(tau_2) R_X (tau + tau_1 - tau_2)
+        dif tau_1 dif tau_2; $
+]
 + #[$R_(X Y) (tau) = integral_(-oo)^(+oo) R_X (lambda) h(tau - lambda) dif lambda$；]
 + #[$S_Y (omega) = |H(omega)|^2 S_X (omega)$；]
 + #[$S_(X Y) (omega) = H(omega) S_X (omega)$。]
