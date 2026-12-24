@@ -1295,7 +1295,7 @@ $ phi_X (t) = E(exp(i t X)), quad t in RR $
 
 特征函数总是存在，并满足
 $ phi_X (0) = 1, quad abs(phi_X (t)) leq 1, quad phi_X (-t) = Re(phi_X (t)) - i Im(phi_X (t)) $
-且 $phi_X(t)$ 关于 $t$ 一致连续。
+且 $phi_X (t)$ 关于 $t$ 一致连续。
 
 === 基本性质
 
@@ -1452,26 +1452,6 @@ $ (sum X_k - E(sum X_k))/sqrt(D(sum X_k)) = (sum X_k - n mu)/(sigma sqrt(n)) arr
     右端是标准正态分布 $N(0, 1)$ 的特征函数。由特征函数连续定理，标准化和依分布收敛于 $N(0, 1)$。
 ]
 
-// === 李雅普诺夫中心极限定理
-
-// 设 ${X_n}$ 相互独立，$E(X_k) = mu_k$、$D(X_k) = sigma_k^2 < oo$，并令
-// $ B_n^2 = sum_(k = 1)^n sigma_k^2 > 0 $
-// 若存在 $delta > 0$ 使
-// $ 1/B_n^(2 + delta) sum_(k = 1)^n E(abs(X_k - mu_k)^(2 + delta)) -> 0 $
-// 则
-// $ (sum_(k = 1)^n X_k - sum_(k = 1)^n mu_k)/B_n arrow.r^(d) N(0, 1) $
-
-// #proof()[
-//     记 $Y_k = X_k - mu_k$。设 $eta = min(delta, 1)$；由 Hölder 不等式，题设的 Lyapunov 条件也蕴含将 $delta$ 换成 $eta$ 后的同一条件。对固定 $t$，利用 $E(Y_k) = 0$ 及二阶 Taylor 展开，
-//     $ E(exp(i t Y_k/B_n)) = 1 - t^2 sigma_k^2/(2 B_n^2) + r_(k,n) $
-//     且存在只依赖于 $eta$ 的常数 $C$ 使
-//     $ sum_(k = 1)^n abs(r_(k,n))
-//     leq C abs(t)^(2 + eta)/B_n^(2 + eta) sum_(k = 1)^n E(abs(Y_k)^(2 + eta)) -> 0 $
-//     同时 Lyapunov 条件保证 $max_(k leq n) sigma_k^2/B_n^2 -> 0$。由独立性，标准化和的特征函数为上述各因子的乘积；各因子中二次项之和为
-//     $ -t^2/(2 B_n^2) sum_(k = 1)^n sigma_k^2 = -t^2/2 $
-//     令各因子减 $1$ 后的增量为 $u_(k,n)$。上述估计给出 $sum u_(k,n) -> -t^2/2$ 且 $max abs(u_(k,n)) -> 0$，故 $sum abs(u_(k,n))^2 -> 0$。利用 $log(1 + u) = u + O(abs(u)^2)$，因子乘积趋于 $exp(-t^2/2)$。再由特征函数连续定理，结论成立。
-// ]
-
 === 德莫弗–拉普拉斯定理
 
 若 $eta_n tilde b(n, p)$，其中 $0 < p < 1$，则
@@ -1533,7 +1513,7 @@ $ P{X_(n + m) = j | X_(t_1) = i_1, dots.c, X_(t_k) = i_k, X_m = i} = P{X_(n + m)
     $ cases(tau_i = 1 + 1/2 tau_(i - 1) + 1/2 tau_(i + 1) quad (1 leq i leq 9), tau_0 = tau_10 = 0) $
 ]
 
-=== 齐次马氏链与转移概率
+=== 转移概率与齐次马氏链
 
 ==== 转移概率
 
@@ -1594,7 +1574,7 @@ $ p_(i j) := p_(i j) (1) = P_(i j) (m, m + 1) $
 
 ==== CK 方程
 
-*定理（Chapman–Kolmogorov / C-K 方程）*：设 ${X_n}$ 为齐次马氏链，则对任意非负整数 $m, k$，有
+*Chapman–Kolmogorov / C-K 方程*：设 ${X_n}$ 为齐次马氏链，则对任意非负整数 $m, k$，有
 $ p_(i j) (m + k) = sum_(r in E) p_(i r) (m) p_(r j) (k) $
 写成矩阵形式即 $bold(P)(m + k) = bold(P)(m) bold(P)(k)$。特别地，$bold(P)(n) = bold(P)^n$，即 $n$ 步转移概率完全由一步转移概率矩阵决定。
 
@@ -1622,9 +1602,9 @@ $ p_(i j) (m + k) = sum_(r in E) p_(i r) (m) p_(r j) (k) $
 ==== 一维分布
 
 - *初始分布*：$p_j (0) = P{X_0 = j}$，写成行向量 $bold(p)(0) = (p_0(0), p_1(0), dots.c)$
-- $n$ 时刻*绝对分布*：$p_j (n) = P{X_n = j}$，写成行向量 $bold(p)(n) = (p_0(n), p_1(n), dots.c)$。
+- $n$ 时刻*绝对分布*：$p_j (n) = P{X_n = j}$，写成行向量 $bold(p)(n) = (p_0(n), p_1(n), dots.c)$
 
-由全概率公式，$p_j (n) = sum_(i in E) p_i (0) p_(i j) (n)$，即
+由全概率公式（枚举初始位置），$p_j (n) = sum_(i in E) p_i (0) p_(i j) (n)$，即
 $ bold(p)(n) = bold(p)(0) bold(P)(n) = bold(p)(0) bold(P)^n $
 注意分布行向量在左侧、转移矩阵在右侧；而在前文赌徒破产问题中求未来事件概率向量 $bold(phi)$ 时，方程为 $bold(phi) = bold(P) bold(phi)$，矩阵在左侧。
 
@@ -1634,26 +1614,75 @@ $ bold(p)(n) = bold(p)(0) bold(P)(n) = bold(p)(0) bold(P)^n $
 $ P{X_(n_1) = i_1, dots.c, X_(n_r) = i_r} = p_(i_1) (n_1) dot p_(i_1 i_2) (n_2 - n_1) dot dots.c dot p_(i_(r - 1) i_r) (n_r - n_(r - 1)) $
 由此可见，马氏链的所有有限维分布完全由初始分布和一步转移概率矩阵确定。
 
-=== 首达时与强马氏性
+=== 停时与强马氏性
 
-==== 停时与强马氏性
+==== 停时
 
-设 $cal(F)_n = sigma(X_0, X_1, dots.c, X_n)$ 为马氏链生成的自然滤子（表示截至时刻 $n$ 的全部历史信息）。若随机变量 $T : Omega to NN union {oo}$ 对任意 $n in NN$ 满足 ${T = n} in cal(F)_n$（等价地 ${T leq n} in cal(F)_n$），则称 $T$ 为*停时*（Stopping Time），即在时刻 $n$ 仅凭当前及过去信息即可判断 $T$ 是否发生。
+设 $cal(F)_n = sigma(X_0, X_1, dots.c, X_n)$ 为马氏链生成的自然滤子（表示截至时刻 $n$ 的全部历史信息）。若随机变量 $T : Omega to NN union {oo}$ 对任意 $n in NN$ 满足 ${T = n} in cal(F)_n$（等价地 ${T leq n} in cal(F)_n$），则称 $T$ 为*停时*（Stopping Time）。
 
-*定理（强马氏性）*：设 $T$ 为马氏链 ${X_n}$ 的停时。在事件 ${T < oo, X_T = i}$ 发生的条件下，停时之后的过程 ${X_(T + n)}_(n geq 0)$ 与停时之前的历史 $cal(F)_T$ 条件独立，且其概率分布与从状态 $i$ 出发的原马氏链完全相同。
+换言之，$T$ 是一种随机变量，判断它和 $n$ 的关系只需要 $n$ 时刻及之前的历史。
 
-==== 首达时与首达概率
+#example()[
+    判断 ${T leq n}$ 是否发生：
+
+    股价第一次涨到 100 元的时刻 $T$ 是停时，因前 $n$ 天的股价足以推断；
+
+    股价在一年内取最高点的时刻 $T$ 不是停时，因为必须完整一年的历史才能获知。
+]
+
+==== 强马氏性
+
+设 $T$ 为*齐次*马氏链 ${X_n}$ 的停时，记停时 $T$ 之前的历史 $sigma$-代数为
+$ cal(F)_T := {A in cal(F) : A inter {T = k} in cal(F)_k, quad forall k in NN} $
+（等价地，对任意 $k in NN$ 有 $A inter {T leq k} in cal(F)_k$）。在事件 ${T < oo, X_T = i}$ 发生的条件下（设 $P{T < oo, X_T = i} > 0$），停时之后的过程 ${X_(T + n)}_(n geq 0)$ 与停时之前的历史 $cal(F)_T$ 条件独立，且其概率分布与从状态 $i$ 出发的原马氏链 $P_i$ 完全相同。
+
+#proof()[
+    只需对任意 $A in cal(F)_T$（这是 $T$ 之前的一个历史），对任意的未来，证明有
+    $ &P{A, T < oo, X_T = i, X_(T+1) = i_1, dots.c, X_(T+m) = i_m}\
+    &= P{A, T < oo, X_T = i} dot P_i {X_0 = i, X_1 = i_1, dots.c, X_m = i_m} $
+
+    将事件 ${T < oo}$ 按 $T$ 的取值互斥分解为 $union.big_(k=0)^oo {T = k}$，记 $B_k := A inter {T = k}$
+    $ &P{A, T < oo, X_T = i, X_(T+1) = i_1, dots.c, X_(T+m) = i_m}\
+    &= sum_(k=0)^oo P{B_k, X_k = i, X_(k+1) = i_1, dots.c, X_(k+m) = i_m} $
+    由于 $A in cal(F)_T$，有 $B_k in cal(F)_k = sigma(X_0, dots.c, X_k)$，即其为 $X_k$ 之前的历史（*停时*的性质）。于是由普通马氏性及齐次性，即得
+    $ &P{B_k, X_k = i, X_(k+1) = i_1, dots.c, X_(k+m) = i_m}\
+    =& P{B_k, X_k = i} dot P{X_(k+1) = i_1, dots.c, X_(k+m) = i_m | B_k, X_k = i} quad "（乘法公式）"\
+    =& P{B_k, X_k = i} dot P{X_(k+1) = i_1, dots.c, X_(k+m) = i_m | X_k = i} quad "（未来和过去"B_k"无关）"\
+    =& P{B_k, X_k = i} dot P_i {X_0 = i, X_1 = i_1, dots.c, X_m = i_m} quad "（齐次性）" $
+    之后是简单的提公因式与代数推演，略去了条件概率不存在等平凡情况。即证。
+]
+#divider()
+
+普通马氏性只在*固定时刻* $n$ 上保证“未来与过去无关”。若把时刻换成一般的随机时刻 $T$，而 $T$ 的判定偷看了未来信息，那么条件 ${T = k}$ 会隐含对未来的筛选，从而扭曲未来的条件分布（即使马氏链具有齐次性也无法挽救）。
+
+#example()[
+    设 $T$ 为股价在一年内*最后一次*回到 $100$ 元的时刻（$T$ 不是停时）。在 $T$ 时刻确实有 $X_T = 100$，但从此之后的未来过程中，股价在这一年结束前再也不能回到 $100$ 元，这与一条从 $100$ 元重新出发的原马氏链的分布完全不同。
+]
+
+停时的特殊性在于条件 ${T = k} in cal(F)_k$：它保证“在时刻 $k$ 停下来”这件事只依赖截至 $k$ 时刻的历史，没有泄露未来信息，因此可以安全地将 $A inter {T = k}$ 并入过去并应用普通马氏性；再配合齐次性，转移概率与 $k$ 无关，才得以把各个 ${T = k}$ 合并回统一的 ${T < oo, X_T = i}$。
+
+#divider()
+
+推而广之，若判定 ${T leq n}$ 的发生需要前 $f(n)$ 步的历史，若 $f(n) < +oo$ 总是成立，可记
+$ g(n) = max{n, sp max_(k leq n) {f(k)}} $
+显然 $g(n) < +oo$ 总成立。考虑随机变量 $T' = g(T)$，那么判定 ${T' leq n}$ 只需要 $n$ 时刻及之前的历史，于是改造后的 $T'$ 是停时。
+
+=== 首达
+
+==== 首达时
 
 对状态 $j in E$，定义从出发时刻起的*首达时*（First Hitting Time / 首次返回时）：
 $ T_j := inf{n geq 1 : X_n = j} $
 若集合为空则规定 $T_j = +oo$。从状态 $i$ 出发到达 $j$ 的首达时常记为 $T_(i j)$，显然 $T_j$ 是停时。（若允许 $n = 0$，即 $sigma_j := inf{n geq 0 : X_n = j}$，则称为*首中时*；当 $i = j$ 时 $sigma_j = 0$ 而 $T_j geq 1$。）
+
+==== 首达概率
 
 定义由 $i$ 出发经 $n$ 步首次到达 $j$ 的 *$n$ 步首达概率*：
 $ f_(i j)^((n)) := P_i {T_j = n} = P{X_n = j, X_k != j sp (1 leq k < n) | X_0 = i} $
 记由 $i$ 出发在有限步内到达 $j$ 的*首达概率*为
 $ f_(i j) := P_i {T_j < oo} = sum_(n=1)^oo f_(i j)^((n)) $
 
-*定理（首达分解公式）*：对任意 $i, j in E$ 及 $n geq 1$，首达概率与转移概率满足
+*首达分解*：对任意 $i, j in E$ 及 $n geq 1$，首达概率与转移概率满足
 $ p_(i j)^((n)) = sum_(k=1)^n f_(i j)^((k)) p_(j j)^((n - k)) $
 其中约定 $p_(j j)^((0)) = 1$。
 
