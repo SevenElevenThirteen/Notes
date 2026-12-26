@@ -1693,7 +1693,7 @@ $ p_(i j)^((n)) = sum_(k=1)^n f_(i j)^((k)) p_(j j)^((n - k)) $
     &= sum_(k=1)^n f_(i j)^((k)) p_(j j)^((n - k)) $
 ]
 
-== 状态的分类与空间分解
+== 状态分类与空间分解
 
 === 可达、互通与不可约性
 
@@ -1726,11 +1726,6 @@ $ p_(i j)^((n)) = sum_(k=1)^n f_(i j)^((k)) p_(j j)^((n - k)) $
 
 对状态 $i in E$，若有限时间内返回 $i$ 的概率 $f_(i i) = P_i {T_i < oo} = 1$，称状态 $i$ 是*常返的*（Recurrent）；若 $f_(i i) < 1$，称状态 $i$ 是*非常返的*或*暂留的*（Transient）。
 
-记 $N_i = sum_(n=1)^oo bold(1)_({X_n = i})$ 为从 $i$ 出发返回 $i$ 的总次数。由强马氏性：
-- 若 $f_(i i) < 1$，则恰返回 $k$ 次的概率为 $P_i {N_i = k} = f_(i i)^k (1 - f_(i i))$（几何分布），于是 $P_i {N_i < oo} = 1$，且平均返回次数 $E_i [N_i] = sum_(n=1)^oo p_(i i)^((n)) = f_(i i)/(1 - f_(i i)) < oo$；
-
-- 若 $f_(i i) = 1$，则 $P_i {N_i = oo} = 1$，即以概率 $1$ 无穷次返回 $i$，且 $E_i [N_i] = sum_(n=1)^oo p_(i i)^((n)) = +oo$。
-
 ==== 正常返、零常返与平均返回时间
 
 对常返状态 $i$（$f_(i i) = 1$），定义其*平均返回时间*（平均回访时间）为
@@ -1748,40 +1743,49 @@ $ d_i = gcd{n geq 1 : p_(i i)^((n)) > 0} $
 
 若状态 $i$ 既是*正常返的*，又是*非周期的*，则称 $i$ 是*遍历的*（Ergodic）。
 
-==== 判定
+==== 性质
 
-期望返回次数 $E(N_j) = E(sum_n [X_n = j]) = sum_n p_(j j)^((n)) $
+记 $N_j = sum_(n=1)^oo bold(1)_({X_n = j})$ 为从 $j$ 出发返回 $j$ 的总次数，初始在 $j$ 不算在内。
 
-- 状态 $j$ 常返 $iff E(N_j) = +oo$；
+期望返回次数 $E(N_j) = sum_(n geq 1) E(bold(1)_{X_n = j}) = sum_(n geq 1) p_(j j)^((n)) $
 
-- 状态 $j$ 非常返 $iff E(N_j) < +oo$，且此时有 $E(N_j) = 1/(1 - f_(j j))$。
+- 状态 $j$ 常返（$f_(j j) = 1$） $iff E(N_j) = +oo$；
+- 状态 $j$ 非常返（$f_(j j) < 1$） $iff E(N_j) < +oo$，且此时有 $E(N_j) = f_(j j)/(1 - f_(j j))$
 
 #proof()[
-    利用首达分解公式 $p_(j j)^((n)) = sum_(k=1)^n f_(j j)^((k)) p_(j j)^((n - k))$（$n geq 1$），记母函数 $P_(j j)(s) = sum_(n=0)^oo p_(j j)^((n)) s^n$ 与 $F_(j j)(s) = sum_(n=1)^oo f_(j j)^((n)) s^n$（$|s| < 1$）。两边同乘 $s^n$ 求和得
-    $ P_(j j)(s) - 1 = F_(j j)(s) P_(j j)(s) imply P_(j j)(s) = 1/(1 - F_(j j)(s)) $
-    令 $s -> 1^-$，由单调收敛定理（Abel 定理），即得 $sum_(n=0)^oo p_(j j)^((n)) = 1/(1 - f_(j j))$。
+    若 $f_(j j) < 1$，则恰返回 $k$ 次的概率为 $P_j {N_j  = k} = f_(j j)^k (1 - f_(j j))$，服从*几何分布*。于是 $P_j {N_j < oo} = 1$，且平均返回次数 $E_j (N_j) = f_(i i)/(1 - f_(i i)) < oo$
+
+    若 $f_(j j) = 1$，则 $P_j {N_j > k} = 1^k = 1$，进而 $P_j {N_j = oo} = 1$（以概率 $1$ 无穷次返回 $j$），且 $E_j (N_j) = sum_(n=1)^oo n P_j {N_j = n} = +oo$
 ]
 
 推论：
-- 若 $j$ 非常返，则对任意 $i in E$ 有 $sum_(n=1)^oo p_(i j)^((n)) = f_(i j) / (1 - f_(j j)) < +oo$，从而 $lim_(n -> oo) p_(i j)^((n)) = 0$。
+- 若 $j$ 非常返，则从 $i$ 出发访问 $j$ 的期望次数为 $f_(i j) / (1 - f_(j j)) < +oo$（首达分解），从而 $lim_(n -> oo) p_(i j)^((n)) = 0$。
 
-- 若 $j$ 常返且周期为 $d$，则 $lim_(n -> oo) p_(j j)^((n d)) = d/mu_j$（其中 $d/(+oo) = 0$）。特别地：
-  - $j$ 零常返时，$lim_(n -> oo) p_(j j)^((n)) = 0$；（$mu_j = +oo$）
+- #[
+    若 $j$ 常返且周期为 $d$，则 $lim_(n -> oo) p_(j j)^((n d)) = 1/(mu_j slash d) = d/mu_j$（其中 $d/(+oo) = 0$）。特别地：
+    - $j$ 零常返时，$lim_(n -> oo) p_(j j)^((n)) = 0$；（$mu_j = +oo$）
+    - $j$ 遍历（非周期正常返）时，$lim_(n -> oo) p_(j j)^((n)) = 1/mu_j > 0$
 
-  - $j$ 遍历（非周期正常返）时，$lim_(n -> oo) p_(j j)^((n)) = 1/mu_j > 0$。
+    平均每 $mu$ 步返回一次。在 $n -> oo$ 时，走 $n$ 步到达的位置认为是随机的，于是恰好在起点的概率即 $1/mu$。而零常返的返回时间 $+oo$，几乎总是不在起点。
+
+    对于周期状态 $d > 1$，虽然 $n -> oo$ 时的位置在多个状态间轮换，极限不存在，但仍可每 $d$ 步观测一次，化为 $d = 1$ 的情况。（或者对概率和取平均 $1/n sum p_(j j)^((n)) sp (n -> oo)$，也得到 $1/mu$）
+
+    $mu sp tilde $ 周期；$p sp tilde$ 频率，而周期$times$频率 $=1 sp tilde mu times p = 1$
+]
 
 ==== 类性质
 
 若 $i <-> j$，则
 - $i$ 与 $j$ 同为常返或同为非常返；若同为常返，则同为正常返或同为零常返；
-- $i$ 与 $j$ 具有相同的周期，即 $d_i = d_j$。
+- $i$ 与 $j$ 具有相同的周期，即 $d_i = d_j$
 
 #proof()[
     因 $i <-> j$，存在正整数 $m, k$ 使得 $p_(i j)^((m)) > 0$ 且 $p_(j i)^((k)) > 0$。对任意 $n geq 0$，由 C-K 方程有
     $ p_(i i)^((m + n + k)) geq p_(i j)^((m)) p_(j j)^((n)) p_(j i)^((k)) $
     - 对 $n$ 求和可知 $sum_n p_(i i)^((n))$ 与 $sum_n p_(j j)^((n))$ 同敛散，故常返性相同；
+
     - 取 $n -> oo$ 可知正常返/零常返性相同。
-    - 取 $n = 0$ 得 $p_(i i)^((m + k)) > 0$，故 $d_i | (m + k)$；对任意满足 $p_(j j)^((n)) > 0$ 的 $n$，有 $p_(i i)^((m + n + k)) > 0$，故 $d_i | (m + n + k)$，从而 $d_i | n$，即 $d_i | d_j$。由对称性亦有 $d_j | d_i$，故 $d_i = d_j$。
+    - 取 $n = 0$ 得 $p_(i i)^((m + k)) > 0$，故 $d_i | (m + k)$；对任意满足 $p_(j j)^((n)) > 0$ 的 $n$，有 $p_(i i)^((m + n + k)) > 0$，故 $d_i | (m + n + k)$，二式相减得 $d_i | n$，这说明 $d_i$ 是集合 ${n: p_(j j)^((n)) > 0}$ 的公约数。而 $d_j$ 依定义为该集合的最大公约数，于是 $d_i | d_j$。由对称性亦有 $d_j | d_i$，故 $d_i = d_j$。
 ]
 
 注：常返性、非常返性、正常返性、零常返性、周期性与遍历性均为*类性质*，即同一互通等价类中的所有状态共同享有这些性质。
@@ -1810,9 +1814,9 @@ $ S_r = {j in C : exists n geq 0 " s.t. " n equiv r (mod d) " 且 " p_(i_0 j)^((
 ==== 有限链与不可约链的状态空间性质
 
 有限状态马氏链：设 $|E| < oo$，则
-- 必存在常返状态（所有非常返状态构成的集合 $D$ 不可能是非空闭集）；
-- 不存在零常返状态，即所有常返状态均为正常返；
-- 至少存在一个正常返闭集。
+- 必存在*常返状态*（所有非常返状态构成的集合 $D$ 不可能是非空闭集）；
+- 不存在零常返状态，即所有常返状态均为*正常返*；
+- 至少存在一个*正常返闭集*。
 
 #proof()[
     若无常返态，即所有状态均非常返，则对任意 $i, j in E$ 均有 $lim_(n -> oo) p_(i j)^((n)) = 0$。由于 $E$ 有限，求和与极限可交换，故
@@ -1822,43 +1826,68 @@ $ S_r = {j in C : exists n geq 0 " s.t. " n equiv r (mod d) " 且 " p_(i_0 j)^((
     同理，若常返闭集 $C$ 为有限零常返类，则对任意 $j in C$ 有 $lim_(n -> oo) p_(i j)^((n)) = 0$，对 $j in C$ 求和同样得出 $1 = 0$ 的矛盾，故有限链无零常返态。
 ]
 
-不可约链：
+#divider()
+
+推论：不可约链仅有一个互通等价类 $E$
 - 不可约链的所有状态同为非常返、同为零常返或同为正常返；
-- 有限不可约链必为正常返链。
+- *有限*不可约链必为*正常返链*。
 
 == 击中概率与格林函数
 
 === 击中概率与吸收时间
 
+==== 击中概率
+
 设 $A subset.eq E$ 为状态空间的子集，定义从初始时刻起进入 $A$ 的*首中时*（击中时间）：
 $ sigma_A := inf{n geq 0 : X_n in A} $
-（若集合为空则规定 $sigma_A = +oo$）。定义从状态 $i$ 出发在有限步内击中 $A$ 的*击中概率*为
+（若集合为空则规定 $sigma_A = +oo$）。定义从状态 $i$ 出发在*有限步*内击中 $A$ 的*击中概率*为
 $ h_A (i) := P_i {sigma_A < oo} $
 
-*定理（击中概率的最小非负解刻画）*：向量 $h_A = (h_A (i))_(i in E)$ 是如下线性方程组的*最小非负解*：
+之前定义过 $j in E$ 的首达时，现在把概念推广的任意子集 $A subset.eq E$
+
+==== 击中概率的求解
+
+向量 $h_A = (h_A (i))_(i in E)$ 是如下线性方程组的*最小非负解*：
 $ cases(
     h(i) = 1 & quad i in A,
     h(i) = sum_(j in E) p_(i j) h(j) & quad i in.not A
 ) $
-即对满足上述方程组的任意非负解 $h(i) geq 0$，均有 $h(i) geq h_A (i)$（$forall i in E$）。
+即对满足上述方程组的任意非负解 $h(i) geq 0$，均有 $h(i) geq h_A (i)$（$forall i in E$）
 
 #proof()[
     *验证 $h_A$ 为非负解*：当 $i in A$ 时显然 $sigma_A = 0$，故 $h_A (i) = 1$；当 $i in.not A$ 时，按第一步转移结果做条件分解（First-Step Analysis）：
     $ h_A (i) = sum_(j in E) P_i {X_1 = j} P_i {sigma_A < oo | X_1 = j} = sum_(j in E) p_(i j) h_A (j) $
-    *证明最小性*：设 $h$ 为任意非负解。对 $n = 0, 1, 2, dots.c$，用数学归纳法证明 $h(i) geq P_i {sigma_A leq n}$：
-    - 当 $n = 0$ 时，若 $i in A$ 则 $h(i) = 1 = P_i {sigma_A leq 0}$；若 $i in.not A$ 则 $h(i) geq 0 = P_i {sigma_A leq 0}$。
-    - 假设对 $n$ 成立。对 $i in A$ 结论显然成立；对 $i in.not A$，有
+
+    *证明最小性*：设 $h$ 为任意非负解，对 $n$ 归纳证明 $h(i) geq P_i {sigma_A leq n}$：
       $ h(i) = sum_(j in E) p_(i j) h(j) geq sum_(j in E) p_(i j) P_j {sigma_A leq n} = P_i {sigma_A leq n + 1} $
-    令 $n -> oo$，由概率下连续性即得 $h(i) geq P_i {sigma_A < oo} = h_A (i)$。
+    令 $n -> oo$，由概率下连续性即得 $h(i) geq P_i {sigma_A < oo} = h_A (i)$
 ]
 
-同理，定义从 $i$ 出发首次击中 $A$ 的*期望吸收时间（平均击中时间）* $k_A (i) := E_i [sigma_A]$，则 $k_A$ 是如下方程组的最小非负解：
+==== 判别常返性
+
+对不可约链 $E$，考虑如下方程：
+$ cases(x_i = 1 quad & i = s, x_i = sum p_(i j) x_j quad & i != s) $
+- 若 $exists s in E$ 使得在 $[0, 1]$ 上只有恒为 1 的解，则 $E$ 常返；
+- 若 $exists s in E$ 使得在 $[0, 1]$ 上有不恒为 1 的解，则 $E$ 非常返。
+
+#proof()[
+    任取 $j in E$，考察关于 $j$ 的击中概率。
+
+    若 $j$ 常返，则 $P_i {sigma_j < +oo} = 1 sp (forall i in E)$；
+    反之，若所有击中概率为 1，则由首步分析 $P_j (sigma_j < +oo) = sum p_(j i) P_i {sigma_j < +oo | X_1 = i } = 1$，于是 $j$ 常返。
+
+    又由最小非负解性，$h_j (i) equiv 1$ 为方程组的唯一解。
+]
+
+==== 吸收时间
+
+定义从 $i$ 出发首次击中 $A$ 的*期望吸收时间（平均击中时间）* $k_A (i) := E_i (sigma_A)$，则 $k_A$ 是如下方程组的*最小非负解*：
 $ cases(
     k(i) = 0 & quad i in A,
     k(i) = 1 + sum_(j in.not A) p_(i j) k(j) & quad i in.not A
 ) $
 
-注：前文赌徒破产引例中关于 $phi_i$ 与 $tau_i$ 的线性方程组正是上述两类方程在 $A = {0, 10}$ 时的特例。对于有限状态空间且能从非常返态必达 $A$ 的情形，解通常唯一；但在无限状态空间中方程组可能存在多个非负解（例如常数解 $h equiv 1$ 总是第一个方程组的解），此时必须取*最小非负解*。
+证明是类似的。
 
 === 格林函数
 
@@ -1868,28 +1897,45 @@ $ G_A (i, j) := E_i [sum_(n=0)^(sigma_A - 1) bold(1)_({X_n = j})] = sum_(n=0)^oo
 $ G(i, j) := sum_(n=0)^oo p_(i j)^((n)) = E_i [sum_(n=0)^oo bold(1)_({X_n = j})] $
 其含义为从 $i$ 出发访问状态 $j$ 的总期望次数（计入 $n = 0$ 时刻）。
 
-基本性质：
-- 与首达概率的关系：当 $i != j$ 时 $G(i, j) = f_(i j) G(j, j) = f_(i j)/(1 - f_(j j))$，而 $G(j, j) = 1/(1 - f_(j j))$；故 $G(i, j) < +oo$ 对所有 $i$ 成立（当 $i = j$ 时即判定 $j$ 为非常返态）。
-- 递推方程：$G(i, j) = delta_(i j) + sum_(k in E) p_(i k) G(k, j)$（同理对 $i, j in.not A$ 有 $G_A (i, j) = delta_(i j) + sum_(k in.not A) p_(i k) G_A (k, j)$）。
-- 与期望击中时间的关系：对所有 $i in.not A$，将访问各非常返态的期望次数求和即得总期望时间：
-  $ k_A (i) = E_i [sigma_A] = sum_(j in.not A) G_A (i, j) $
-- *有限吸收链的基本矩阵*：设有限状态链的吸收态（或目标集 $A$）排在前面、非常返态 $D = E without A$ 排在后面，一步转移概率矩阵可分块写为
-  $ bold(P) = mat(bold(I), bold(0); bold(R), bold(Q)) $
-  则截断格林函数矩阵恰好是*基本矩阵*（Fundamental Matrix）：
-  $ bold(N) = (bold(I) - bold(Q))^(-1) = sum_(n=0)^oo bold(Q)^n = (G_A (i, j))_(i, j in D) $
-  由此可直接求得：从非常返态出发落入各吸收态的吸收概率矩阵为 $bold(B) = bold(N) bold(R)$，期望吸收时间向量为 $bold(k)_D = bold(N) bold(1)$。
+- #[
+    求解
+    $ G(i, j) &= [i = j] + sum_(k in E) p_(i k) G(k, j)\
+    G_A (i, j) &= [i = j] + sum_(k in.not A) p_(i k) G_A (k, j) quad (i, j in.not A) $
+
+    矩阵形式 $bold(G) = bold(I) + bold(P G)$，但 $bold(I - P)$ 必然不可逆，因为其行和均为 0，$(bold(I - P))bold(1) = bold(0)$
+]
+
+- #[
+    与首达概率：
+    $ cases(
+        G(j, j) = display(1/(1 - f_(j j))),
+        G(i, j) = display(f_(i j)/(1 - f_(j j)) quad (i != j))
+    ) $
+]
+- #[
+    与期望击中时间：
+    $ k_A (i) = E_i [sigma_A] = sum_(j in.not A) G_A (i, j) $
+]
+- #[
+    *有限吸收链的基本矩阵*：设有限状态链的吸收态（或目标集 $A$）排在前面、非常返态 $D = E without A$ 排在后面，一步转移概率矩阵可分块写为
+    $ bold(P) = mat(bold(I)_A, bold(0); bold(R), bold(Q)) $
+    则截断格林函数矩阵恰好是*基本矩阵*（Fundamental Matrix）：
+    $ bold(N) = (bold(I)_D - bold(Q))^(-1) = sum_(n=0)^oo bold(Q)^n = (G_A (i, j))_(i, j in D) $
+    由此可直接求得：从非常返态出发落入各吸收态的吸收概率矩阵为 $bold(B) = bold(N) bold(R)$，期望吸收时间向量为 $bold(k)_D = bold(N) bold(1)$。
+]
 
 == 平稳分布与遍历定理
 
-=== 不变分布与可逆分布
+=== 平稳分布
 
-==== 平稳分布（不变分布）的定义与性质
+==== 定义
 
 设 $bold(P)$ 为马氏链 ${X_n, n in NN}$ 的一步转移概率矩阵。若状态空间 $E$ 上的概率分布 $pi = (pi_j)_(j in E)$（即 $pi_j geq 0$ 且 $sum_(j in E) pi_j = 1$）满足
 $ pi = pi bold(P), quad "即" sp pi_j = sum_(i in E) pi_i p_(i j) sp (forall j in E) $
 则称 $pi$ 为马氏链的*平稳分布*（Stationary Distribution），亦称*不变分布*（Invariant Distribution）或不变概率测度。
 
-性质：
+==== 性质
+
 - *时间不变性*：若初始分布 $bold(p)(0) = pi$，则由数学归纳法可知对任意 $n geq 0$ 均有 $bold(p)(n) = pi bold(P)^n = pi$，此时 ${X_n}$ 构成严平稳随机过程。
 - *凸性*：若 $pi_1, pi_2$ 均为平稳分布，则对任意 $lambda in [0, 1]$，凸组合 $lambda pi_1 + (1 - lambda) pi_2$ 也是平稳分布。
 - *有限链的特征值解释*：对于有限状态马氏链，$bold(P) bold(1) = bold(1)$ 表明 $1$ 必是 $bold(P)$ 的右特征值，从而也是左特征值；平稳分布对应特征值为 $1$ 且分量非负归一的左特征向量。
@@ -1908,22 +1954,8 @@ $ pi_j = 1/mu_j > 0, quad forall j in E $
 - 存在*无穷多个*平稳分布 $iff$ 至少存在两个正常返闭集（此时所有平稳分布构成各正常返闭集上唯一平稳分布的凸包）；
 - *有限状态链*至少存在一个正常返闭集，因此*恒有平稳分布*；特别地，*有限不可约链*必存在唯一平稳分布。
 
-#example()[
-    求前文带有两个反射壁的 $5$ 点随机游动的平稳分布。
 
-    由一步转移概率矩阵，该链不可约、有限且非周期。解方程组 $pi = pi bold(P)$：
-    $ cases(
-        pi_1 = 1/3 pi_2,
-        pi_2 = pi_1 + 1/3 pi_2 + 1/3 pi_3,
-        pi_3 = 1/3 pi_2 + 1/3 pi_3 + 1/3 pi_4,
-        pi_4 = 1/3 pi_3 + 1/3 pi_4 + pi_5,
-        pi_5 = 1/3 pi_4
-    ) $
-    由前四式解得 $3 pi_1 = pi_2 = pi_3 = pi_4 = 3 pi_5$，代入归一条件 $sum_(i=1)^5 pi_i = 1$ 得唯一平稳分布：
-    $ pi = (1/11, sp 3/11, sp 3/11, sp 3/11, sp 1/11) $
-]
-
-==== 可逆分布与细致平衡条件
+=== 可逆分布
 
 设 $pi = (pi_j)_(j in E)$ 为概率分布。若对任意 $i, j in E$ 均满足*细致平衡条件*（Detailed Balance Condition）：
 $ pi_i p_(i j) = pi_j p_(j i) $
