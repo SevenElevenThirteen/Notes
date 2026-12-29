@@ -4,11 +4,29 @@
 \geometry{left=1.54cm, right=1.54cm, top=2.18cm, bottom=2.18cm}
 
 \usepackage{tikz}%绘图
-\usetikzlibrary{calc}%计算
+\usetikzlibrary{calc, arrows.meta, positioning}%计算
+\tikzset{
+    vtx/.style={circle, fill=black, inner sep=1.7pt, outer sep=0pt},
+    vtxA/.style={circle, fill=black, inner sep=1.9pt, outer sep=0pt},
+    vtxB/.style={circle, draw=black, fill=white, thick, inner sep=1.9pt, outer sep=0pt},
+    gedge/.style={semithick},
+    dedge/.style={semithick, -{Stealth[length=5pt]}}
+}
 
 \usepackage{circuitikz}%画电路图
 
-\usepackage{amsmath, amssymb}%数学
+\usepackage{amsmath, amssymb, amsthm}%数学
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\proofname}{Proof}
 
 \usepackage{array}%表格基础设置
 \usepackage{longtable}%跨页表格
@@ -31,6 +49,16 @@
 \newcommand{\false}{\mathbf{F}}
 
 \newcommand{\field}[1]{\mathbb{#1}}%域
+
+% Graph theory macros
+\newcommand{\indeg}{\deg^-}
+\newcommand{\outdeg}{\deg^+}
+\newcommand{\vconn}{\kappa}
+\newcommand{\econn}{\lambda}
+\newcommand{\chr}{\chi}
+\newcommand{\chri}{\chi'}
+\newcommand{\cpoly}[2]{P_{#1}(#2)}
+\newcommand{\gcomp}[1]{\overline{#1}}
 
 % \setcounter{chapter}{-1}
 
@@ -776,5 +804,1005 @@ Can't use emptyset for {\heiti Cartesian Product}.
             Field & commutative ring with identity, nonzero elements invertible \\
             \bottomrule
         \end{longtable}
+
+\chapter{Graphs}
+
+\section{Fundamentals, Special Graphs, and Representations}
+
+\subsection{Graph Models and Basic Terminology}
+
+\begin{definition}[Undirected Graph]
+A \textbf{graph} $G = (V, E)$ consists of a nonempty set $V$ of \textbf{vertices} (or \textbf{nodes}) and a set $E$ of \textbf{edges}. Each edge has either one or two vertices associated with it, called its \textbf{endpoints}; an edge is said to \textbf{connect} its endpoints. A graph is \textbf{finite} if both $V$ and $E$ are finite, and \textbf{infinite} otherwise. Unless stated otherwise, all graphs considered here are finite.
+\end{definition}
+
+An edge connecting a vertex to itself is called a \textbf{loop}. If $m \ge 2$ distinct edges are associated with the same unordered pair of vertices $\{u, v\}$, they are called \textbf{multiple (parallel) edges}, and $\{u, v\}$ has \textbf{multiplicity} $m$. A \textbf{simple graph} has no loops and no multiple edges; its edges can be identified directly with $2$-element subsets $\{u, v\} \subseteq V$.
+
+\begin{definition}[Directed Graph]
+A \textbf{directed graph} (or \textbf{digraph}) $G = (V, E)$ consists of a nonempty set of vertices $V$ and a set of \textbf{directed edges} (or \textbf{arcs}) $E$. Each directed edge is associated with an ordered pair of vertices $(u, v)$, said to \textbf{start} at its \textbf{initial vertex} $u$ and \textbf{end} at its \textbf{terminal (end) vertex} $v$. A directed graph with no loops and no multiple directed edges is a \textbf{simple directed graph}.
+\end{definition}
+
+Removing the orientation from every directed edge of a digraph yields its \textbf{underlying undirected graph}. A graph containing both directed and undirected edges is called a \textbf{mixed graph}.
+
+\begin{longtable}[h]{l l l l}
+    \toprule
+    \textbf{Type} & \textbf{Edges} & \textbf{Multiple Edges?} & \textbf{Loops?} \\
+    \midrule
+    Simple graph & Undirected & No & No \\
+    Multigraph & Undirected & Yes & No \\
+    Pseudograph & Undirected & Yes & Yes \\
+    Simple directed graph & Directed & No & No \\
+    Directed multigraph & Directed & Yes & Yes \\
+    Mixed graph & Directed and undirected & Yes & Yes \\
+    \bottomrule
+\end{longtable}
+
+\begin{remark}[Modeling Checklist]
+Graphs model social networks (acquaintanceship, influence, collaboration), communication networks (telephone call graphs), information networks (web and citation graphs), software design (module dependency and precedence graphs), and transportation networks. When building a graph model, three questions determine its type: (1) Are edges undirected, directed, or mixed? (2) Are multiple edges allowed? (3) Are loops allowed?
+\end{remark}
+
+\subsubsection{Degrees and the Handshaking Theorem}
+
+Let $G = (V, E)$ be an undirected graph.
+\begin{itemize}
+    \item Two vertices $u, v$ are \textbf{adjacent} (or \textbf{neighbors}) if there is an edge $e$ with endpoints $u$ and $v$. The edge $e$ is \textbf{incident with} $u$ and $v$, and \textbf{connects} $u$ and $v$.
+    \item The \textbf{neighborhood} of $v$ is $N(v) = \{u \in V : \{u, v\} \text{ is an edge of } G\}$. For $A \subseteq V$, $N(A) = \bigcup_{v \in A} N(v)$.
+    \item The \textbf{degree} of $v$, denoted $\deg(v)$, is the number of edges incident with $v$, except that each loop at $v$ contributes $2$ to $\deg(v)$.
+    \item A vertex is \textbf{isolated} if $\deg(v) = 0$, and \textbf{pendant} if $\deg(v) = 1$.
+    \item We denote the minimum and maximum degrees of $G$ by $\delta(G) = \min_{v \in V} \deg(v)$ and $\Delta(G) = \max_{v \in V} \deg(v)$.
+    \item The \textbf{degree sequence} of $G$ lists the degrees of all vertices in nonincreasing order. A sequence $d_1, d_2, \dots, d_n$ is \textbf{graphic} if it is the degree sequence of some simple graph.
+\end{itemize}
+
+\begin{theorem}[Handshaking Theorem]
+Let $G = (V, E)$ be an undirected graph with $m = |E|$ edges. Then
+\[
+    2m = \sum_{v \in V} \deg(v).
+\]
+This identity holds even when $G$ has multiple edges and loops.
+\end{theorem}
+
+\begin{proof}
+We count edge--vertex incidences in two ways. Summing $\deg(v)$ over all $v \in V$ gives the total number of half-edges (incidences) attached to vertices. On the other hand, each edge $e \in E$ contributes exactly $2$ to this sum: if $e$ connects two distinct vertices $u$ and $v$, it contributes $1$ to $\deg(u)$ and $1$ to $\deg(v)$; if $e$ is a loop at $v$, it contributes $2$ to $\deg(v)$ by definition. Hence $\sum_{v \in V} \deg(v) = 2|E| = 2m$.
+\end{proof}
+
+\begin{corollary}
+Every undirected graph has an even number of vertices of odd degree.
+\end{corollary}
+
+\begin{proof}
+Partition $V = V_1 \cup V_2$, where $V_1$ is the set of vertices of even degree and $V_2$ is the set of vertices of odd degree. By the Handshaking Theorem,
+\[
+    2|E| = \sum_{v \in V_1} \deg(v) + \sum_{v \in V_2} \deg(v).
+\]
+Since $2|E|$ and $\sum_{v \in V_1} \deg(v)$ are both even, $\sum_{v \in V_2} \deg(v)$ must be even. Each term in the latter sum is odd, so there must be an even number of terms; i.e., $|V_2|$ is even.
+\end{proof}
+
+In a directed graph $G = (V, E)$, if $(u, v)$ is an edge, $u$ is \textbf{adjacent to} $v$ and $v$ is \textbf{adjacent from} $u$. The \textbf{in-degree} $\indeg(v)$ is the number of edges with $v$ as terminal vertex, and the \textbf{out-degree} $\outdeg(v)$ is the number of edges with $v$ as initial vertex. A loop at $v$ contributes $1$ to both $\indeg(v)$ and $\outdeg(v)$.
+
+\begin{theorem}[Directed Handshaking Theorem]
+Let $G = (V, E)$ be a directed graph. Then
+\[
+    \sum_{v \in V} \indeg(v) = \sum_{v \in V} \outdeg(v) = |E|.
+\]
+\end{theorem}
+
+\begin{proof}
+Every directed edge $(u, v) \in E$ has exactly one initial vertex ($u$) and exactly one terminal vertex ($v$), including the case $u = v$. Thus each edge contributes exactly $1$ to $\sum_{v \in V} \outdeg(v)$ and exactly $1$ to $\sum_{v \in V} \indeg(v)$, so both sums equal $|E|$.
+\end{proof}
+
+\subsection{Special Types of Graphs}
+
+We introduce several fundamental families of simple graphs.
+
+\begin{itemize}
+    \item \textbf{Complete graphs} $K_n$ ($n \ge 1$): simple graph on $n$ vertices with exactly one edge between every pair of distinct vertices. We have $|V(K_n)| = n$, $|E(K_n)| = \binom{n}{2} = \frac{n(n-1)}{2}$, and every vertex has degree $n - 1$.
+    \item \textbf{Cycles} $C_n$ ($n \ge 3$): vertices $v_1, \dots, v_n$ and edges $\{v_1, v_2\}, \{v_2, v_3\}, \dots, \{v_{n-1}, v_n\}, \{v_n, v_1\}$. We have $|V(C_n)| = n$, $|E(C_n)| = n$, and every vertex has degree $2$.
+    \item \textbf{Wheels} $W_n$ ($n \ge 3$): obtained from $C_n$ by adding one new central vertex (the hub) adjacent to all $n$ vertices of $C_n$. We have $|V(W_n)| = n + 1$ and $|E(W_n)| = 2n$. The hub has degree $n$ and each rim vertex has degree $3$.
+    \item \textbf{$n$-Cubes (Hypercubes)} $Q_n$ ($n \ge 1$): vertices are all $2^n$ binary strings of length $n$, with an edge between two strings iff they differ in exactly one bit position. We have $|V(Q_n)| = 2^n$, $|E(Q_n)| = n 2^{n-1}$ (by the Handshaking Theorem), and every vertex has degree $n$.
+    \item \textbf{Bipartite graphs}: a simple graph $G = (V, E)$ is \textbf{bipartite} if $V$ can be partitioned into two disjoint subsets $V_1, V_2$ (a \textbf{bipartition}) such that every edge connects a vertex in $V_1$ and a vertex in $V_2$.
+    \item \textbf{Complete bipartite graphs} $K_{m,n}$ ($m, n \ge 1$): bipartite graph with $|V_1| = m$, $|V_2| = n$, and an edge between every vertex of $V_1$ and every vertex of $V_2$. Thus $|V(K_{m,n})| = m + n$ and $|E(K_{m,n})| = mn$.
+    \item \textbf{Regular graphs}: a simple graph is \textbf{$k$-regular} (or \textbf{regular}) if every vertex has degree $k$. For instance, $K_n$ is $(n-1)$-regular, $C_n$ is $2$-regular, $Q_n$ is $n$-regular, and $K_{m,n}$ is regular iff $m = n$.
+    \item \textbf{Complementary graphs}: the \textbf{complement} $\gcomp{G}$ of a simple graph $G = (V, E)$ has vertex set $V$, and $\{u, v\} \in E(\gcomp{G}) \iff \{u, v\} \notin E(G)$ for distinct $u, v \in V$. Clearly $|E(G)| + |E(\gcomp{G})| = \binom{|V|}{2}$. A simple graph is \textbf{self-complementary} if $G \cong \gcomp{G}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % K_5
+    \begin{scope}[xshift=-4.6cm]
+        \foreach \i in {0,...,4} {
+            \node[vtx] (k\i) at ({90+72*\i}:1.1) {};
+        }
+        \foreach \i in {0,...,4} {
+            \foreach \j in {\i,...,4} {
+                \ifnum\i<\j \draw[gedge] (k\i) -- (k\j); \fi
+            }
+        }
+        \node at (0,-1.55) {$K_5$};
+    \end{scope}
+
+    % C_5
+    \begin{scope}[xshift=0cm]
+        \foreach \i in {0,...,4} {
+            \node[vtx] (c\i) at ({90+72*\i}:1.1) {};
+        }
+        \draw[gedge] (c0)--(c1)--(c2)--(c3)--(c4)--(c0);
+        \node at (0,-1.55) {$C_5$};
+    \end{scope}
+
+    % W_5
+    \begin{scope}[xshift=4.6cm]
+        \node[vtx] (wh) at (0,0) {};
+        \foreach \i in {0,...,4} {
+            \node[vtx] (w\i) at ({90+72*\i}:1.1) {};
+            \draw[gedge] (wh) -- (w\i);
+        }
+        \draw[gedge] (w0)--(w1)--(w2)--(w3)--(w4)--(w0);
+        \node at (0,-1.55) {$W_5$};
+    \end{scope}
+\end{tikzpicture}
+
+\vspace{0.35cm}
+
+\begin{tikzpicture}[scale=0.92]
+    % Q_3
+    \begin{scope}[xshift=-3.3cm, yshift=-0.1cm]
+        \node[vtx, label=below left:{\scriptsize $000$}] (q000) at (0,0) {};
+        \node[vtx, label=below right:{\scriptsize $100$}] (q100) at (1.7,0) {};
+        \node[vtx, label=above left:{\scriptsize $010$}] (q010) at (0,1.7) {};
+        \node[vtx, label={[label distance=1pt]above left:{\scriptsize $110$}}] (q110) at (1.7,1.7) {};
+        \node[vtx, label={[label distance=1pt]above right:{\scriptsize $001$}}] (q001) at (0.65,0.55) {};
+        \node[vtx, label=below right:{\scriptsize $101$}] (q101) at (2.35,0.55) {};
+        \node[vtx, label=above left:{\scriptsize $011$}] (q011) at (0.65,2.25) {};
+        \node[vtx, label=above right:{\scriptsize $111$}] (q111) at (2.35,2.25) {};
+        \draw[gedge] (q000)--(q100)--(q110)--(q010)--cycle;
+        \draw[gedge] (q001)--(q101)--(q111)--(q011)--cycle;
+        \draw[gedge] (q000)--(q001) (q100)--(q101) (q010)--(q011) (q110)--(q111);
+        \node at (1.175,-0.85) {$Q_3$};
+    \end{scope}
+
+    % K_{2,3}
+    \begin{scope}[xshift=3.0cm, yshift=-0.1cm]
+        \node[vtxA, label=left:{\scriptsize $u_1$}] (u1) at (0,1.6) {};
+        \node[vtxA, label=left:{\scriptsize $u_2$}] (u2) at (0,0.4) {};
+        \node[vtxB, label=right:{\scriptsize $v_1$}] (v1) at (2.4,2.0) {};
+        \node[vtxB, label=right:{\scriptsize $v_2$}] (v2) at (2.4,1.0) {};
+        \node[vtxB, label=right:{\scriptsize $v_3$}] (v3) at (2.4,0.0) {};
+        \foreach \i in {1,2} {
+            \foreach \j in {1,2,3} {
+                \draw[gedge] (u\i) -- (v\j);
+            }
+        }
+        \node at (1.2,-0.85) {$K_{2,3}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Characterizations of Bipartite Graphs}
+
+\begin{theorem}[2-Colorability of Bipartite Graphs]
+A simple graph $G = (V, E)$ is bipartite if and only if its vertices can be assigned two colors so that no two adjacent vertices receive the same color.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Suppose $G$ is bipartite with bipartition $(V_1, V_2)$. Color every vertex in $V_1$ red and every vertex in $V_2$ blue. Since every edge has one endpoint in $V_1$ and the other in $V_2$, no two adjacent vertices share the same color.
+
+($\Leftarrow$) Suppose $V$ is colored with two colors (red and blue) so that no two adjacent vertices have the same color. Let $V_1$ be the set of red vertices and $V_2$ the set of blue vertices. Then $V_1 \cap V_2 = \emptyset$, $V_1 \cup V_2 = V$, and every edge must connect a vertex of $V_1$ to a vertex of $V_2$. Hence $G$ is bipartite.
+\end{proof}
+
+\begin{theorem}[Odd-Cycle Characterization]
+A simple graph $G$ is bipartite if and only if it contains no cycle (simple circuit of distinct vertices) of odd length.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Let $(V_1, V_2)$ be a bipartition of $G$, and let $x_0, x_1, \dots, x_k = x_0$ be any cycle in $G$. WLOG $x_0 \in V_1$. Because every edge crosses between $V_1$ and $V_2$, we have $x_i \in V_1$ for even $i$ and $x_i \in V_2$ for odd $i$. Since $x_k = x_0 \in V_1$, $k$ must be even.
+
+($\Leftarrow$) Suppose $G$ contains no odd cycle. By the preceding theorem, it suffices to 2-color each connected component $C$ of $G$ independently. Fix an arbitrary root $r \in V(C)$. For each $v \in V(C)$, let $d(v)$ denote the length of a shortest path from $r$ to $v$ in $C$. Partition $V(C)$ into
+\[
+    V_1 = \{v \in V(C) : d(v) \text{ is even}\}, \qquad V_2 = \{v \in V(C) : d(v) \text{ is odd}\}.
+\]
+Suppose for contradiction that some edge $\{u, v\} \in E(C)$ connects two vertices in the same set, so $d(u) \equiv d(v) \pmod 2$. By the triangle inequality, $|d(u) - d(v)| \le 1$, hence $d(u) = d(v)$. Let $P_u$ and $P_v$ be shortest paths from $r$ to $u$ and from $r$ to $v$, respectively, and let $w$ be the last vertex on $P_u$ that also lies on $P_v$ (which exists since $r$ belongs to both). Since $u \neq v$ and $d(u) = d(v)$, we have $w \neq u$ and $w \neq v$. By optimality of shortest paths, the initial segments of $P_u$ and $P_v$ from $r$ to $w$ both have length $d(w)$. Therefore, the remaining subpaths $P_u[w \to u]$ and $P_v[w \to v]$ are internally disjoint, each has length $d(u) - d(w) \ge 1$, and together with the edge $\{u, v\}$ they form a cycle of length
+\[
+    2\bigl(d(u) - d(w)\bigr) + 1,
+\]
+which is odd---a contradiction. Thus no edge lies within $V_1$ or within $V_2$, so $G$ is bipartite.
+\end{proof}
+
+\subsubsection{Matchings and Hall's Marriage Theorem}
+
+A \textbf{matching} $M$ in a simple graph $G = (V, E)$ is a subset of edges such that no two edges in $M$ share a common endpoint. A vertex incident to an edge of $M$ is \textbf{matched} in $M$; otherwise it is \textbf{unmatched}. A \textbf{maximum matching} is a matching with the largest possible number of edges. In a bipartite graph $G$ with bipartition $(V_1, V_2)$, a \textbf{complete matching from $V_1$ to $V_2$} is a matching $M$ in which every vertex of $V_1$ is matched, i.e., $|M| = |V_1|$.
+
+\begin{theorem}[Hall's Marriage Theorem]
+A bipartite graph $G = (V, E)$ with bipartition $(V_1, V_2)$ has a complete matching from $V_1$ to $V_2$ if and only if
+\[
+    |N(A)| \ge |A| \qquad \text{for all subsets } A \subseteq V_1.
+\]
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Suppose $M$ is a complete matching from $V_1$ to $V_2$. For any $A \subseteq V_1$, each vertex $v \in A$ is matched by $M$ to a distinct vertex in $V_2$, and each such partner belongs to $N(A)$. Therefore $|N(A)| \ge |A|$.
+
+($\Leftarrow$) We prove sufficiency by strong induction on $|V_1|$. (If $V_1 = \emptyset$, the empty matching suffices.)
+
+\emph{Basis step ($|V_1| = 1$).} Let $V_1 = \{v_0\}$. By hypothesis, $|N(\{v_0\})| \ge |\{v_0\}| = 1$, so there is at least one edge $\{v_0, w_0\}$ with $w_0 \in V_2$. Then $M = \{\{v_0, w_0\}\}$ is a complete matching from $V_1$ to $V_2$.
+
+\emph{Inductive step.} Assume that for some integer $k \ge 1$, every bipartite graph with bipartition $(U_1, U_2)$ satisfying $|U_1| \le k$ and Hall's condition admits a complete matching from $U_1$ to $U_2$. Now consider a bipartite graph $H = (W, F)$ with bipartition $(W_1, W_2)$, $|W_1| = k + 1$, satisfying $|N_H(A)| \ge |A|$ for all $A \subseteq W_1$. We consider two exhaustive cases.
+
+\emph{Case (i):} For every subset $A \subseteq W_1$ with $1 \le |A| \le k$, we have $|N_H(A)| \ge |A| + 1$.
+Pick any $v \in W_1$. Since $|N_H(\{v\})| \ge 1$, pick some $w \in N_H(\{v\})$, and let $H' = H - \{v, w\}$, which is bipartite with bipartition $(W_1 \setminus \{v\}, W_2 \setminus \{w\})$. For every nonempty $A \subseteq W_1 \setminus \{v\}$, we have $1 \le |A| \le k$, so removing the single vertex $w$ decreases $|N_H(A)|$ by at most $1$:
+\[
+    |N_{H'}(A)| \ge |N_H(A)| - 1 \ge (|A| + 1) - 1 = |A|.
+\]
+By the inductive hypothesis, $H'$ has a complete matching $M'$ from $W_1 \setminus \{v\}$ to $W_2 \setminus \{w\}$. Then $M' \cup \{\{v, w\}\}$ is a complete matching from $W_1$ to $W_2$.
+
+\emph{Case (ii):} There exists a subset $W_1' \subseteq W_1$ with $1 \le |W_1'| = j \le k$ such that $|N_H(W_1')| = j$.
+Let $W_2' = N_H(W_1')$. The induced bipartite subgraph $H_1$ on $(W_1', W_2')$ satisfies $|N_{H_1}(A)| = |N_H(A)| \ge |A|$ for all $A \subseteq W_1'$ (since every neighbor of $W_1'$ lies in $W_2'$). Because $|W_1'| = j \le k$, the inductive hypothesis gives a complete matching $M_1$ from $W_1'$ to $W_2'$.
+
+Now let $H_2 = H - (W_1' \cup W_2')$, with bipartition $(W_1 \setminus W_1', W_2 \setminus W_2')$. We verify Hall's condition for $H_2$: suppose for contradiction that some $A \subseteq W_1 \setminus W_1'$ satisfies $|N_{H_2}(A)| < |A|$. Because $N_H(W_1') = W_2'$ and $N_H(A) \subseteq N_{H_2}(A) \cup W_2'$, we obtain
+\[
+    |N_H(A \cup W_1')| \le |N_{H_2}(A)| + |W_2'| < |A| + |W_1'| = |A \cup W_1'|,
+\]
+contradicting Hall's condition for $H$. Since $|W_1 \setminus W_1'| = k + 1 - j \le k$, the inductive hypothesis yields a complete matching $M_2$ from $W_1 \setminus W_1'$ to $W_2 \setminus W_2'$. Since $M_1$ and $M_2$ use disjoint vertex sets, $M_1 \cup M_2$ is a complete matching from $W_1$ to $W_2$.
+
+This completes the induction.
+\end{proof}
+
+\begin{remark}[Applications of Special Graphs]
+Common local area network topologies are modeled by stars $K_{1,n}$, rings $C_n$, and hybrid wheels $W_n$. Parallel processor interconnection networks are modeled by complete graphs $K_n$, linear arrays (paths), 2D meshes ($m \times m$ grids), and hypercubes $Q_m$ (balancing vertex degree $m = \log_2 n$ against maximum hop distance $m$).
+\end{remark}
+
+\subsection{New Graphs from Old}
+
+\begin{definition}[Subgraphs]
+A \textbf{subgraph} of $G = (V, E)$ is a graph $H = (W, F)$ with $W \subseteq V$ and $F \subseteq E$ (where every edge in $F$ has its endpoints in $W$). It is a \textbf{proper subgraph} if $H \neq G$, and a \textbf{spanning subgraph} if $W = V$. For a simple graph $G$ and $W \subseteq V$, the \textbf{subgraph induced by $W$}, written $G[W]$, has vertex set $W$ and contains an edge $e \in E$ iff both endpoints of $e$ lie in $W$.
+\end{definition}
+
+Common graph operations include:
+\begin{itemize}
+    \item \textbf{Edge deletion}: $G - e = (V, E \setminus \{e\})$; similarly $G - E' = (V, E \setminus E')$ for $E' \subseteq E$.
+    \item \textbf{Edge addition}: $G + e = (V, E \cup \{e\})$, where $e$ joins two vertices already in $V$.
+    \item \textbf{Vertex deletion}: $G - v = (V \setminus \{v\}, E')$, where $E'$ consists of all edges not incident with $v$; similarly $G - V'$ for $V' \subseteq V$.
+    \item \textbf{Edge contraction}: $G / e$ removes an edge $e$ with endpoints $u, v$, merges $u, v$ into a single new vertex $w$, and replaces each edge incident to $u$ or $v$ by an edge incident to $w$ with the same other endpoint. (In the simple-graph convention, resulting parallel edges and loops are collapsed/deleted when required.)
+    \item \textbf{Graph union}: for simple graphs $G_1 = (V_1, E_1)$ and $G_2 = (V_2, E_2)$, $G_1 \cup G_2 = (V_1 \cup V_2, E_1 \cup E_2)$.
+\end{itemize}
+
+\subsection{Graph Representations and Isomorphism}
+
+\subsubsection{Data Representations}
+
+\begin{itemize}
+    \item \textbf{Adjacency lists}: for a graph without multiple edges, list for each vertex $v$ all vertices adjacent to $v$ (in a digraph, all terminal vertices of edges leaving $v$). Space complexity is $O(|V| + |E|)$; checking whether $\{u, v\} \in E$ takes $O(\deg(u))$ time. Preferred for \textbf{sparse} graphs.
+    \item \textbf{Adjacency matrix}: order $V$ as $v_1, \dots, v_n$. The $n \times n$ matrix $A = [a_{ij}]$ sets $a_{ij}$ to the number of edges from $v_i$ to $v_j$ (for a simple graph, $a_{ij} \in \{0, 1\}$ with $a_{ii} = 0$). For undirected graphs, $A$ is always symmetric; for digraphs, $A$ need not be symmetric. Space complexity is $O(|V|^2)$; edge lookup takes $O(1)$ time. Preferred for \textbf{dense} graphs.
+    \item \textbf{Incidence matrix}: for an undirected graph with vertices $v_1, \dots, v_n$ and edges $e_1, \dots, e_m$, the $n \times m$ matrix $M = [m_{ij}]$ has $m_{ij} = 1$ if $e_j$ is incident with $v_i$, and $0$ otherwise. Parallel edges produce identical columns; a loop produces a column with a single $1$ (column sum $1$), while a non-loop edge has column sum $2$. The $i$-th row sum equals the number of non-loop edges plus loops incident with $v_i$.
+\end{itemize}
+
+Note that an $n$-vertex graph can have up to $n!$ different adjacency matrices depending on the vertex ordering.
+
+\subsubsection{Graph Isomorphism}
+
+\begin{definition}[Graph Isomorphism]
+Two simple graphs $G_1 = (V_1, E_1)$ and $G_2 = (V_2, E_2)$ are \textbf{isomorphic}, written $G_1 \cong G_2$, if there exists a bijection $f: V_1 \to V_2$ such that for all $a, b \in V_1$,
+\[
+    \{a, b\} \in E_1 \iff \{f(a), f(b)\} \in E_2.
+\]
+Such a bijection $f$ is called an \textbf{isomorphism}.
+\end{definition}
+
+Isomorphism is an equivalence relation on simple graphs (reflexive via $\mathrm{id}$, symmetric via $f^{-1}$, transitive via composition). Equivalently, $G_1 \cong G_2$ iff for some ordering of $V_1$ and the induced ordering of $V_2$ via $f$, the adjacency matrices coincide (equivalently, $A_{G_2} = P A_{G_1} P^T$ for some permutation matrix $P$).
+
+A property preserved by isomorphism is a \textbf{graph invariant}. To prove $G_1 \not\cong G_2$, it suffices to exhibit an invariant on which they differ. Common invariants include:
+\begin{itemize}
+    \item the number of vertices $|V|$ and the number of edges $|E|$;
+    \item the degree sequence (number of vertices of each degree);
+    \item the existence and count of simple circuits of a given length $k$;
+    \item the isomorphism class of the subgraph induced by vertices of a given degree.
+\end{itemize}
+Matching all these invariants is \emph{necessary} but not \emph{sufficient} for isomorphism. No polynomial-time algorithm is currently known for general graph isomorphism (it is a leading candidate in $\mathrm{NP}$ neither known to be in $\mathrm{P}$ nor $\mathrm{NP}$-complete); L\'aszl\'o Babai announced a quasi-polynomial $2^{O((\log n)^3)}$-time algorithm in 2015/2017.
+
+\section{Connectivity}
+
+\subsection{Paths and Circuits}
+
+\begin{definition}[Paths and Circuits]
+Let $n \ge 0$ be an integer.
+\begin{itemize}
+    \item In an undirected graph $G$, a \textbf{path of length $n$ from $u$ to $v$} is a sequence of $n$ edges $e_1, \dots, e_n$ for which there exist vertices $x_0 = u, x_1, \dots, x_n = v$ such that $e_i$ has endpoints $x_{i-1}$ and $x_i$ ($1 \le i \le n$).
+    \item In a directed graph $G$, a \textbf{path of length $n$ from $u$ to $v$} is a sequence of $n$ directed edges $e_1, \dots, e_n$ with $e_i$ associated with $(x_{i-1}, x_i)$ and $x_0 = u, x_n = v$.
+\end{itemize}
+When no multiple edges are involved, a path is denoted by its vertex sequence $x_0, x_1, \dots, x_n$. A path of length $n > 0$ with $u = v$ is a \textbf{circuit} (or \textbf{cycle} in a digraph). A path or circuit is \textbf{simple} if it does not repeat any edge.
+\end{definition}
+
+\begin{remark}[Alternative Terminology]
+In many graph theory texts, DMA's \emph{path} is called a \textbf{walk}, \emph{circuit} is a \textbf{closed walk}, \emph{simple path} is a \textbf{trail}, and a trail with no repeated vertices is called a \textbf{path} (or \textbf{cycle} if closed, with only start and end equal). Whenever a proof below requires no repeated vertices, we will state this explicitly.
+\end{remark}
+
+\begin{theorem}
+In a connected undirected graph, there is a simple path (in fact, a path with no repeated vertices) between every pair of distinct vertices.
+\end{theorem}
+
+\begin{proof}
+Let $u, v$ be distinct vertices in a connected undirected graph $G$. Because $G$ is connected, the set of paths from $u$ to $v$ is nonempty. Choose a path $x_0, x_1, \dots, x_n$ ($x_0 = u, x_n = v$) of minimum length $n$. Suppose it repeated a vertex, say $x_i = x_j$ with $0 \le i < j \le n$. Deleting the edges corresponding to $x_i, \dots, x_{j-1}$ yields the shorter path $x_0, \dots, x_i, x_{j+1}, \dots, x_n$ from $u$ to $v$, contradicting minimality. Hence all vertices $x_0, \dots, x_n$ are distinct; in particular, no edge is repeated, so the path is simple.
+\end{proof}
+
+\subsection{Connectedness in Undirected and Directed Graphs}
+
+An undirected graph $G$ is \textbf{connected} if there is a path between every pair of distinct vertices; otherwise it is \textbf{disconnected}. A \textbf{connected component} of $G$ is a maximal connected subgraph of $G$. We denote the number of connected components of $G$ by $c(G)$. The connected components partition $V$ and $E$ into disjoint subgraphs whose union is $G$.
+
+\subsubsection{Vertex and Edge Connectivity}
+
+To measure network reliability, we ask how many vertices or edges must be removed to disconnect $G$:
+\begin{itemize}
+    \item A \textbf{cut vertex} (or \textbf{articulation point}) is a vertex $v$ such that $c(G - v) > c(G)$. A \textbf{cut edge} (or \textbf{bridge}) is an edge $e$ such that $c(G - e) > c(G)$. A connected graph with no cut vertices is \textbf{nonseparable}.
+    \item A \textbf{vertex cut} (or \textbf{separating set}) is a subset $V' \subseteq V$ such that $G - V'$ is disconnected. Every connected noncomplete graph has a vertex cut.
+    \item The \textbf{vertex connectivity} $\vconn(G)$ is the minimum size of a vertex cut of $G$ if $G$ is noncomplete, and $\vconn(K_n) = n - 1$. Thus $0 \le \vconn(G) \le n - 1$, with $\vconn(G) = 0 \iff G$ is disconnected or $K_1$, and $\vconn(G) = n - 1 \iff G = K_n$ (for simple graphs). A graph is \textbf{$k$-connected} if $\vconn(G) \ge k$.
+    \item An \textbf{edge cut} is a subset $E' \subseteq E$ such that $G - E'$ is disconnected. The \textbf{edge connectivity} $\econn(G)$ is the minimum size of an edge cut of $G$ (with $\econn(G) = 0$ if $G$ is disconnected or $K_1$).
+\end{itemize}
+
+\begin{theorem}[Whitney's Connectivity Inequality]
+For every simple graph $G = (V, E)$,
+\[
+    \vconn(G) \le \econn(G) \le \delta(G) = \min_{v \in V} \deg(v).
+\]
+\end{theorem}
+
+\begin{proof}
+If $G$ is disconnected or $G = K_1$, then $\vconn(G) = \econn(G) = 0 \le \delta(G)$. If $G = K_n$ ($n \ge 2$), then $\vconn(K_n) = \econn(K_n) = \delta(K_n) = n - 1$.
+
+Now assume $G$ is connected and noncomplete, so $n = |V| \ge 3$.
+
+\emph{Proof of $\econn(G) \le \delta(G)$:} Let $v \in V$ be a vertex of minimum degree $\deg(v) = \delta(G)$. Deleting all $\delta(G)$ edges incident with $v$ isolates $v$ from the remaining $n - 1 \ge 2$ vertices, forming an edge cut of size $\delta(G)$. Hence $\econn(G) \le \delta(G)$.
+
+\emph{Proof of $\vconn(G) \le \econn(G)$:} Let $E'$ be a minimum edge cut of $G$, so $|E'| = \econn(G)$. Since $G - E'$ is disconnected, let $A$ be the vertex set of one connected component of $G - E'$, and let $B = V \setminus A$. Both $A$ and $B$ are nonempty, and by minimality of $E'$, every edge in $E'$ has one endpoint in $A$ and the other in $B$ (and all edges between $A$ and $B$ lie in $E'$). We consider two cases:
+\begin{itemize}
+    \item \emph{Case 1: Every vertex in $A$ is adjacent to every vertex in $B$.} Then $|E'| = |A|\,|B|$. Since $|A| \ge 1$ and $|B| \ge 1$, we have $(|A| - 1)(|B| - 1) \ge 0$, so
+    \[
+        |E'| = |A|\,|B| \ge |A| + |B| - 1 = n - 1.
+    \]
+    Because $G$ is noncomplete, there exist two nonadjacent vertices $x, y \in V$; removing the remaining $n - 2$ vertices disconnects $x$ from $y$, so $\vconn(G) \le n - 2 < n - 1 \le |E'| = \econn(G)$.
+    \item \emph{Case 2: There exist $a \in A$ and $b \in B$ such that $\{a, b\} \notin E$.} Construct a vertex subset $S \subseteq V$ by choosing one endpoint from each edge $e = \{x, y\} \in E'$ (with $x \in A, y \in B$) as follows: if $x = a$, include $y$ in $S$; otherwise, include $x$ in $S$. Clearly $|S| \le |E'| = \econn(G)$. Notice that $a \notin S$ (since we never choose $a$) and $b \notin S$ (since $\{a, b\} \notin E$, no edge with $x = a$ has $y = b$, and vertices in $A$ are disjoint from $B$). Moreover, every edge between $A$ and $B$ has at least one endpoint in $S$. Therefore $G - S$ contains no path between $a$ and $b$, so $S$ is a vertex cut of $G$. Hence $\vconn(G) \le |S| \le \econn(G)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsubsection{Connectedness in Directed Graphs}
+
+\begin{definition}
+A directed graph $G$ is:
+\begin{itemize}
+    \item \textbf{strongly connected} if for all $a, b \in V$, there is a directed path from $a$ to $b$ and a directed path from $b$ to $a$;
+    \item \textbf{weakly connected} if its underlying undirected graph is connected.
+\end{itemize}
+Maximal strongly connected subgraphs are called \textbf{strongly connected components} (or \textbf{strong components}) of $G$.
+\end{definition}
+
+Every strongly connected digraph is weakly connected. Distinct strong components of a digraph are pairwise vertex-disjoint (if two shared a vertex $x$, their union would be strongly connected via paths routed through $x$).
+
+\subsection{Counting Paths via Adjacency Matrices}
+
+\begin{theorem}
+Let $G$ be a graph (undirected or directed, with loops and multiple edges allowed) with adjacency matrix $A$ with respect to the vertex ordering $v_1, \dots, v_n$. For every positive integer $r$, the $(i, j)$-entry of $A^r$ equals the number of distinct paths of length $r$ from $v_i$ to $v_j$.
+\end{theorem}
+
+\begin{proof}
+We proceed by mathematical induction on $r$.
+
+\emph{Basis step ($r = 1$).} A path of length $1$ from $v_i$ to $v_j$ is simply an edge from $v_i$ to $v_j$. By definition of the adjacency matrix, the number of such edges is precisely the $(i, j)$-entry of $A = A^1$.
+
+\emph{Inductive step.} Assume that for some $r \ge 1$, the $(i, k)$-entry $b_{ik}$ of $A^r$ equals the number of paths of length $r$ from $v_i$ to $v_k$ for all $i, k$. Since $A^{r+1} = A^r A$, the $(i, j)$-entry of $A^{r+1}$ is
+\[
+    (A^{r+1})_{ij} = \sum_{k=1}^{n} b_{ik} a_{kj}.
+\]
+Every path of length $r + 1$ from $v_i$ to $v_j$ decomposes uniquely into a path of length $r$ from $v_i$ to some vertex $v_k$, followed by a single edge from $v_k$ to $v_j$. For a fixed $v_k$, the product rule gives $b_{ik} a_{kj}$ such paths (using the inductive hypothesis for $b_{ik}$). Summing over all $k = 1, \dots, n$ by the sum rule yields the total number of paths of length $r + 1$ from $v_i$ to $v_j$.
+\end{proof}
+
+\section{Euler and Hamilton Paths}
+
+\subsection{Euler Paths and Circuits}
+
+\begin{definition}
+An \textbf{Euler circuit} in a graph $G$ is a simple circuit containing every edge of $G$. An \textbf{Euler path} in $G$ is a simple path containing every edge of $G$. A graph admitting an Euler circuit is called \textbf{Eulerian}.
+\end{definition}
+
+\begin{theorem}[Undirected Euler Circuit Theorem]
+A connected multigraph (or pseudograph) $G$ with at least two vertices has an Euler circuit if and only if every vertex of $G$ has even degree.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Suppose $C$ is an Euler circuit of $G$ starting and ending at $v_0$. Every time $C$ passes through a vertex $v$ via a non-loop edge, it enters $v$ along one edge and immediately leaves along another distinct edge, using up two incidences at $v$. (Each loop traversed at $v$ also uses two incidences at $v$, and for $v_0$, the very first departure pairs with the very last arrival.) Since $C$ traverses every edge of $G$ exactly once, all incidences at every vertex are paired up, so $\deg(v)$ is even for all $v \in V$.
+
+($\Leftarrow$) Assume every vertex of $G$ has even degree. We construct an Euler circuit iteratively. Start at an arbitrary vertex $v_0$ and build a simple path by repeatedly choosing any unused edge incident to the current vertex (if a loop is available, it can be traversed immediately). Whenever we enter a vertex $v \neq v_0$, we have traversed an odd number of edges incident to $v$ (one entering edge plus previously completed enter--exit pairs). Because $\deg(v)$ is even, at least one unused edge incident to $v$ remains, so the walk can continue. Since $E$ is finite, the walk must eventually terminate, and it can only terminate at $v_0$, producing a simple circuit $C$.
+
+If $C$ contains all edges of $G$, we are done. Otherwise, delete all edges of $C$ from $G$ (and remove any vertices that become isolated) to obtain a subgraph $H$ with $E(H) \neq \emptyset$. Every vertex in $H$ still has even degree because $C$ removed an even number of incidences at each vertex. Since $G$ is connected, $H$ must share at least one vertex $w$ with $C$ (otherwise no edge of $G$ would connect $V(C)$ to $V(G) \setminus V(C)$). Starting at $w$, repeat the greedy walk within $H$ to obtain a simple circuit $C'$ edge-disjoint from $C$ and passing through $w$. Splicing $C'$ into $C$ at $w$ yields a strictly longer simple circuit. Repeating this step finitely many times eventually incorporates every edge of $G$, yielding an Euler circuit.
+\end{proof}
+
+\begin{theorem}[Undirected Euler Path Theorem]
+A connected multigraph (or pseudograph) $G$ has an Euler path that is not an Euler circuit if and only if it has exactly two vertices of odd degree.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Let $P$ be an Euler path from $s$ to $t$ with $s \neq t$ (since $P$ is not a circuit). Every internal occurrence of a vertex pairs one entering and one leaving edge, so every vertex $v \notin \{s, t\}$ has even degree. Vertex $s$ has one unmatched departure (plus paired intermediate visits and loops), and vertex $t$ has one unmatched arrival (plus paired intermediate visits and loops), so $s$ and $t$ are precisely the two vertices of odd degree.
+
+($\Leftarrow$) Suppose $G$ has exactly two vertices $s, t$ of odd degree. Form $G' = G + e^*$ by adding a new edge $e^*$ between $s$ and $t$. Then $G'$ is connected and every vertex of $G'$ has even degree. By the Euler Circuit Theorem, $G'$ admits an Euler circuit $C$. Deleting $e^*$ from $C$ yields an Euler path in $G$ between $s$ and $t$. Because $G$ has odd-degree vertices, it cannot have an Euler circuit.
+\end{proof}
+
+\begin{theorem}[Directed Euler Circuit and Path Theorem]
+Let $G = (V, E)$ be a weakly connected directed multigraph with no isolated vertices.
+\begin{enumerate}
+    \item $G$ has a directed Euler circuit if and only if $\outdeg(v) = \indeg(v)$ for every $v \in V$.
+    \item $G$ has a directed Euler path that is not a circuit, starting at $s$ and ending at $t$ ($s \neq t$), if and only if $\outdeg(s) - \indeg(s) = 1$, $\indeg(t) - \outdeg(t) = 1$, and $\outdeg(v) = \indeg(v)$ for all $v \in V \setminus \{s, t\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) ($\Rightarrow$) Along a directed Euler circuit, every arrival at a vertex $v$ is matched by a departure from $v$ (with the final arrival at the start vertex $v_0$ matched by its initial departure, and each loop adding $1$ to both $\indeg$ and $\outdeg$). Hence $\indeg(v) = \outdeg(v)$ for all $v \in V$.
+
+($\Leftarrow$) Assume $\indeg(v) = \outdeg(v)$ for all $v \in V$. Pick any vertex $v_0$ and follow unused outgoing directed edges. Upon entering any $v \neq v_0$, the number of used incoming edges exceeds the number of used outgoing edges by $1$; since $\indeg(v) = \outdeg(v)$, an unused outgoing edge must exist. By finiteness, the walk terminates at $v_0$, producing a directed simple circuit $C$. If $E(C) \neq E$, let $H$ be obtained by deleting $E(C)$ (and any isolated vertices). Every vertex in $H$ still satisfies $\indeg_H(v) = \outdeg_H(v)$. By weak connectedness of $G$, some vertex $w \in V(C)$ belongs to $V(H)$; since $w$ is not isolated in $H$ and $\indeg_H(w) = \outdeg_H(w)$, $w$ has at least one unused outgoing edge in $H$. Construct a directed simple circuit $C'$ in $H$ starting at $w$ and splice it into $C$ at $w$. Repeating finitely many times yields a directed Euler circuit.
+
+(2) ($\Rightarrow$) Along a directed Euler path from $s$ to $t$ ($s \neq t$), every intermediate visit matches an incoming edge with an outgoing edge. Vertex $s$ has one extra outgoing edge ($\outdeg(s) - \indeg(s) = 1$), $t$ has one extra incoming edge ($\indeg(t) - \outdeg(t) = 1$), and all other vertices satisfy $\indeg(v) = \outdeg(v)$.
+
+($\Leftarrow$) Add a new directed edge $e^* = (t, s)$ to form $G' = G + e^*$. Then $G'$ is weakly connected with no isolated vertices, and every vertex satisfies $\indeg_{G'}(v) = \outdeg_{G'}(v)$. By part (1), $G'$ has a directed Euler circuit. Removing $e^*$ yields a directed Euler path in $G$ from $s$ to $t$. It is not a circuit because $\outdeg(s) \neq \indeg(s)$.
+\end{proof}
+
+\subsubsection{Algorithms for Finding Euler Circuits and Paths}
+
+\begin{itemize}
+    \item \textbf{Fleury's Algorithm}: Start at any vertex (if all degrees are even) or at an odd-degree vertex (if exactly two exist). At each step, choose an incident edge remaining in the graph, \emph{avoiding bridges (cut edges) of the remaining graph whenever any non-bridge edge is available}; traverse and delete the chosen edge (and any vertex that becomes isolated). Running time is $O(|E|^2)$ na\"ively (checking bridges at each step), or faster with dynamic bridge tracking.
+    \item \textbf{Hierholzer's Algorithm}: Directly implements the constructive proof above. Trace a simple circuit $C$ from an arbitrary vertex, deleting traversed edges. While $C$ contains a vertex $w$ with unused incident edges, trace a new simple circuit $C'$ from $w$ and splice $C'$ into $C$ at $w$. Using adjacency lists with edge-deletion pointers, this runs in $O(|E|)$ time.
+\end{itemize}
+
+\subsubsection{Applications}
+
+\begin{itemize}
+    \item \textbf{Chinese Postman Problem (CPP)}: Given a connected weighted undirected graph with positive edge weights, find a shortest closed walk traversing every edge at least once. If all vertices have even degree, an Euler circuit is optimal with total weight $\sum_{e \in E} w(e)$. Otherwise, there is an even number $2k$ of odd-degree vertices; find a minimum-weight perfect matching among them (where the cost of pairing $u, v$ is the shortest-path distance between $u$ and $v$), duplicate the edges along the matched shortest paths to make all degrees even, and find an Euler circuit.
+    \item \textbf{De Bruijn Graphs and Sequences}: For $k \ge 1$, the binary \textbf{de Bruijn graph} $B(2, k)$ has vertex set $\{0, 1\}^k$ and directed edges $(x_1 x_2 \cdots x_k) \to (x_2 \cdots x_k b)$ for each $b \in \{0, 1\}$. Every vertex has $\indeg(v) = \outdeg(v) = 2$ and $B(2, k)$ is strongly connected (any string can be shifted into any other in $k$ steps). Hence $B(2, k)$ has a directed Euler circuit of length $2^{k+1}$. Reading off the appended bits yields a cyclic binary string of length $2^{k+1}$ (a \textbf{de Bruijn sequence}) in which every $(k+1)$-bit string appears as a contiguous substring exactly once.
+\end{itemize}
+
+\subsection{Hamilton Paths and Circuits}
+
+\begin{definition}
+A \textbf{Hamilton path} in $G$ is a simple path that passes through every vertex of $G$ exactly once. A \textbf{Hamilton circuit} is a simple circuit that passes through every vertex of $G$ exactly once (with only the starting and ending vertex repeated). A graph admitting a Hamilton circuit is called \textbf{Hamiltonian}.
+\end{definition}
+
+Unlike Euler circuits, no simple necessary and sufficient degree condition characterizes Hamiltonian graphs; deciding whether a graph is Hamiltonian is $\mathrm{NP}$-complete.
+
+\begin{proposition}[Necessary Component Condition]
+If a graph $G = (V, E)$ has a Hamilton circuit, then for every nonempty proper subset $S \subset V$,
+\[
+    c(G - S) \le |S|.
+\]
+If $G$ has a Hamilton path, then for every nonempty proper subset $S \subset V$, $c(G - S) \le |S| + 1$.
+\end{proposition}
+
+\begin{proof}
+Let $C$ be a Hamilton circuit of $G$. Deleting $|S|$ vertices from the cycle $C$ splits it into at most $|S|$ vertex-disjoint paths (components), so $c(C - S) \le |S|$. Because $C - S$ is a spanning subgraph of $G - S$, adding back the remaining edges of $G - S$ can only merge connected components, never increase their count. Hence $c(G - S) \le c(C - S) \le |S|$.
+
+Similarly, deleting $|S|$ vertices from a Hamilton path $P$ leaves at most $|S| + 1$ components, so $c(G - S) \le c(P - S) \le |S| + 1$.
+\end{proof}
+
+\subsubsection{Sufficient Conditions: Bondy--Chv\'atal, Ore, Dirac, and Chv\'atal}
+
+\begin{lemma}[Bondy--Chv\'atal Lemma]
+Let $G$ be a simple graph on $n \ge 3$ vertices, and let $u, v \in V$ be nonadjacent vertices satisfying $\deg(u) + \deg(v) \ge n$. Then $G$ is Hamiltonian if and only if $G + \{u, v\}$ is Hamiltonian.
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$) Every Hamilton circuit of $G$ is also a Hamilton circuit of $G + \{u, v\}$.
+
+($\Leftarrow$) Suppose for contradiction that $G + \{u, v\}$ has a Hamilton circuit $C$, whereas $G$ does not. Then $C$ must use the edge $\{u, v\}$. Deleting $\{u, v\}$ from $C$ produces a Hamilton path $v_1, v_2, \dots, v_n$ in $G$ with $v_1 = u$ and $v_n = v$. Define
+\[
+    S = \{i \in \{1, \dots, n-1\} : \{v_1, v_{i+1}\} \in E(G)\}, \qquad T = \{i \in \{1, \dots, n-1\} : \{v_i, v_n\} \in E(G)\}.
+\]
+Because $\{v_1, v_n\} \notin E(G)$, all neighbors of $v_1$ lie in $\{v_2, \dots, v_{n-1}\}$ and all neighbors of $v_n$ lie in $\{v_1, \dots, v_{n-1}\}$, so $|S| = \deg_G(u)$ and $|T| = \deg_G(v)$. Also $1 \notin T$ and $n - 1 \notin S$, and $S \cup T \subseteq \{1, \dots, n-1\}$, so $|S \cup T| \le n - 1$. By hypothesis,
+\[
+    |S| + |T| = \deg_G(u) + \deg_G(v) \ge n > n - 1 \ge |S \cup T|.
+\]
+By the Pigeonhole Principle, $S \cap T \neq \emptyset$. Choose $i \in S \cap T$ (necessarily $2 \le i \le n - 2$). Then both $\{v_1, v_{i+1}\}$ and $\{v_i, v_n\}$ belong to $E(G)$, so
+\[
+    v_1, v_2, \dots, v_i, v_n, v_{n-1}, \dots, v_{i+1}, v_1
+\]
+is a Hamilton circuit in $G$---a contradiction.
+\end{proof}
+
+\begin{definition}[Closure of a Graph]
+The \textbf{closure} $c(G)$ of a simple graph $G$ on $n$ vertices is the graph obtained from $G$ by repeatedly adding an edge joining any pair of nonadjacent vertices $u, v$ whose current degree sum is at least $n$, until no such pair remains.
+\end{definition}
+
+The closure $c(G)$ is uniquely determined (independent of the order in which edges are added): if two sequences produced distinct closures $H_1$ and $H_2$, let $e = \{u, v\}$ be the first edge added in constructing $H_1$ that is absent from $H_2$, and let $H_0$ be the graph just before $e$ is added. Then $E(H_0) \subseteq E(H_2)$, so $\deg_{H_2}(u) + \deg_{H_2}(v) \ge \deg_{H_0}(u) + \deg_{H_0}(v) \ge n$, contradicting the termination condition for $H_2$.
+
+\begin{theorem}[Bondy--Chv\'atal Theorem]
+A simple graph $G$ on $n \ge 3$ vertices is Hamiltonian if and only if its closure $c(G)$ is Hamiltonian. In particular, if $c(G) = K_n$, then $G$ is Hamiltonian.
+\end{theorem}
+
+\begin{proof}
+Let $G = G_0, G_1, \dots, G_m = c(G)$ be the sequence of graphs obtained by adding one qualifying edge at a time. Applying the Bondy--Chv\'atal Lemma inductively to each step gives
+\[
+    G_i \text{ is Hamiltonian} \iff G_{i+1} \text{ is Hamiltonian} \qquad (0 \le i < m).
+\]
+Hence $G$ is Hamiltonian iff $c(G)$ is Hamiltonian. Since $K_n$ is Hamiltonian for every $n \ge 3$, $c(G) = K_n$ implies $G$ is Hamiltonian.
+\end{proof}
+
+\begin{corollary}[Ore's Theorem]
+If $G$ is a simple graph with $n \ge 3$ vertices such that $\deg(u) + \deg(v) \ge n$ for every pair of nonadjacent vertices $u, v \in V$, then $G$ is Hamiltonian.
+\end{corollary}
+
+\begin{proof}
+Every pair of nonadjacent vertices in $G$ already has degree sum at least $n$, so all missing edges are added when forming the closure. Thus $c(G) = K_n$, and by the Bondy--Chv\'atal Theorem, $G$ is Hamiltonian.
+\end{proof}
+
+\begin{corollary}[Dirac's Theorem]
+If $G$ is a simple graph with $n \ge 3$ vertices such that $\deg(v) \ge n/2$ for every vertex $v \in V$, then $G$ is Hamiltonian.
+\end{corollary}
+
+\begin{proof}
+For every pair of distinct (in particular, nonadjacent) vertices $u, v \in V$, $\deg(u) + \deg(v) \ge n/2 + n/2 = n$. By Ore's Theorem, $G$ is Hamiltonian.
+\end{proof}
+
+\begin{theorem}[Chv\'atal's Theorem]
+Let $G$ be a simple graph with $n \ge 3$ vertices and nondecreasing degree sequence $d_1 \le d_2 \le \dots \le d_n$. If for every integer $k$ with $1 \le k < n/2$,
+\[
+    d_k \le k \implies d_{n-k} \ge n - k,
+\]
+then $G$ is Hamiltonian.
+\end{theorem}
+
+\begin{proof}
+First observe that $d_1 \ge 1$: if $d_1 = 0$, then since $1 < n/2$ (for $n \ge 3$), the condition for $k = 1$ gives $d_{n-1} \ge n - 1$, meaning at least two vertices are adjacent to every other vertex, contradicting $d_1 = 0$.
+
+Let $H = c(G)$ be the closure of $G$, with nondecreasing degree sequence $d'_1 \le d'_2 \le \dots \le d'_n$. Because $G$ is a spanning subgraph of $H$, we have $d_i \le d'_i$ for all $1 \le i \le n$. Therefore $H$ also satisfies Chv\'atal's condition: if $d'_k \le k$ for some $1 \le k < n/2$, then $d_k \le d'_k \le k$, so $d'_{n-k} \ge d_{n-k} \ge n - k$.
+
+By the Bondy--Chv\'atal Theorem, it suffices to show $H = K_n$. Suppose for contradiction that $H \neq K_n$. Among all pairs of distinct nonadjacent vertices in $H$, choose $\{u, v\}$ maximizing $\deg_H(u) + \deg_H(v)$, and assume WLOG that $\deg_H(u) \le \deg_H(v)$. By definition of closure, $\deg_H(u) + \deg_H(v) \le n - 1$. Set $k = \deg_H(u)$; since $d'_1 \ge d_1 \ge 1$ and $2k \le \deg_H(u) + \deg_H(v) \le n - 1$, we have $1 \le k < n/2$.
+
+Every vertex $w \in V \setminus \{v\}$ nonadjacent to $v$ satisfies $\{v, w\} \notin E(H)$, so by maximality of $\deg_H(u) + \deg_H(v)$, we have $\deg_H(w) \le \deg_H(u) = k$. The number of such vertices $w$ is
+\[
+    (n - 1) - \deg_H(v) \ge \deg_H(u) = k.
+\]
+Hence $H$ contains at least $k$ vertices of degree at most $k$, which implies $d'_k \le k$. By Chv\'atal's condition on $H$, we obtain $d'_{n-k} \ge n - k$, so $H$ has at least $n - (n - k) + 1 = k + 1$ vertices of degree at least $n - k$. Since $\deg_H(u) = k < n/2 < n - k$, vertex $u$ is not among these $k + 1$ vertices; and because $u$ has only $k$ neighbors, at least one vertex $x$ with $\deg_H(x) \ge n - k$ is nonadjacent to $u$ in $H$. Then
+\[
+    \deg_H(u) + \deg_H(x) \ge k + (n - k) = n,
+\]
+contradicting that $H = c(G)$ is closed. Thus $H = K_n$, and $G$ is Hamiltonian.
+\end{proof}
+
+\begin{theorem}[Tutte's Theorem]
+Every $4$-connected planar graph is Hamiltonian.
+\end{theorem}
+
+\begin{remark}
+Tutte's Theorem (1956) is a deep structural result whose proof relies on a stronger inductive statement about paths in $2$-connected planar graphs avoiding prescribed edges/vertices; its full proof is omitted here.
+\end{remark}
+
+\subsubsection{Application: Gray Codes}
+
+A \textbf{Gray code} of order $n$ is a cyclic ordering of all $2^n$ binary strings of length $n$ in which consecutive strings differ in exactly one bit position---equivalently, a Hamilton circuit in the hypercube $Q_n$. The \textbf{binary reflected Gray code} $G_n$ is defined recursively:
+\begin{itemize}
+    \item $G_1 = (0, 1)$;
+    \item given $G_{n-1} = (s_1, s_2, \dots, s_{2^{n-1}})$, form $G_n$ by prefixing $0$ to $G_{n-1}$ followed by prefixing $1$ to the reverse of $G_{n-1}$:
+    \[
+        G_n = (0s_1, 0s_2, \dots, 0s_{2^{n-1}}, 1s_{2^{n-1}}, \dots, 1s_2, 1s_1).
+    \]
+\end{itemize}
+By induction on $n$, $G_n$ contains all $2^n$ strings of length $n$ exactly once, consecutive strings within each half differ in one bit, the transition $0s_{2^{n-1}} \to 1s_{2^{n-1}}$ flips only the first bit, and the wrap-around $1s_1 \to 0s_1$ flips only the first bit. Thus $Q_n$ is Hamiltonian for all $n \ge 2$.
+
+\section{Shortest-Path Problems}
+
+\subsection{Weighted Graphs and Shortest Paths}
+
+A \textbf{weighted graph} assigns a real number $w(e)$ (its \textbf{weight}) to each edge $e \in E$. The \textbf{length} (or \textbf{weight}) of a path $e_1, \dots, e_k$ is $\sum_{i=1}^k w(e_i)$. Given two vertices $a$ and $z$ in a connected weighted graph, the \textbf{shortest-path problem} asks for a path from $a$ to $z$ of minimum total weight.
+
+\subsection{Dijkstra's Algorithm}
+
+Assume $G = (V, E)$ is a connected simple undirected graph with strictly positive edge weights $w(u, v) > 0$ (set $w(u, v) = \infty$ if $\{u, v\} \notin E$). To find the shortest path length from $a$ to $z$:
+\begin{enumerate}
+    \item Initialize $L(a) \gets 0$, $L(v) \gets \infty$ for all $v \in V \setminus \{a\}$, and $S \gets \emptyset$.
+    \item While $z \notin S$:
+    \begin{enumerate}
+        \item Choose a vertex $u \in V \setminus S$ minimizing $L(u)$, and set $S \gets S \cup \{u\}$.
+        \item For every $v \in V \setminus S$ adjacent to $u$, update
+        \[
+            L(v) \gets \min\bigl\{L(v),\; L(u) + w(u, v)\bigr\}.
+        \]
+    \end{enumerate}
+    \item Return $L(z)$. (Recording the predecessor of $v$ whenever $L(v)$ strictly decreases reconstructs an actual shortest path.)
+\end{enumerate}
+
+\begin{theorem}[Correctness of Dijkstra's Algorithm]
+Let $G$ be a connected simple undirected graph with positive edge weights. Dijkstra's algorithm terminates with $L(z)$ equal to the length of a shortest path from $a$ to $z$.
+\end{theorem}
+
+\begin{proof}
+Let $S_k$ denote the set $S$ after $k$ vertices have been added ($k = 1, 2, \dots$), and let $L_k(v)$ be the value of $L(v)$ at the end of iteration $k$ (so $S_1 = \{a\}$, $L_1(a) = 0$, and $L_1(v) = w(a, v)$ for $v \neq a$). Let $d(a, v)$ denote the true shortest-path length from $a$ to $v$ in $G$. We prove by induction on $k$ that:
+\begin{enumerate}
+    \item[(i)] For every $u \in S_k$, $L_k(u) = d(a, u)$ (and $L_k(u)$ is never modified thereafter).
+    \item[(ii)] For every $v \notin S_k$, $L_k(v)$ is the length of a shortest path from $a$ to $v$ whose intermediate vertices all lie in $S_k$ (with $\infty$ if no such path exists).
+\end{enumerate}
+
+\emph{Basis step ($k = 1$).} Since $S_1 = \{a\}$, $L_1(a) = 0 = d(a, a)$ because all edge weights are positive. For $v \neq a$, the only path from $a$ to $v$ whose intermediate vertices lie in $\{a\}$ is the single edge $\{a, v\}$ (if it exists), so $L_1(v) = w(a, v)$ satisfies (ii).
+
+\emph{Inductive step.} Assume (i) and (ii) hold at the end of iteration $k$. In iteration $k + 1$, the algorithm selects $u \in V \setminus S_k$ minimizing $L_k(u)$ and sets $S_{k+1} = S_k \cup \{u\}$. Note that $L_k(u) < \infty$ because $G$ is connected.
+
+First we prove $L_k(u) = d(a, u)$. By (ii), $L_k(u)$ is the length of some path from $a$ to $u$, so $d(a, u) \le L_k(u)$. Suppose for contradiction there exists a shorter path $P$ from $a$ to $u$ of length $\ell(P) < L_k(u)$. Since $a \in S_k$ and $u \notin S_k$, let $x$ be the \emph{first} vertex on $P$ outside $S_k$. Then the prefix of $P$ from $a$ to $x$ has all its intermediate vertices in $S_k$, so by (ii), $L_k(x) \le \ell(P[a \to x])$. Because all edge weights are positive, $\ell(P[a \to x]) \le \ell(P)$. Thus
+\[
+    L_k(x) \le \ell(P[a \to x]) \le \ell(P) < L_k(u),
+\]
+contradicting the choice of $u$ as a minimizer of $L_k$ over $V \setminus S_k$. Hence $L_{k+1}(u) = L_k(u) = d(a, u)$, proving (i) for $S_{k+1}$.
+
+To prove (ii) for $S_{k+1}$, let $v \in V \setminus S_{k+1}$, and consider a shortest path $Q$ from $a$ to $v$ using only intermediate vertices in $S_{k+1} = S_k \cup \{u\}$.
+\begin{itemize}
+    \item If $Q$ does not visit $u$, all its intermediate vertices lie in $S_k$, so by (ii) its length is $L_k(v)$.
+    \item If $Q$ visits $u$, its prefix $Q[a \to u]$ has length at least $d(a, u) = L_k(u)$. Since all edge weights are positive, the shortest such path visits $u$ just before $v$ (if there were any vertices after $u$ in $S_k$, replacing the prefix from $a$ to that vertex by a direct path in $S_k$ would not increase the length—and in fact we may take $Q$ to be simple, and if the last vertex before $v$ is some $y \in S_k$ after $u$, then $L_k(y) = d(a, y) \le \ell(Q[a \to y])$ already accounts for it in $L_k(v)$). Thus the best path ending with $\{u, v\}$ has length $L_k(u) + w(u, v)$.
+\end{itemize}
+Therefore the shortest path from $a$ to $v$ using intermediate vertices in $S_{k+1}$ has length
+\[
+    \min\bigl\{L_k(v),\; L_k(u) + w(u, v)\bigr\} = L_{k+1}(v).
+\]
+
+This completes the induction. Since $|V|$ is finite and one vertex is added to $S$ each iteration, $z$ is eventually added to $S$, at which point $L(z) = d(a, z)$.
+\end{proof}
+
+\begin{theorem}[Complexity of Dijkstra's Algorithm]
+For a connected simple graph with $n = |V|$ vertices and $m = |E|$ edges, the basic array implementation of Dijkstra's algorithm performs $O(n^2)$ operations (additions and comparisons).
+\end{theorem}
+
+\begin{proof}
+There are at most $n$ iterations (at most one per vertex added to $S$). In each iteration:
+\begin{itemize}
+    \item finding the vertex $u \in V \setminus S$ with minimum $L(u)$ takes at most $n - 1$ comparisons;
+    \item updating $L(v) \gets \min\{L(v), L(u) + w(u, v)\}$ for every $v \in V \setminus S$ requires at most $n - 1$ additions and $n - 1$ comparisons.
+\end{itemize}
+Thus each iteration uses $O(n)$ operations, and over at most $n$ iterations the total is $O(n^2)$. (Using an adjacency list and binary min-heap reduces this to $O((m + n) \log n)$.)
+\end{proof}
+
+\begin{remark}
+Dijkstra's algorithm may fail if the graph contains negative edge weights, because adding a negative edge later can produce a shorter path to a vertex already placed in $S$. (It also generalizes directly to directed graphs with positive edge weights.)
+\end{remark}
+
+\subsection{The Traveling Salesperson Problem}
+
+Given a complete weighted graph $K_n$ with positive edge weights, the \textbf{Traveling Salesperson Problem (TSP)} asks for a Hamilton circuit of minimum total weight. There are $\frac{(n - 1)!}{2}$ distinct Hamilton circuits (fixing a starting vertex leaves $(n-1)!$ permutations, and each circuit can be traversed in two directions). Because $\frac{(n-1)!}{2}$ grows super-exponentially and no polynomial-time algorithm is known (the decision version is $\mathrm{NP}$-complete), practical solutions rely on branch-and-bound, dynamic programming, or approximation algorithms.
+
+\section{Planar Graphs}
+
+\subsection{Planar Representations and Euler's Formula}
+
+\begin{definition}
+A graph is \textbf{planar} if it can be drawn in the plane without any edges crossing (a crossing is a point where two edges intersect at a point other than a shared endpoint). Such a drawing is called a \textbf{planar representation} (or \textbf{planar embedding}) of the graph.
+\end{definition}
+
+A planar representation splits the plane into connected \textbf{regions} (or \textbf{faces}), including exactly one unbounded region. The \textbf{degree} of a region $R$, denoted $\deg(R)$, is the number of edges encountered in a single traversal of the closed boundary of $R$ (so a bridge lying inside $R$ is traversed twice and contributes $2$ to $\deg(R)$).
+
+\begin{lemma}[Handshaking Lemma for Faces]
+In any planar representation of a connected graph with $e$ edges,
+\[
+    \sum_{R} \deg(R) = 2e.
+\]
+\end{lemma}
+
+\begin{proof}
+Each non-bridge edge lies on the boundary between two distinct regions, contributing $1$ to the degree of each (total $2$). Each bridge has the same region on both sides and is traversed twice along that region's boundary, contributing $2$ to that region's degree. Summing over all regions counts every edge twice, giving $2e$.
+\end{proof}
+
+\begin{theorem}[Euler's Formula]
+Let $G$ be a connected planar simple graph with $v$ vertices and $e$ edges, and let $r$ be the number of regions in a planar representation of $G$. Then
+\[
+    r = e - v + 2.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a planar representation of $G$. If $e = 0$, then $G = K_1$ has $v = 1$, $e = 0$, and $r = 1 = 0 - 1 + 2$. Assume now that $e \ge 1$. Because $G$ is connected, we can build a sequence of connected planar subgraphs $G_1, G_2, \dots, G_e = G$ (inheriting their planar drawings from $G$) by starting with a single edge $G_1$ and obtaining $G_{k+1}$ from $G_k$ by adding one edge $e_{k+1} \in E(G) \setminus E(G_k)$ that has at least one endpoint in $V(G_k)$ (together with its other endpoint if not already present). Let $v_k, e_k, r_k$ be the numbers of vertices, edges, and regions of $G_k$. We prove $r_k = e_k - v_k + 2$ by induction on $k$.
+
+\emph{Basis step ($k = 1$).} $G_1$ consists of a single edge joining two vertices, so $v_1 = 2$, $e_1 = 1$, and there is $r_1 = 1$ (unbounded) region. Indeed, $r_1 = 1 = 1 - 2 + 2$.
+
+\emph{Inductive step.} Assume $r_k = e_k - v_k + 2$. Consider the edge $e_{k+1}$ added to form $G_{k+1}$:
+\begin{itemize}
+    \item \emph{Case 1: Both endpoints $a, b$ of $e_{k+1}$ already belong to $G_k$.} Because the drawing is planar, $e_{k+1}$ lies inside a single region $R$ of $G_k$ with $a$ and $b$ on the boundary of $R$. Since $G_k$ is connected, there is a path in $G_k$ between $a$ and $b$; adding $e_{k+1}$ creates a simple closed curve separating $R$ into two regions while leaving all other regions unchanged. Thus $v_{k+1} = v_k$, $e_{k+1} = e_k + 1$, and $r_{k+1} = r_k + 1$, so
+    \[
+        e_{k+1} - v_{k+1} + 2 = (e_k + 1) - v_k + 2 = r_k + 1 = r_{k+1}.
+    \]
+    \item \emph{Case 2: One endpoint $a$ lies in $G_k$ and the other endpoint $b$ is a new vertex.} Then $e_{k+1}$ and $b$ lie inside an existing region without dividing it into two. Thus $v_{k+1} = v_k + 1$, $e_{k+1} = e_k + 1$, and $r_{k+1} = r_k$, so
+    \[
+        e_{k+1} - v_{k+1} + 2 = (e_k + 1) - (v_k + 1) + 2 = r_k = r_{k+1}.
+    \]
+\end{itemize}
+Setting $k = e$ yields $r = e - v + 2$.
+\end{proof}
+
+\begin{corollary}
+If $G$ is a connected planar simple graph with $v \ge 3$ vertices and $e$ edges, then
+\[
+    e \le 3v - 6.
+\]
+\end{corollary}
+
+\begin{proof}
+Consider a planar representation of $G$ with $r$ regions. Since $G$ is simple, connected, and has $v \ge 3$ vertices, no region has degree $0$, $1$ (would require a loop), or $2$ (would require parallel edges or a lone bridge with $v = 2$). Hence $\deg(R) \ge 3$ for every region $R$. By the Handshaking Lemma for Faces,
+\[
+    2e = \sum_{R} \deg(R) \ge 3r.
+\]
+Substituting Euler's Formula $r = e - v + 2$ gives $2e \ge 3(e - v + 2)$, i.e., $e \le 3v - 6$.
+\end{proof}
+
+\begin{corollary}
+Every planar simple graph $G$ has a vertex of degree at most $5$, i.e., $\delta(G) \le 5$.
+\end{corollary}
+
+\begin{proof}
+It suffices to consider a single connected component $H$ of $G$ with $v = |V(H)|$ and $e = |E(H)|$. If $v \le 2$, then every vertex has degree at most $1 \le 5$. If $v \ge 3$, suppose for contradiction that $\deg(u) \ge 6$ for all $u \in V(H)$. By the Handshaking Theorem,
+\[
+    2e = \sum_{u \in V(H)} \deg(u) \ge 6v \implies e \ge 3v,
+\]
+contradicting the preceding corollary ($e \le 3v - 6$).
+\end{proof}
+
+\begin{corollary}
+If $G$ is a connected planar simple graph with $v \ge 3$ vertices, $e$ edges, and no simple circuits of length $3$, then
+\[
+    e \le 2v - 4.
+\]
+\end{corollary}
+
+\begin{proof}
+As before, every region satisfies $\deg(R) \ge 3$. Moreover, $\deg(R) = 3$ is impossible: a closed boundary walk of length $3$ in a simple graph cannot backtrack along an edge (returning uses an even number of steps) and hence must be a simple circuit of length $3$, contradicting hypothesis. Therefore $\deg(R) \ge 4$ for every region $R$, so
+\[
+    2e = \sum_{R} \deg(R) \ge 4r = 4(e - v + 2),
+\]
+which simplifies to $e \le 2v - 4$.
+\end{proof}
+
+\begin{proposition}
+Neither $K_5$ nor $K_{3,3}$ is planar.
+\end{proposition}
+
+\begin{proof}
+For $K_5$, we have $v = 5$ and $e = \binom{5}{2} = 10 > 3(5) - 6 = 9$, violating $e \le 3v - 6$.
+
+For $K_{3,3}$, we have $v = 6$ and $e = 9$. Because $K_{3,3}$ is bipartite, it contains no odd cycles and in particular no circuits of length $3$. However, $e = 9 > 2(6) - 4 = 8$, violating $e \le 2v - 4$.
+\end{proof}
+
+\subsection{Kuratowski's Theorem}
+
+An \textbf{elementary subdivision} of a graph $G$ removes an edge $\{u, v\}$ and adds a new vertex $w$ together with the two edges $\{u, w\}$ and $\{w, v\}$. Two graphs $G_1$ and $G_2$ are \textbf{homeomorphic} if they can be obtained from the same graph by a sequence (possibly empty) of elementary subdivisions.
+
+\begin{theorem}[Kuratowski's Theorem]
+A graph $G$ is nonplanar if and only if it contains a subgraph homeomorphic to $K_{3,3}$ or $K_5$.
+\end{theorem}
+
+\begin{proof}[Proof of the ``if'' direction]
+Clearly, any elementary subdivision (and its inverse, smoothing a degree-$2$ vertex) preserves planarity and nonplanarity: a vertex of degree $2$ can always be placed along a drawn edge, and conversely two edges meeting at a degree-$2$ vertex merge into a single non-crossing curve. Since $K_{3,3}$ and $K_5$ are nonplanar, every graph homeomorphic to $K_{3,3}$ or $K_5$ is also nonplanar. Finally, if $G$ were planar, erasing vertices and edges would leave every subgraph of $G$ planar; hence if $G$ contains a nonplanar subgraph, $G$ itself must be nonplanar.
+\end{proof}
+
+\begin{remark}
+The ``only if'' direction (proved by Kazimierz Kuratowski in 1930) is significantly deeper: it shows that $K_{3,3}$ and $K_5$ are the \emph{only} minimal topological obstructions to planarity. A common proof considers a minimal nonplanar graph $G$, deletes an edge $e$ so $G - e$ is planar, and analyzes the facial cycle separating the endpoints of $e$ to locate a subdivided $K_{3,3}$ or $K_5$.
+\end{remark}
+
+\section{Graph Coloring}
+
+\subsection{Vertex Coloring and Chromatic Number}
+
+A map in the plane can be converted into its \textbf{dual graph}: assign one vertex to each region of the map, and connect two vertices with an edge if the corresponding regions share a common border (not just a corner point). Coloring the regions of a map so that adjacent regions receive distinct colors is equivalent to properly coloring the vertices of the resulting planar dual graph.
+
+\begin{definition}
+A (proper) \textbf{vertex coloring} (or \textbf{$k$-coloring}) of a simple graph $G = (V, E)$ is a function $c: V \to \{1, \dots, k\}$ such that $c(u) \neq c(v)$ whenever $\{u, v\} \in E$. A graph is \textbf{$k$-colorable} if it admits a $k$-coloring. The \textbf{chromatic number} of $G$, denoted $\chr(G)$, is the least positive integer $k$ such that $G$ is $k$-colorable.
+\end{definition}
+
+To prove $\chr(G) = k$, one must both (1) exhibit a valid $k$-coloring and (2) prove that no $(k-1)$-coloring exists. Note that $\chr(G) = 1 \iff E(G) = \emptyset$, and $\chr(G) = 2 \iff G$ is bipartite with at least one edge.
+
+\subsubsection{Chromatic Numbers of Standard Families}
+
+\begin{proposition}
+We have:
+\begin{enumerate}
+    \item $\chr(K_n) = n$ for all $n \ge 1$.
+    \item $\chr(K_{m,n}) = 2$ for all $m, n \ge 1$.
+    \item $\chr(C_n) = 2$ if $n \ge 4$ is even, and $\chr(C_n) = 3$ if $n \ge 3$ is odd.
+    \item $\chr(W_n) = 3$ if $n \ge 4$ is even, and $\chr(W_n) = 4$ if $n \ge 3$ is odd.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Every two vertices of $K_n$ are adjacent, so all $n$ vertices must receive distinct colors; conversely assigning $n$ distinct colors works.
+
+(2) $K_{m,n}$ is bipartite with at least one edge, so it is $2$-colorable (one color per part) and not $1$-colorable.
+
+(3) Along $C_n = (v_1, \dots, v_n)$, any $2$-coloring must alternate colors: $v_1$ gets color $1$, $v_2$ gets color $2$, etc., so $v_i$ gets color $1$ for odd $i$ and color $2$ for even $i$. If $n$ is even, $v_n$ gets color $2 \neq 1 = c(v_1)$, yielding a valid $2$-coloring (and $E \neq \emptyset$ forces $\chr \ge 2$). If $n$ is odd, $v_n$ would need color $1 = c(v_1)$, impossible; hence $\chr(C_n) \ge 3$, and coloring $v_n$ with color $3$ succeeds.
+
+(4) The hub of $W_n$ is adjacent to every vertex of the rim cycle $C_n$, so its color cannot appear on $C_n$. Therefore $\chr(W_n) = \chr(C_n) + 1$, giving $3$ for even $n$ and $4$ for odd $n$.
+\end{proof}
+
+\subsubsection{Bounds on $\chr(G)$ and Brooks' Theorem}
+
+Let $\omega(G)$ denote the \textbf{clique number} of $G$ (the size of a largest complete subgraph in $G$), and let $\alpha(G)$ denote the \textbf{independence number} of $G$ (the size of a largest independent set, i.e., subset of pairwise nonadjacent vertices).
+
+\begin{proposition}[Basic Bounds on the Chromatic Number]
+For every simple graph $G = (V, E)$:
+\begin{enumerate}
+    \item $\chr(G) \ge \omega(G)$;
+    \item $\chr(G) \ge \left\lceil \dfrac{|V|}{\alpha(G)} \right\rceil$;
+    \item $|E| \ge \dbinom{\chr(G)}{2}$;
+    \item $\chr(G) \le \Delta(G) + 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A clique of size $\omega(G)$ requires $\omega(G)$ distinct colors since all its vertices are pairwise adjacent.
+
+(2) In any proper $k$-coloring, each color class is an independent set and thus has size at most $\alpha(G)$. Hence $|V| \le k\,\alpha(G)$, so $k \ge |V|/\alpha(G)$. Since $k$ is an integer, $\chr(G) \ge \lceil |V|/\alpha(G) \rceil$.
+
+(3) Let $k = \chr(G)$ and let $V_1, \dots, V_k$ be the color classes of a proper $k$-coloring. For every pair $1 \le i < j \le k$, there must exist at least one edge joining a vertex of $V_i$ to a vertex of $V_j$; otherwise colors $i$ and $j$ could be merged into one color, yielding a $(k-1)$-coloring and contradicting $k = \chr(G)$. Because distinct pairs $\{i, j\}$ correspond to distinct edges, $|E| \ge \binom{k}{2}$.
+
+(4) Order the vertices arbitrarily as $v_1, \dots, v_n$ and color them greedily using colors $\{1, \dots, \Delta(G) + 1\}$. When coloring $v_i$, it has at most $\deg(v_i) \le \Delta(G)$ already-colored neighbors, leaving at least one color available.
+\end{proof}
+
+\begin{theorem}[Brooks' Theorem]
+Let $G$ be a connected simple graph. If $G$ is neither a complete graph $K_n$ nor an odd cycle $C_{2m+1}$, then
+\[
+    \chr(G) \le \Delta(G).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\Delta = \Delta(G)$. First handle $\Delta \le 2$:
+\begin{itemize}
+    \item If $\Delta = 0$, $G = K_1$ (excluded).
+    \item If $\Delta = 1$, $G = K_2$ (excluded).
+    \item If $\Delta = 2$, since $G$ is connected, $G$ is either a path $P_n$ ($n \ge 3$) or a cycle $C_n$ ($n \ge 3$). Odd cycles are excluded, and both paths and even cycles are bipartite, so $\chr(G) = 2 = \Delta$.
+\end{itemize}
+
+Now assume $\Delta \ge 3$. We proceed by strong induction on $n = |V(G)|$. (For $n \le \Delta$, $G$ cannot be $\Delta$-regular, so the non-regular case below covers the base cases directly.)
+
+\emph{Case 1: $G$ is not $\Delta$-regular.} Choose a vertex $v_n$ with $\deg(v_n) \le \Delta - 1$. Build a spanning tree $T$ of $G$ rooted at $v_n$ (e.g., via BFS), and order the vertices $v_1, v_2, \dots, v_n$ in nonincreasing order of distance from $v_n$ in $T$. Color greedily in this order using $\{1, \dots, \Delta\}$: for each $i < n$, vertex $v_i$ has at least one uncolored neighbor (its parent in $T$, which appears later in the ordering), so at most $\deg(v_i) - 1 \le \Delta - 1$ colors are used by its already-colored neighbors. Finally, $v_n$ itself has degree at most $\Delta - 1$, so a color in $\{1, \dots, \Delta\}$ remains available for $v_n$. Thus $\chr(G) \le \Delta$.
+
+\emph{Case 2: $G$ is $\Delta$-regular and has a cut vertex $c$.} Let $C_1, \dots, C_t$ ($t \ge 2$) be the connected components of $G - c$, and let $H_i = G[V(C_i) \cup \{c\}]$. Each $H_i$ is connected, has strictly fewer vertices than $G$, satisfies $\Delta(H_i) \le \Delta$, and has $\deg_{H_i}(c) < \deg_G(c) = \Delta$ (so $H_i \neq K_{\Delta+1}$). Also, if $H_i$ is an odd cycle, then $\chr(H_i) = 3 \le \Delta$ directly; otherwise the inductive hypothesis gives $\chr(H_i) \le \Delta(H_i) \le \Delta$. Permute the colors in each $H_i$ so that $c$ receives color $1$ in every $H_i$. Combining these colorings yields a proper $\Delta$-coloring of $G$ (no edges exist between distinct $C_i$'s).
+
+\emph{Case 3: $G$ is $\Delta$-regular, $2$-connected, and $G \neq K_{\Delta+1}$.} We claim there exists a vertex $v_n$ with two nonadjacent neighbors $v_1, v_2$ such that $G - \{v_1, v_2\}$ is connected.
+\begin{itemize}
+    \item If $G$ is $3$-connected: there must exist a vertex $v_n$ whose neighborhood $N(v_n)$ is not a clique (otherwise for every vertex $v$, $N[v]$ is a $K_{\Delta+1}$ with no edges leaving it, forcing $G = K_{\Delta+1}$ by connectedness). Pick any two nonadjacent $v_1, v_2 \in N(v_n)$. Since $G$ is $3$-connected, $G - \{v_1, v_2\}$ is connected.
+    \item If $\vconn(G) = 2$: let $\{x, y\}$ be a vertex cut of size $2$. Then $G - x$ is connected (as $G$ is $2$-connected) and has $y$ as a cut vertex, so its block-cut tree has at least two leaf blocks (endblocks) $B_1, B_2$, containing unique cut vertices $c_1 \in V(B_1)$ and $c_2 \in V(B_2)$ of $G - x$ (possibly $c_1 = c_2$). Because $G$ is $2$-connected, $c_i$ cannot separate $V(B_i) \setminus \{c_i\}$ from the rest of $G$, so $x$ must have a neighbor $v_1 \in V(B_1) \setminus \{c_1\}$ and a neighbor $v_2 \in V(B_2) \setminus \{c_2\}$. Set $v_n = x$. Because $v_1, v_2$ lie in distinct blocks and neither is a cut vertex of $G - x$, they are distinct and nonadjacent. Moreover, $B_1 - v_1$ is connected and contains $c_1$ (either $B_1 = K_2$ or $B_1$ is $2$-connected), and similarly $B_2 - v_2$ is connected and contains $c_2$; all other blocks of $G - x$ are untouched, so $(G - x) - \{v_1, v_2\}$ is connected. Since $\deg_G(x) = \Delta \ge 3$, $x$ has at least one neighbor outside $\{v_1, v_2\}$, so $G - \{v_1, v_2\}$ is connected.
+\end{itemize}
+Now construct a spanning tree $T$ of the connected graph $G - \{v_1, v_2\}$ rooted at $v_n$, and order its vertices $v_3, v_4, \dots, v_n$ in nonincreasing order of distance from $v_n$ in $T$. Assign color $1$ to both $v_1$ and $v_2$ (valid since $\{v_1, v_2\} \notin E$). Then greedily color $v_3, \dots, v_{n-1}$ using $\{1, \dots, \Delta\}$: each $v_i$ ($3 \le i \le n - 1$) has its uncolored tree parent later in the list, so at most $\Delta - 1$ colors appear among its already-colored neighbors. Finally, when coloring $v_n$, two of its $\Delta$ neighbors ($v_1$ and $v_2$) share color $1$, so at most $\Delta - 1$ distinct colors appear in $N(v_n)$. Assigning $v_n$ a remaining color completes a proper $\Delta$-coloring of $G$.
+\end{proof}
+
+\subsection{Coloring Planar Graphs}
+
+\begin{theorem}[Six Color Theorem]
+Every planar simple graph $G$ is $6$-colorable, i.e., $\chr(G) \le 6$.
+\end{theorem}
+
+\begin{proof}
+We induct on $n = |V(G)|$. For $n \le 6$, simply assign a distinct color to each vertex. Now assume $n \ge 7$ and that every planar simple graph on $n - 1$ vertices is $6$-colorable. By our corollary to Euler's Formula, $G$ contains a vertex $v$ with $\deg(v) \le 5$. The subgraph $G - v$ is planar and simple with $n - 1$ vertices, so by the inductive hypothesis it has a proper $6$-coloring. Since $v$ has at most $5$ neighbors, at least one of the $6$ colors does not appear on $N(v)$; assigning that color to $v$ yields a proper $6$-coloring of $G$.
+\end{proof}
+
+\begin{theorem}[Five Color Theorem]
+Every planar simple graph $G$ is $5$-colorable, i.e., $\chr(G) \le 5$.
+\end{theorem}
+
+\begin{proof}
+We induct on $n = |V(G)|$. For $n \le 5$, assign distinct colors to all vertices. Assume $n \ge 6$ and that every planar simple graph on $n - 1$ vertices is $5$-colorable. Fix a planar representation of $G$. By Euler's Formula corollary, $G$ contains a vertex $v$ with $\deg(v) \le 5$. By the inductive hypothesis, $G - v$ admits a proper $5$-coloring $c$ using colors $\{1, 2, 3, 4, 5\}$.
+
+If $\deg(v) \le 4$, or if $\deg(v) = 5$ and two neighbors of $v$ share the same color under $c$, then at least one color is missing from $N(v)$, which we assign to $v$.
+
+Otherwise, $\deg(v) = 5$ and all five neighbors of $v$ receive distinct colors. Label them $v_1, v_2, v_3, v_4, v_5$ in clockwise cyclic order around $v$ in the planar embedding, and relabel colors so that $c(v_i) = i$ for $1 \le i \le 5$. Consider the subgraph $H_{1,3}$ of $G - v$ induced by all vertices colored $1$ or $3$.
+\begin{itemize}
+    \item If $v_1$ and $v_3$ belong to \emph{different} connected components of $H_{1,3}$, swap colors $1$ and $3$ on every vertex in the component of $H_{1,3}$ containing $v_1$. This remains a proper $5$-coloring of $G - v$ (no edge connects this component to any other vertex colored $1$ or $3$), recolors $v_1$ to $3$, and leaves $v_2, v_3, v_4, v_5$ unchanged. Color $1$ is now free for $v$.
+    \item If $v_1$ and $v_3$ belong to the \emph{same} connected component of $H_{1,3}$, let $P$ be a path between $v_1$ and $v_3$ in $H_{1,3}$ (using only colors $1$ and $3$). Together with the edges $\{v, v_1\}$ and $\{v, v_3\}$, $P$ forms a simple closed curve $C$ in the plane that separates $v_2$ from $v_4$ (and $v_5$) because of the cyclic order around $v$. Now let $H_{2,4}$ be the subgraph of $G - v$ induced by all vertices colored $2$ or $4$. No path in $H_{2,4}$ can connect $v_2$ to $v_4$: by the Jordan Curve Theorem it would have to intersect $C$, and by planarity it would have to share a vertex with $C$, which is impossible since all vertices of $C$ in $G - v$ are colored $1$ or $3$. Hence $v_2$ and $v_4$ lie in \emph{different} connected components of $H_{2,4}$. Swapping colors $2$ and $4$ in the component of $H_{2,4}$ containing $v_2$ preserves proper coloring of $G - v$ and frees color $2$ for $v$.
+\end{itemize}
+In all cases, $v$ can be colored validly, completing the induction.
+\end{proof}
+
+\begin{theorem}[Four Color Theorem]
+Every planar graph (equivalently, every planar map) is $4$-colorable, i.e., $\chr(G) \le 4$.
+\end{theorem}
+
+\begin{remark}
+Conjectured in 1852 by Francis Guthrie, the Four Color Theorem was first proved in 1976 by Kenneth Appel and Wolfgang Haken using extensive computer verification (over 1,000 hours checking reducible configurations). A streamlined computer-assisted proof reducing the check to 633 configurations was given by Robertson, Sanders, Seymour, and Thomas in 1996. Note that nonplanar graphs can have arbitrarily large chromatic numbers (e.g., $\chr(K_n) = n$).
+\end{remark}
+
+\subsection{Edge Coloring}
+
+\begin{definition}
+A (proper) \textbf{edge coloring} of a graph $G = (V, E)$ assigns a color to each edge so that no two adjacent edges (edges sharing an endpoint) receive the same color. The \textbf{chromatic index} $\chri(G)$ is the minimum number of colors required for a proper edge coloring of $G$.
+\end{definition}
+
+Note that each color class in a proper edge coloring is a matching.
+
+\begin{proposition}
+For every simple graph $G$, $\chri(G) \ge \Delta(G)$.
+\end{proposition}
+
+\begin{proof}
+Pick a vertex $v \in V$ of maximum degree $\Delta(G)$. All $\Delta(G)$ edges incident with $v$ are pairwise adjacent and must therefore receive $\Delta(G)$ distinct colors.
+\end{proof}
+
+\begin{theorem}[Vizing's Theorem]
+For every simple graph $G$,
+\[
+    \Delta(G) \le \chri(G) \le \Delta(G) + 1.
+\]
+\end{theorem}
+
+Graphs with $\chri(G) = \Delta(G)$ are called \textbf{Class 1}, and those with $\chri(G) = \Delta(G) + 1$ are called \textbf{Class 2}. (For example, even cycles and complete graphs $K_{2n}$ are Class 1, while odd cycles and $K_{2n+1}$ are Class 2.) The full proof of Vizing's upper bound uses recoloring along alternating Kempe-style fans and is omitted here.
+
+\begin{theorem}[K\"onig's Line Coloring Theorem]
+Every bipartite simple graph $G$ satisfies $\chri(G) = \Delta(G)$.
+\end{theorem}
+
+\begin{proof}
+Let $\Delta = \Delta(G)$; we already have $\chri(G) \ge \Delta$. Let $(V_1, V_2)$ be a bipartition of $G$.
+
+First, we embed $G$ into a $\Delta$-regular bipartite multigraph $H$ with bipartition $(V_1', V_2')$: add isolated dummy vertices to the smaller side so that $|V_1'| = |V_2'|$. Then the total degree deficit is equal on both sides:
+\[
+    \sum_{u \in V_1'} (\Delta - \deg(u)) = \Delta |V_1'| - |E| = \Delta |V_2'| - |E| = \sum_{v \in V_2'} (\Delta - \deg(v)).
+\]
+As long as this sum is positive, pick $u \in V_1'$ and $v \in V_2'$ both of degree strictly less than $\Delta$, and add an edge (possibly parallel) between $u$ and $v$. Eventually every vertex has degree $\Delta$, giving a $\Delta$-regular bipartite multigraph $H$ containing $G$.
+
+Next, we prove by induction on $k \ge 1$ that every $k$-regular bipartite multigraph $F$ with bipartition $(X, Y)$ has a proper $k$-edge-coloring. For any subset $A \subseteq X$, count the edges leaving $A$: since each vertex in $A$ has degree $k$, there are $k|A|$ such edges, and all of them have their other endpoint in $N_F(A)$, where each vertex has degree $k$. Thus $k|A| \le k|N_F(A)|$, so $|N_F(A)| \ge |A|$. Applying Hall's Marriage Theorem to the underlying simple graph of $F$ yields a complete matching $M$ from $X$ to $Y$. (Since $k|X| = |E(F)| = k|Y|$, we have $|X| = |Y|$, so $M$ is a perfect matching.) Assign color $k$ to all edges of $M$. If $k = 1$, we are done; otherwise $F - M$ is a $(k - 1)$-regular bipartite multigraph, which by the inductive hypothesis can be properly colored with colors $\{1, \dots, k - 1\}$.
+
+Applying this to $H$ with $k = \Delta$ gives a proper $\Delta$-edge-coloring of $H$. Restricting this coloring to $E(G) \subseteq E(H)$ produces a proper $\Delta$-edge-coloring of $G$, so $\chri(G) = \Delta(G)$.
+\end{proof}
+
+\subsection{Chromatic Polynomials}
+
+\begin{definition}
+For a simple graph $G$ and a nonnegative integer $k$, the \textbf{chromatic polynomial} $\cpoly{G}{k}$ is the number of distinct proper vertex colorings of $G$ using at most $k$ colors (colors are labeled $1, \dots, k$, and not all $k$ colors need be used).
+\end{definition}
+
+Clearly $\chr(G) = \min\{k \ge 1 : \cpoly{G}{k} > 0\}$.
+
+\begin{theorem}[Deletion--Contraction Theorem]
+For any simple graph $G$ and any edge $e = \{u, v\} \in E(G)$,
+\[
+    \cpoly{G}{k} = \cpoly{G - e}{k} - \cpoly{G / e}{k},
+\]
+where $G / e$ denotes the simple graph obtained by contracting $e$ (merging $u, v$ into a single vertex $w$ and collapsing any parallel edges).
+\end{theorem}
+
+\begin{proof}
+Partition the set of all proper $k$-colorings of $G - e$ into two disjoint subsets:
+\begin{enumerate}
+    \item Colorings in which $u$ and $v$ receive \emph{different} colors. These are in bijection with proper $k$-colorings of $G$ (since the edge $e = \{u, v\}$ is satisfied), so there are $\cpoly{G}{k}$ such colorings.
+    \item Colorings in which $u$ and $v$ receive the \emph{same} color. Merging $u$ and $v$ into a single vertex $w$ carrying that shared color gives a bijection with proper $k$-colorings of $G / e$: a vertex $z$ adjacent to $u$ or $v$ (or both) in $G - e$ simply must have a different color from $w$, so collapsing parallel edges incident to $w$ does not change the validity condition. Thus there are $\cpoly{G / e}{k}$ such colorings.
+\end{enumerate}
+Therefore $\cpoly{G - e}{k} = \cpoly{G}{k} + \cpoly{G / e}{k}$, and rearranging gives the result.
+\end{proof}
+
+\begin{remark}
+By repeated application of Deletion--Contraction, every graph reduces to edgeless graphs $\gcomp{K_m}$ with $\cpoly{\gcomp{K_m}}{k} = k^m$. Consequently, $\cpoly{G}{k}$ is always a monic polynomial in $k$ of degree $|V(G)|$ with integer coefficients alternating in sign.
+\end{remark}
+
+\begin{proposition}[Standard Chromatic Polynomials]
+For every integer $k \ge 1$:
+\begin{enumerate}
+    \item Empty graph $\gcomp{K_n}$ ($n \ge 1$): $\cpoly{\gcomp{K_n}}{k} = k^n$.
+    \item Complete graph $K_n$ ($n \ge 1$): $\cpoly{K_n}{k} = k(k - 1)\cdots(k - n + 1)$.
+    \item Any tree $T_n$ on $n \ge 1$ vertices (in particular, path $P_n$): $\cpoly{T_n}{k} = k(k - 1)^{n-1}$.
+    \item Cycle $C_n$ ($n \ge 3$): $\cpoly{C_n}{k} = (k - 1)^n + (-1)^n (k - 1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) With no edges, each of the $n$ vertices may be colored independently in $k$ ways, giving $k^n$.
+
+(2) Order the vertices $v_1, \dots, v_n$. Vertex $v_1$ has $k$ choices; $v_2$ is adjacent to $v_1$ and has $k - 1$ choices; in general $v_i$ is adjacent to all $i - 1$ previous vertices (all distinctly colored) and has $k - i + 1$ choices. By the product rule, $\cpoly{K_n}{k} = k(k-1)\cdots(k-n+1)$.
+
+(3) We induct on $n$. For $n = 1$, $\cpoly{T_1}{k} = k = k(k-1)^0$. For $n \ge 2$, a tree $T_n$ has a leaf $v$ (vertex of degree $1$) connected by a single edge $e$ to a vertex $u$. Removing $v$ yields a tree $T_{n-1}$ on $n - 1$ vertices, which has $\cpoly{T_{n-1}}{k} = k(k-1)^{n-2}$ colorings by induction. For each such coloring, $v$ may receive any of the $k - 1$ colors different from $c(u)$. Thus $\cpoly{T_n}{k} = k(k-1)^{n-2} \cdot (k - 1) = k(k-1)^{n-1}$.
+
+(4) We induct on $n \ge 3$. For $n = 3$, $C_3 = K_3$, so
+\[
+    \cpoly{C_3}{k} = k(k - 1)(k - 2) = (k - 1)^3 - (k - 1) = (k - 1)^3 + (-1)^3(k - 1).
+\]
+For $n \ge 4$, pick any edge $e$ of $C_n$. Deleting $e$ gives the path $P_n$ (a tree on $n$ vertices), and contracting $e$ gives $C_{n-1}$. By Deletion--Contraction, part (3), and the inductive hypothesis,
+\begin{align*}
+    \cpoly{C_n}{k}
+    &= \cpoly{P_n}{k} - \cpoly{C_{n-1}}{k} \\
+    &= k(k - 1)^{n-1} - \bigl((k - 1)^{n-1} + (-1)^{n-1}(k - 1)\bigr) \\
+    &= (k - 1)(k - 1)^{n-1} + (-1)^n(k - 1) \\
+    &= (k - 1)^n + (-1)^n(k - 1). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Applications of Graph Coloring}
+
+\begin{itemize}
+    \item \textbf{Scheduling final exams}: represent each course as a vertex and add an edge between two courses sharing at least one student. Colors correspond to exam time slots, so $\chr(G)$ is the minimum number of conflict-free slots needed.
+    \item \textbf{Frequency assignments}: represent radio or TV stations as vertices, joining pairs within interference distance by an edge. Colors represent channels, ensuring no interfering pair broadcasts on the same frequency.
+    \item \textbf{Compiler register allocation}: represent loop variables as vertices, joining pairs that must reside in CPU registers simultaneously (overlapping live ranges). Colors represent registers, so $\chr(G)$ gives the minimum number of registers needed without spilling to memory.
+\end{itemize}
 
 \end{document}
