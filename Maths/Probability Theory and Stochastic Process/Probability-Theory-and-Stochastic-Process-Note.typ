@@ -461,8 +461,6 @@ $X$ 的取值是至多可列种。
 
 d.f. $F(x) = sum_(x_k leq x) p_k$
 
-// === 常见分布
-
 === 0-1 分布
 
 扔一次硬币，正面概率 $p$，正面次数 $X in {0, 1}$。
@@ -501,6 +499,14 @@ d.l. $P{X = k} = display((lambda^k exp(-lambda))/(k!))$
 
 #example()[
     $X tilde pi(lambda)$, $Y tilde pi(mu)$，则 $Z = X + Y tilde pi(lambda + mu)$
+]
+#example()[
+    $N(T) tilde pi(lambda)$，求 $N(T) = 3$ 的情况下，$N(S), 0 < S < T$ 的条件分布。
+
+    $N(S) in {0, 1, 2, 3} tilde b(3, S/T)$。
+
+    $ P{N(S) = k | N(T) = 3} &= (P{N(S) = k, N(T) = 3})/(P{N(t) = 3}) = (P{N(S) = k, N(T) - N(S) = 3 - k})/(P{N(t) = 3})\
+    &= (P{N(S) = k, N(T) - N(S) = 3 - k})/(P{N(t) = 3}) $
 ]
 
 === 几何分布
@@ -562,8 +568,6 @@ $F(x)$ 性质：
 $f(x)$ 性质：
 + #[$F(x) = integral_(-oo)^x f(x) dif x$, $f(x) = F'(x)$]
 
-// === 常见分布
-
 === 均匀分布
 
 若 $X$ 具有概率密度
@@ -608,6 +612,14 @@ $P{X > k} = 1 - F(k) = exp(-lambda k)$
     $P{T > t} = P{N(t) = 0} = (lambda t)^0 / 0! exp(-lambda t) = exp(-lambda t)$
 
     $F(t) = P{T leq t} = 1 - exp(-lambda t)$
+]
+#example()[
+    银行有两个柜台，每个柜台的服务时长独立同分布，均服从指数分布。当丙走进银行时，两个柜台均被占用（甲、乙）。问丙不是甲乙丙三人中最后一个离开的概率。
+
+
+]
+#example()[
+    $X tilde "Exp"(1/1000)$，求 $P{X > 1000 + 10 | X > 1000}$
 ]
 
 === 正态分布
