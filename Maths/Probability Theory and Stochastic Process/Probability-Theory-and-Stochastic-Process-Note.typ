@@ -2671,7 +2671,7 @@ $ p(s) = cases(1 / (pi sqrt(s(t - s))) & s in (0, t), 0 & "其他") $
 
 = 随机分析
 
-动机与几何视角：经典微积分研究确定性函数，而随机过程对每个样本点 $omega$ 是一条时间轨道。实际问题中往往难以刻画每条样本轨道的逐点行为，却能掌握一、二阶矩信息（均值与相关函数）。因此我们将极限、连续、求导、积分放在*均方收敛*（$L^2$ 收敛）意义下建立，把随机过程的分析运算转化为均值函数 $mu_X (t)$ 与自相关函数 $R_X (s, t)$ 上的经典分析。
+// 经典微积分研究确定性函数，而随机过程对每个样本点 $omega$ 是一条时间轨道。实际问题中往往难以刻画每条样本轨道的逐点行为，却能掌握一、二阶矩信息（均值与相关函数）。因此我们将极限、连续、求导、积分放在*均方收敛*（$L^2$ 收敛）意义下建立，把随机过程的分析运算转化为均值函数 $mu_X (t)$ 与自相关函数 $R_X (s, t)$ 上的经典分析。
 
 为统一处理实随机变量与复随机变量，记定义在同一概率空间 $(Omega, scr(F), P)$ 上的全体二阶矩随机变量集合为
 $ H := {X : E[ abs(X)^2 ] < +oo}. $
@@ -2695,106 +2695,108 @@ $ lim_(n -> oo) E[ abs(X_n - X)^2 ] = 0 quad ("即" lim_(n -> oo) norm(X_n - X)_
 $ limm_(n -> oo) X_n = X quad "或" quad X_n arrow.r^(L^2) X, $
 其中 `l.i.m.` 为 limit in mean 的缩写。
 
-几何直观：${X_n}$ 在 $H$ 中按欧氏（$L^2$）距离逼近 $X$。由切比雪夫不等式 $P(abs(X_n - X) geq epsilon) leq (E[ abs(X_n - X)^2 ]) / (epsilon^2)$ 知，均方收敛强于依概率收敛（$X_n arrow.r^(L^2) X imply X_n arrow.r^P X$）。
+由切比雪夫不等式 $P(abs(X_n - X) geq epsilon) leq (E[ abs(X_n - X)^2 ]) / (epsilon^2)$ 知，均方收敛强于依概率收敛（$X_n arrow.r^(L^2) X imply X_n arrow.r^P X$）。
 
-=== 均方极限的性质
+=== 性质
 
 设 $X_n, Y_n in H$（$n = 1, 2, dots.c$），$alpha, beta$ 为常数（实或复）：
 + #[
-    *封闭性*（引理 8.4.1(1)）：若 $X_n in H$ 且 $limm_(n -> oo) X_n = X$，则 $X in H$（即 $H$ 对均方极限封闭）。
+    *封闭性*：若 $X_n in H$ 且 $limm_(n -> oo) X_n = X$，则 $X in H$（即 $H$ 对均方极限封闭）。
 
-    #proof()[
-        由三角不等式及柯西–施瓦兹不等式，对任意 $n$ 有
-        $ E[ abs(X)^2 ]
-          &= E[ abs(X - X_n + X_n)^2 ] \
-          &leq E[ abs(X - X_n)^2 ] + 2 E[ abs(X_n) abs(X - X_n) ] + E[ abs(X_n)^2 ] \
-          &leq (sqrt(E[ abs(X - X_n)^2 ]) + sqrt(E[ abs(X_n)^2 ]))^2. $
-        因 $lim_(n -> oo) E[ abs(X - X_n)^2 ] = 0$，取充分大的 $n$ 即可保证右端有限，故 $E[ abs(X)^2 ] < +oo$，即 $X in H$。
-    ]
+    // #proof()[
+    //     由三角不等式及柯西–施瓦兹不等式，对任意 $n$ 有
+    //     $ E[ abs(X)^2 ]
+    //       &= E[ abs(X - X_n + X_n)^2 ] \
+    //       &leq E[ abs(X - X_n)^2 ] + 2 E[ abs(X_n) abs(X - X_n) ] + E[ abs(X_n)^2 ] \
+    //       &leq (sqrt(E[ abs(X - X_n)^2 ]) + sqrt(E[ abs(X_n)^2 ]))^2. $
+    //     因 $lim_(n -> oo) E[ abs(X - X_n)^2 ] = 0$，取充分大的 $n$ 即可保证右端有限，故 $E[ abs(X)^2 ] < +oo$，即 $X in H$。
+    // ]
 ]
+
 + #[
     *唯一性（均方意义下）*：若 $limm_(n -> oo) X_n = X$ 且 $limm_(n -> oo) X_n = Y$，则 $E[ abs(X - Y)^2 ] = 0$（即 $X = Y$ a.s.）。
 
-    #proof()[
-        由三角不等式，
-        $ norm(X - Y)_2 = norm((X - X_n) + (X_n - Y))_2 leq norm(X - X_n)_2 + norm(X_n - Y)_2 arrow.r^(n -> oo) 0. $
-        由于 $norm(X - Y)_2$ 不依赖 $n$ 且非负，必有 $norm(X - Y)_2 = 0$，即 $E[ abs(X - Y)^2 ] = 0$。
-    ]
+    // #proof()[
+    //     由三角不等式，
+    //     $ norm(X - Y)_2 = norm((X - X_n) + (X_n - Y))_2 leq norm(X - X_n)_2 + norm(X_n - Y)_2 arrow.r^(n -> oo) 0. $
+    //     由于 $norm(X - Y)_2$ 不依赖 $n$ 且非负，必有 $norm(X - Y)_2 = 0$，即 $E[ abs(X - Y)^2 ] = 0$。
+    // ]
 ]
 + #[
     *线性性*：若 $limm_(n -> oo) X_n = X$ 且 $limm_(n -> oo) Y_n = Y$，则 $limm_(n -> oo) (alpha X_n + beta Y_n) = alpha X + beta Y$。
 
-    #proof()[
-        由三角不等式与范数齐次性，
-        $ norm((alpha X_n + beta Y_n) - (alpha X + beta Y))_2
-          &= norm(alpha (X_n - X) + beta (Y_n - Y))_2 \
-          &leq abs(alpha) norm(X_n - X)_2 + abs(beta) norm(Y_n - Y)_2
-          arrow.r^(n -> oo) 0. $
-        平方即得 $lim_(n -> oo) E[ abs((alpha X_n + beta Y_n) - (alpha X + beta Y))^2 ] = 0$。
-    ]
+    // #proof()[
+    //     由三角不等式与范数齐次性，
+    //     $ norm((alpha X_n + beta Y_n) - (alpha X + beta Y))_2
+    //       &= norm(alpha (X_n - X) + beta (Y_n - Y))_2 \
+    //       &leq abs(alpha) norm(X_n - X)_2 + abs(beta) norm(Y_n - Y)_2
+    //       arrow.r^(n -> oo) 0. $
+    //     平方即得 $lim_(n -> oo) E[ abs((alpha X_n + beta Y_n) - (alpha X + beta Y))^2 ] = 0$。
+    // ]
 ]
 
-=== 与期望及内积的关系
-
+// === 与期望及内积的关系
+#divider()
 设 $X_n, Y_m in H$，且 $limm_(n -> oo) X_n = X$，$limm_(m -> oo) Y_m = Y$，则：
 + #[
-    *期望与均方极限可交换*（引理 8.4.1(2)）：$lim_(n -> oo) E[X_n] = E[X]$，即 $E[limm_(n -> oo) X_n] = lim_(n -> oo) E[X_n]$。
+    *期望与均方极限可交换*：$lim_(n -> oo) E[X_n] = E[X]$，即 $E[limm_(n -> oo) X_n] = lim_(n -> oo) E[X_n]$。
 ]
+
 + #[
     *二阶矩（范数）连续性*：$lim_(n -> oo) E[ abs(X_n)^2 ] = E[ abs(X)^2 ]$。
 ]
 + #[
-    *内积联合连续性*（引理 8.4.2）：$lim_(n, m -> oo) E[X_n overline(Y)_m] = E[X overline(Y)]$（实情形即 $lim_(n, m -> oo) E[X_n Y_m] = E[X Y]$）。
+    *内积联合连续性*：$lim_(n, m -> oo) E[X_n overline(Y)_m] = E[X overline(Y)]$（实情形即 $lim_(n, m -> oo) E[X_n Y_m] = E[X Y]$）。
 ]
 
-几何解释：第 (1) 条即与常向量 $1 in H$ 作内积 $X mapsto chevron.l X, 1 chevron.r = E[X]$ 的连续性；第 (2) 条是范数 $X mapsto norm(X)_2$ 的连续性；第 (3) 条是内积 $(X, Y) mapsto chevron.l X, Y chevron.r$ 的联合连续性。
+第 (1) 条即与常向量 $1 in H$ 作内积 $X mapsto chevron.l X, 1 chevron.r = E[X]$ 的连续性；第 (2) 条是范数 $X mapsto norm(X)_2$ 的连续性；第 (3) 条是内积 $(X, Y) mapsto chevron.l X, Y chevron.r$ 的联合连续性。
 
-#proof()[
-    *(1)* 由詹森/柯西–施瓦兹不等式（视 $E[X_n - X] = chevron.l X_n - X, 1 chevron.r$ 且 $norm(1)_2 = 1$）：
-    $ abs(E[X_n] - E[X]) = abs(E[X_n - X]) leq E[ abs(X_n - X) ] leq sqrt(E[ abs(X_n - X)^2 ]) arrow.r^(n -> oo) 0. $
+// #proof()[
+//     *(1)* 由詹森/柯西–施瓦兹不等式（视 $E[X_n - X] = chevron.l X_n - X, 1 chevron.r$ 且 $norm(1)_2 = 1$）：
+//     $ abs(E[X_n] - E[X]) = abs(E[X_n - X]) leq E[ abs(X_n - X) ] leq sqrt(E[ abs(X_n - X)^2 ]) arrow.r^(n -> oo) 0. $
 
-    *(2)* 由三角不等式得逆三角不等式 $abs(norm(X_n)_2 - norm(X)_2) leq norm(X_n - X)_2$，即
-    $ abs(sqrt(E[ abs(X_n)^2 ]) - sqrt(E[ abs(X)^2 ])) leq sqrt(E[ abs(X_n - X)^2 ]) arrow.r^(n -> oo) 0. $
-    两边平方极限相等，故 $lim_(n -> oo) E[ abs(X_n)^2 ] = E[ abs(X)^2 ]$。
+//     *(2)* 由三角不等式得逆三角不等式 $abs(norm(X_n)_2 - norm(X)_2) leq norm(X_n - X)_2$，即
+//     $ abs(sqrt(E[ abs(X_n)^2 ]) - sqrt(E[ abs(X)^2 ])) leq sqrt(E[ abs(X_n - X)^2 ]) arrow.r^(n -> oo) 0. $
+//     两边平方极限相等，故 $lim_(n -> oo) E[ abs(X_n)^2 ] = E[ abs(X)^2 ]$。
 
-    *(3)* 拆项并两次使用柯西–施瓦兹不等式：
-    $ abs(E[X_n overline(Y)_m] - E[X overline(Y)])
-      &= abs(E[X_n (overline(Y)_m - overline(Y)) + (X_n - X) overline(Y)]) \
-      &leq E[ abs(X_n) abs(Y_m - Y) ] + E[ abs(X_n - X) abs(Y) ] \
-      &leq norm(X_n)_2 norm(Y_m - Y)_2 + norm(X_n - X)_2 norm(Y)_2. $
-    由 (2) 知 $norm(X_n)_2 to norm(X)_2 < +oo$，故序列 ${norm(X_n)_2}$ 有界。又 $norm(Y_m - Y)_2 to 0$、$norm(X_n - X)_2 to 0$ 且 $norm(Y)_2 < +oo$，从而当 $n, m -> oo$ 时右端趋于 $0$。
-]
+//     *(3)* 拆项并两次使用柯西–施瓦兹不等式：
+//     $ abs(E[X_n overline(Y)_m] - E[X overline(Y)])
+//       &= abs(E[X_n (overline(Y)_m - overline(Y)) + (X_n - X) overline(Y)]) \
+//       &leq E[ abs(X_n) abs(Y_m - Y) ] + E[ abs(X_n - X) abs(Y) ] \
+//       &leq norm(X_n)_2 norm(Y_m - Y)_2 + norm(X_n - X)_2 norm(Y)_2. $
+//     由 (2) 知 $norm(X_n)_2 to norm(X)_2 < +oo$，故序列 ${norm(X_n)_2}$ 有界。又 $norm(Y_m - Y)_2 to 0$、$norm(X_n - X)_2 to 0$ 且 $norm(Y)_2 < +oo$，从而当 $n, m -> oo$ 时右端趋于 $0$。
+// ]
 
 === 均方收敛准则
 
-动机：直接验证 $lim_(n -> oo) E[ abs(X_n - X)^2 ] = 0$ 需要事先知道极限随机变量 $X$；而下面的准则无需已知 $X$，仅依赖序列自身的二阶矩（即相关量 $E[X_n overline(X)_m]$）。
+直接验证 $lim_(n -> oo) E[ abs(X_n - X)^2 ] = 0$ 需要事先知道极限随机变量 $X$；而下面的准则无需已知 $X$，仅依赖序列自身的二阶矩（即相关量 $E[X_n overline(X)_m]$）。
 
-*定理（均方收敛准则）*：设 $X_n in H$（$n = 1, 2, dots.c$），则以下三个条件等价：
+设 $X_n in H$（$n = 1, 2, dots.c$），则以下三个条件等价：
 + #[存在 $X in H$ 使得 $limm_(n -> oo) X_n = X$；]
 + #[*Loève（勒韦）准则*：存在常数 $C$ 使得 $lim_(n, m -> oo) E[X_n overline(X)_m] = C$；]
 + #[*柯西准则*：$lim_(n, m -> oo) E[ abs(X_n - X_m)^2 ] = 0$。]
 
-#proof()[
-    *(1) $imply$ (2)*：在引理 8.4.2 中取 $Y_m = X_m$、$Y = X$，立即得到
-    $ lim_(n, m -> oo) E[X_n overline(X)_m] = E[X overline(X)] = E[ abs(X)^2 ] =: C in [0, +oo). $
+// #proof()[
+//     *(1) $imply$ (2)*：在引理 8.4.2 中取 $Y_m = X_m$、$Y = X$，立即得到
+//     $ lim_(n, m -> oo) E[X_n overline(X)_m] = E[X overline(X)] = E[ abs(X)^2 ] =: C in [0, +oo). $
 
-    *(2) $imply$ (3)*：由条件知，特别地当 $n = m -> oo$ 时 $E[ abs(X_n)^2 ] = E[X_n overline(X)_n] to C$，故 $C$ 必为非负实数（$overline(C) = C$）。又 $E[X_m overline(X)_n] = overline(E[X_n overline(X)_m]) to overline(C) = C$。展开平方得
-    $ E[ abs(X_n - X_m)^2 ]
-      &= E[ abs(X_n)^2 ] - E[X_n overline(X)_m] - E[X_m overline(X)_n] + E[ abs(X_m)^2 ] \
-      &to C - C - C + C = 0 quad (n, m -> oo). $
+//     *(2) $imply$ (3)*：由条件知，特别地当 $n = m -> oo$ 时 $E[ abs(X_n)^2 ] = E[X_n overline(X)_n] to C$，故 $C$ 必为非负实数（$overline(C) = C$）。又 $E[X_m overline(X)_n] = overline(E[X_n overline(X)_m]) to overline(C) = C$。展开平方得
+//     $ E[ abs(X_n - X_m)^2 ]
+//       &= E[ abs(X_n)^2 ] - E[X_n overline(X)_m] - E[X_m overline(X)_n] + E[ abs(X_m)^2 ] \
+//       &to C - C - C + C = 0 quad (n, m -> oo). $
 
-    *(3) $imply$ (1)*：这正是希尔伯特空间 $H = L^2 (Omega, scr(F), P)$ 的完备性（Riesz–Fischer 定理）。其构造思路为：由柯西条件可递归选取严格递增子列 ${X_(n_k)}$，使得对所有 $k geq 1$ 有 $norm(X_(n_(k+1)) - X_(n_k))_2 < 2^(-k)$。利用三角不等式与单调收敛定理得
-    $ E[ sum_(k=1)^oo abs(X_(n_(k+1)) - X_(n_k)) ]
-      = sum_(k=1)^oo E[ abs(X_(n_(k+1)) - X_(n_k)) ]
-      leq sum_(k=1)^oo norm(X_(n_(k+1)) - X_(n_k))_2
-      < sum_(k=1)^oo 2^(-k) = 1 < +oo, $
-    故级数 $X_(n_1) + sum_(k=1)^oo (X_(n_(k+1)) - X_(n_k))$ 几乎处处绝对收敛，记其几乎处处极限为 $X$（在零测集上设为 $0$）。对任意 $epsilon > 0$，由柯西条件取 $N$ 使 $n, m geq N$ 时 $E[ abs(X_n - X_m)^2 ] < epsilon$。固定 $n geq N$，令 $k -> oo$（使 $n_k geq N$）并应用法图（Fatou）引理：
-    $ E[ abs(X_n - X)^2 ]
-      = E[ liminf_(k -> oo) abs(X_n - X_(n_k))^2 ]
-      leq liminf_(k -> oo) E[ abs(X_n - X_(n_k))^2 ]
-      leq epsilon. $
-    因此 $limm_(n -> oo) X_n = X$，且由引理 8.4.1(1) 知 $X in H$。
-]
+//     *(3) $imply$ (1)*：这正是希尔伯特空间 $H = L^2 (Omega, scr(F), P)$ 的完备性（Riesz–Fischer 定理）。其构造思路为：由柯西条件可递归选取严格递增子列 ${X_(n_k)}$，使得对所有 $k geq 1$ 有 $norm(X_(n_(k+1)) - X_(n_k))_2 < 2^(-k)$。利用三角不等式与单调收敛定理得
+//     $ E[ sum_(k=1)^oo abs(X_(n_(k+1)) - X_(n_k)) ]
+//       = sum_(k=1)^oo E[ abs(X_(n_(k+1)) - X_(n_k)) ]
+//       leq sum_(k=1)^oo norm(X_(n_(k+1)) - X_(n_k))_2
+//       < sum_(k=1)^oo 2^(-k) = 1 < +oo, $
+//     故级数 $X_(n_1) + sum_(k=1)^oo (X_(n_(k+1)) - X_(n_k))$ 几乎处处绝对收敛，记其几乎处处极限为 $X$（在零测集上设为 $0$）。对任意 $epsilon > 0$，由柯西条件取 $N$ 使 $n, m geq N$ 时 $E[ abs(X_n - X_m)^2 ] < epsilon$。固定 $n geq N$，令 $k -> oo$（使 $n_k geq N$）并应用法图（Fatou）引理：
+//     $ E[ abs(X_n - X)^2 ]
+//       = E[ liminf_(k -> oo) abs(X_n - X_(n_k))^2 ]
+//       leq liminf_(k -> oo) E[ abs(X_n - X_(n_k))^2 ]
+//       leq epsilon. $
+//     因此 $limm_(n -> oo) X_n = X$，且由引理 8.4.1(1) 知 $X in H$。
+// ]
 
 == 均方连续
 
@@ -2806,57 +2808,60 @@ $ limm_(n -> oo) X_n = X quad "或" quad X_n arrow.r^(L^2) X, $
 $ limm_(h -> 0) X(t_0 + h) = X(t_0) quad ("即" lim_(h -> 0) E[ abs(X(t_0 + h) - X(t_0))^2 ] = 0), $
 则称 ${X(t)}$ 在 $t_0$ 处*均方连续*；若在每一点 $t in T$ 处均方连续，则称 ${X(t)}$ 在 $T$ 上均方连续。几何上，这表示向量值曲线 $t mapsto X(t)$ 在 $H$ 中连续。
 
-=== 与期望函数的关系
+=== 性质
 
-若 ${X(t), t in T}$ 在 $t$ 处均方连续，则其期望函数 $mu_X (t) = E[X(t)]$ 在 $t$ 处连续；若在 $T$ 上均方连续，则 $mu_X (t)$ 在 $T$ 上连续。
+若 ${X(t), t in T}$ 在 $t$ 处均方连续，则其期望函数 $mu_X (t) = E[X(t)]$ 在 $t$ 处连续；\
+若在 $T$ 上均方连续，则 $mu_X (t)$ 在 $T$ 上连续。
+
+#divider()
+
+// #proof()[
+//     由引理 8.4.1(2)（或直接用柯西–施瓦兹不等式）：
+//     $ abs(mu_X (t + h) - mu_X (t))
+//       = abs(E[X(t + h) - X(t)])
+//       leq sqrt(E[ abs(X(t + h) - X(t))^2 ])
+//       arrow.r^(h -> 0) 0. $
+// ]
+
+// === 与自相关函数的关系
+
+*均方连续准则*：随机过程 ${X(t), t in T}$ 在 $t in T$ 处均方连续 $iff$ 其自相关函数 $R_X (s, t) = E[X(s) overline(X(t))]$ 在 $(t, t)$ 点连续。
 
 #proof()[
-    由引理 8.4.1(2)（或直接用柯西–施瓦兹不等式）：
-    $ abs(mu_X (t + h) - mu_X (t))
-      = abs(E[X(t + h) - X(t)])
-      leq sqrt(E[ abs(X(t + h) - X(t))^2 ])
-      arrow.r^(h -> 0) 0. $
+    *充分性*：设 $R_X (s, t)$ 在 $(t, t)$ 点连续。展开均方增量：
+    $ &quad E[ abs(X(t + h) - X(t))^2 ] \
+    &= E[ (X(t + h) - X(t)) overline((X(t + h) - X(t))) ] \
+    &= R_X (t + h, t + h) - R_X (t, t + h) - R_X (t + h, t) + R_X (t, t). $
+    当 $h -> 0$ 时，前三项分别收敛于 $R_X (t, t)$、$R_X (t, t)$、$R_X (t, t)$，故极限为 $0$，即 ${X(t)}$ 在 $t$ 处均方连续。
+
+    *必要性*：设 ${X(t)}$ 在 $t$ 处均方连续，则 $limm_(h -> 0) X(t + h) = X(t)$ 且 $limm_(h' -> 0) X(t + h') = X(t)$。由内积联合连续性得
+    $ lim_(h -> 0, space h' -> 0) R_X (t + h, t + h')
+    = lim_(h -> 0, space h' -> 0) E[X(t + h) overline(X(t + h'))]
+    = E[X(t) overline(X(t))]
+    = R_X (t, t), $
+    即 $R_X (s, t)$ 在 $(t, t)$ 点连续。
 ]
 
-=== 与自相关函数的关系
+// 几何解释：两点间距离平方 $norm(X(t+h) - X(t))_2^2$ 完全由内积核 $R_X$ 在对角点 $(t, t)$ 附近的值决定；而对角连续反过来又锁定了整个曲线的局部几何。
 
-- *定理 8.4.1（均方连续准则）*：随机过程 ${X(t), t in T}$ 在 $t in T$ 处均方连续 $iff$ 其自相关函数 $R_X (s, t) = E[X(s) overline(X(t))]$ 在 $(t, t)$ 点连续。
-
-  #proof()[
-      *充分性*：设 $R_X (s, t)$ 在 $(t, t)$ 点连续。展开均方增量：
-      $ &quad E[ abs(X(t + h) - X(t))^2 ] \
-        &= E[ (X(t + h) - X(t)) overline((X(t + h) - X(t))) ] \
-        &= R_X (t + h, t + h) - R_X (t, t + h) - R_X (t + h, t) + R_X (t, t). $
-      当 $h -> 0$ 时，前三项分别收敛于 $R_X (t, t)$、$R_X (t, t)$、$R_X (t, t)$，故极限为 $0$，即 ${X(t)}$ 在 $t$ 处均方连续。
-
-      *必要性*：设 ${X(t)}$ 在 $t$ 处均方连续，则 $limm_(h -> 0) X(t + h) = X(t)$ 且 $limm_(h' -> 0) X(t + h') = X(t)$。由引理 8.4.2（内积联合连续性）得
-      $ lim_(h -> 0, space h' -> 0) R_X (t + h, t + h')
-        = lim_(h -> 0, space h' -> 0) E[X(t + h) overline(X(t + h'))]
-        = E[X(t) overline(X(t))]
-        = R_X (t, t), $
-      即 $R_X (s, t)$ 在 $(t, t)$ 点连续。
-  ]
-
-  几何解释：两点间距离平方 $norm(X(t+h) - X(t))_2^2$ 完全由内积核 $R_X$ 在对角点 $(t, t)$ 附近的值决定；而对角连续反过来又锁定了整个曲线的局部几何。
-
-- *推论*：若 $R_X (s, t)$ 在一切对角点 $(t, t)$ 处连续，则在一切 $(s, t) in T times T$ 处连续。
+*推论*：若 $R_X (s, t)$ 在一切对角点 $(t, t)$ 处连续，则在一切 $(s, t) in T times T$ 处连续。
 
   #proof()[
-      由定理 8.4.1 知 ${X(t)}$ 在每一点均方连续。任取 $(s, t) in T times T$，有 $limm_(l -> 0) X(s + l) = X(s)$ 与 $limm_(h -> 0) X(t + h) = X(t)$。再由引理 8.4.2 得
+      由定理知 ${X(t)}$ 在每一点均方连续。任取 $(s, t) in T times T$，有 $limm_(l -> 0) X(s + l) = X(s)$ 与 $limm_(h -> 0) X(t + h) = X(t)$。再由内积联合连续型得
       $ lim_(l -> 0, space h -> 0) R_X (s + l, t + h)
         = lim_(l -> 0, space h -> 0) E[X(s + l) overline(X(t + h))]
         = E[X(s) overline(X(t))]
         = R_X (s, t). $
   ]
 
-#example()[（教材例 8.4.1：泊松过程的均方连续性）
-    设 ${N(t), t geq 0}$ 是强度为 $lambda$ 的泊松过程，则 $mu_N (t) = lambda t$，$C_N (s, t) = lambda min{s, t}$，故
+#example()[
+    泊松过程的均方连续性：设 ${N(t), t geq 0}$ 是强度为 $lambda$ 的泊松过程，则 $mu_N (t) = lambda t$，$C_N (s, t) = lambda min{s, t}$，故
     $ R_N (s, t)
       = lambda min{s, t} + lambda^2 s t
       = lambda (s + t - abs(s - t)) / 2 + lambda^2 s t. $
-    由于 $s + t$、$abs(s - t)$ 及 $s t$ 均为 $(s, t)$ 的连续函数，所以 $R_N (s, t)$ 在任意 $(t, t)$ 处连续，由定理 8.4.1 知 ${N(t)}$ 在 $[0, +oo)$ 上均方连续。
+    由于 $s + t$、$abs(s - t)$ 及 $s t$ 均为 $(s, t)$ 的连续函数，所以 $R_N (s, t)$ 在任意 $(t, t)$ 处连续，进而知 ${N(t)}$ 在 $[0, +oo)$ 上均方连续。
 
-    *直观点评*：泊松过程的每条样本轨道都是阶梯函数，存在跳跃间断点，并非样本轨道连续。但在任一固定时刻 $t$，发生跳跃的概率为 $0$，且 $E[(N(t + h) - N(t))^2] = lambda abs(h) + lambda^2 h^2 to 0$（$h -> 0$），故它在平均意义（均方意义）下是连续的。这清楚地说明了*均方连续与样本轨道连续是不同的概念*。
+    泊松过程的每条样本轨道都是阶梯函数，存在跳跃间断点，并非样本轨道连续。但在任一固定时刻 $t$，发生跳跃的概率为 $0$，且 $E[(N(t + h) - N(t))^2] = lambda abs(h) + lambda^2 h^2 to 0$（$h -> 0$），故它在平均意义（均方意义）下是连续的。这清楚地说明了*均方连续与样本轨道连续是不同的概念*。
 ]
 
 == 均方导数
@@ -2867,42 +2872,44 @@ $ limm_(h -> 0) X(t_0 + h) = X(t_0) quad ("即" lim_(h -> 0) E[ abs(X(t_0 + h) -
 $ limm_(h -> 0) (X(t + h) - X(t)) / h = X'(t), $
 即 $lim_(h -> 0) E[ abs((X(t + h) - X(t)) / h - X'(t))^2 ] = 0$，则称 ${X(t)}$ 在 $t$ 处*均方可导（均方可微）*，称 $X'(t)$ 为其在 $t$ 处的*均方导数*。若在每一点 $t in T$ 处均方可导，则称其在 $T$ 上均方可导，记作 $X'(t)$ 或 $(dif X(t)) / (dif t)$。
 
-几何直观：$X'(t)$ 就是向量值曲线 $t mapsto X(t)$ 在希尔伯特空间 $H$ 中的切向量。
+// 几何直观：$X'(t)$ 就是向量值曲线 $t mapsto X(t)$ 在希尔伯特空间 $H$ 中的切向量。
 
-=== 均方导数的数字特征
+=== 性质
 
-*定理 8.4.3*：设 ${X(t), t in T}$ 的均值函数为 $mu_X (t)$，相关函数为 $R_X (s, t)$，在 $T$ 上的均方导数为 $X'(t)$，则：
-+ #[$mu_(X') (t) = mu_X' (t)$（即求导与取期望可交换）；]
+==== 与均值函数
+
+设 ${X(t), t in T}$ 的均值函数为 $mu_X (t)$，相关函数为 $R_X (s, t)$，在 $T$ 上的均方导数为 $X'(t)$，则：
++ #[$mu_(X') (t) = mu_X ' (t)$（即求导与取期望可交换）；]
 + #[$R_(X' X) (s, t) = E[X'(s) overline(X(t))] = (partial R_X (s, t)) / (partial s)$，$R_(X X') (s, t) = E[X(s) overline(X'(t))] = (partial R_X (s, t)) / (partial t)$；]
 + #[$R_(X') (s, t) = E[X'(s) overline(X'(t))] = (partial^2 R_X (s, t)) / (partial s partial t)$。]
 
-#proof()[
-    *(1)* 由引理 8.4.1(2) 交换期望与均方极限：
-    $ mu_(X') (t)
-      = E[ limm_(h -> 0) (X(t + h) - X(t)) / h ]
-      = lim_(h -> 0) (E[X(t + h)] - E[X(t)]) / h
-      = mu_X' (t). $
+// #proof()[
+//     *(1)* 由引理 8.4.1(2) 交换期望与均方极限：
+//     $ mu_(X') (t)
+//       = E[ limm_(h -> 0) (X(t + h) - X(t)) / h ]
+//       = lim_(h -> 0) (E[X(t + h)] - E[X(t)]) / h
+//       = mu_X' (t). $
 
-    *(2)* 由引理 8.4.2 交换内积与均方极限：
-    $ R_(X' X) (s, t)
-      &= E[ (limm_(h -> 0) (X(s + h) - X(s)) / h) overline(X(t)) ] \
-      &= lim_(h -> 0) (E[X(s + h) overline(X(t))] - E[X(s) overline(X(t))]) / h
-      = lim_(h -> 0) (R_X (s + h, t) - R_X (s, t)) / h
-      = (partial R_X (s, t)) / (partial s). $
-    同理（对实参数 $h$ 有 $overline(h) = h$），
-    $ R_(X X') (s, t)
-      = lim_(h -> 0) (R_X (s, t + h) - R_X (s, t)) / h
-      = (partial R_X (s, t)) / (partial t). $
+//     *(2)* 由引理 8.4.2 交换内积与均方极限：
+//     $ R_(X' X) (s, t)
+//       &= E[ (limm_(h -> 0) (X(s + h) - X(s)) / h) overline(X(t)) ] \
+//       &= lim_(h -> 0) (E[X(s + h) overline(X(t))] - E[X(s) overline(X(t))]) / h
+//       = lim_(h -> 0) (R_X (s + h, t) - R_X (s, t)) / h
+//       = (partial R_X (s, t)) / (partial s). $
+//     同理（对实参数 $h$ 有 $overline(h) = h$），
+//     $ R_(X X') (s, t)
+//       = lim_(h -> 0) (R_X (s, t + h) - R_X (s, t)) / h
+//       = (partial R_X (s, t)) / (partial t). $
 
-    *(3)* 再利用第 (2) 式与引理 8.4.2：
-    $ R_(X') (s, t)
-      &= E[ X'(s) overline((limm_(h -> 0) (X(t + h) - X(t)) / h)) ] \
-      &= lim_(h -> 0) 1 / h (E[X'(s) overline(X(t + h))] - E[X'(s) overline(X(t))]) \
-      &= lim_(h -> 0) 1 / h ((partial R_X (s, t + h)) / (partial s) - (partial R_X (s, t)) / (partial s))
-      = (partial^2 R_X (s, t)) / (partial s partial t). $
-]
+//     *(3)* 再利用第 (2) 式与引理 8.4.2：
+//     $ R_(X') (s, t)
+//       &= E[ X'(s) overline((limm_(h -> 0) (X(t + h) - X(t)) / h)) ] \
+//       &= lim_(h -> 0) 1 / h (E[X'(s) overline(X(t + h))] - E[X'(s) overline(X(t))]) \
+//       &= lim_(h -> 0) 1 / h ((partial R_X (s, t + h)) / (partial s) - (partial R_X (s, t)) / (partial s))
+//       = (partial^2 R_X (s, t)) / (partial s partial t). $
+// ]
 
-*推论（平稳过程的均方导数，教材习题 8 \#8）*：若宽平稳过程 ${X(t)}$（均值 $mu_X$，自相关函数 $R_X (tau)$，此处按 $R_X (t, s) = R_X (t - s)$ 记）在 $T$ 上均方可导，则 ${X'(t)}$ 也是宽平稳过程且与 ${X(t)}$ 联合平稳，满足：
+*推论（平稳过程的均方导数）*：若宽平稳过程 ${X(t)}$（均值 $mu_X$，自相关函数 $R_X (tau)$，此处按 $R_X (t, s) = R_X (t - s)$ 记）在 $T$ 上均方可导，则 ${X'(t)}$ 也是宽平稳过程且与 ${X(t)}$ 联合平稳，满足：
 $ mu_(X') = 0, quad
   R_(X' X) (tau) = (dif R_X (tau)) / (dif tau), quad
   R_(X X') (tau) = -(dif R_X (tau)) / (dif tau), quad
@@ -2910,67 +2917,67 @@ $ mu_(X') = 0, quad
 （*约定提醒*：若改按 $R_(X Y) (tau) = E[X(t) overline(Y(t + tau))]$ 记互相关，则有 $R_(X X') (tau) = R_X' (tau)$、$R_(X' X) (tau) = -R_X' (tau)$，符号仅差一个取负，均来自 $dif / (dif t) (t - s) = 1$ 与 $dif / (dif s) (t - s) = -1$。）
 
 #proof()[
-    因 $mu_X$ 为常数，故 $mu_(X') (t) = mu_X' (t) = 0$。令 $tau = s - t$，则 $partial / (partial s) = dif / (dif tau)$、$partial / (partial t) = -dif / (dif tau)$。由定理 8.4.3 得
+    因 $mu_X$ 为常数，故 $mu_(X') (t) = mu_X' (t) = 0$。令 $tau = s - t$，则 $partial / (partial s) = dif / (dif tau)$、$partial / (partial t) = -dif / (dif tau)$。
     $ R_(X' X) (s, t) &= (partial R_X (s - t)) / (partial s) = R_X' (s - t), \
       R_(X X') (s, t) &= (partial R_X (s - t)) / (partial t) = -R_X' (s - t), \
       R_(X') (s, t) &= (partial^2 R_X (s - t)) / (partial s partial t) = -R_X'' (s - t). $
     （若按 $R_X (t, t + tau) = R_X (tau)$ 定义，则 $E[X(t) overline(X'(t + tau))] = (dif R_X (tau)) / (dif tau)$。）以上均仅依赖于时间差 $tau$，故 ${X'(t)}$ 宽平稳且与 ${X(t)}$ 联合平稳。
 ]
 
-*几何解释*：对实平稳过程，$R_X (tau)$ 是偶函数且在 $0$ 点可导，故 $R_X' (0) = 0$，从而 $E[X(t) X'(t)] = 0$，即*任意时刻 $X(t)$ 与其均方导数 $X'(t)$ 正交*。在 $H$ 中这非常直观：由于 $norm(X(t))_2 = sqrt(R_X (0))$ 为常数，曲线 $t mapsto X(t)$ 始终在以原点为球心的固定球面上运动，因此其切向量 $X'(t)$ 必定与径向向量 $X(t)$ 垂直！
+对实平稳过程，$R_X (tau)$ 是偶函数且在 $0$ 点可导，故 $R_X' (0) = 0$，从而 $E[X(t) X'(t)] = 0$，即*任意时刻 $X(t)$ 与其均方导数 $X'(t)$ 正交*。在 $H$ 中这非常直观：由于 $norm(X(t))_2 = sqrt(R_X (0))$ 为常数，曲线 $t mapsto X(t)$ 始终在以原点为球心的固定球面上运动，因此其切向量 $X'(t)$ 必定与径向向量 $X(t)$ 垂直！
 
-=== 均方可导准则
+==== 均方可导准则
 
-*定理 8.4.4（均方可导准则）*：随机过程 ${X(t), t in T}$ 在 $t in T$ 处均方可导 $iff$ 双极限
+随机过程 ${X(t), t in T}$ 在 $t in T$ 处均方可导 $iff$ 双极限
 $ lim_(h -> 0, space h' -> 0) (R_X (t + h, t + h') - R_X (t, t + h') - R_X (t + h, t) + R_X (t, t)) / (h h') $
 存在。若存在，此极限即为 $E[ abs(X'(t))^2 ]$（也就是广义二阶混合偏导 $lr((partial^2 R_X (s, t)) / (partial s partial t) |)_(s=t)$）。
 
-#proof()[
-    对 $h != 0$ 定义差商随机变量 $Y_h := (X(t + h) - X(t)) / h in H$。直接计算内积：
-    $ E[Y_h overline(Y_(h'))]
-      &= 1 / (h h') E[ (X(t + h) - X(t)) overline((X(t + h') - X(t))) ] \
-      &= (R_X (t + h, t + h') - R_X (t, t + h') - R_X (t + h, t) + R_X (t, t)) / (h h'). $
-    由连续参数版本的 Loève 均方收敛准则知，$limm_(h -> 0) Y_h$ 存在 $iff lim_(h, h' -> 0) E[Y_h overline(Y_(h'))]$ 存在；且存在时极限值即为 $E[ abs(X'(t))^2 ]$。
-]
+// #proof()[
+//     对 $h != 0$ 定义差商随机变量 $Y_h := (X(t + h) - X(t)) / h in H$。直接计算内积：
+//     $ E[Y_h overline(Y_(h'))]
+//       &= 1 / (h h') E[ (X(t + h) - X(t)) overline((X(t + h') - X(t))) ] \
+//       &= (R_X (t + h, t + h') - R_X (t, t + h') - R_X (t + h, t) + R_X (t, t)) / (h h'). $
+//     由连续参数版本的 Loève 均方收敛准则知，$limm_(h -> 0) Y_h$ 存在 $iff lim_(h, h' -> 0) E[Y_h overline(Y_(h'))]$ 存在；且存在时极限值即为 $E[ abs(X'(t))^2 ]$。
+// ]
 
 *推论（平稳过程的均方可导准则）*：对于均方连续的实（或复）平稳过程，若 $R_X (tau)$ 在 $tau = 0$ 处存在二阶导数 $R_X'' (0)$，则其在任意 $t$ 处均方可导（且 $E[ abs(X'(t))^2 ] = -R_X'' (0)$）。特别地，对实平稳过程，由对称性与二阶差分极限知，在 $T$ 上均方可导 $iff R_X'' (0)$ 存在。
 
-=== 典型例题
+// === 典型例题
 
-#example()[（教材例 8.4.2：维纳过程的均方不可微性与白噪声）
-    设 ${W(t), t geq 0}$ 为维纳过程，$mu_W (t) = 0$，$R_W (s, t) = sigma^2 min{s, t}$。讨论其均方可微性。
+#example()[
+    维纳过程的均方不可微性与白噪声：设 ${W(t), t geq 0}$ 为维纳过程，$mu_W (t) = 0$，$R_W (s, t) = sigma^2 min{s, t}$。讨论其均方可微性。
 
     解：取 $h' = h > 0$ 并令 $h -> 0^+$，由 $t < t + h$ 得
     $ &quad (R_W (t + h, t + h) - R_W (t, t + h) - R_W (t + h, t) + R_W (t, t)) / (h^2) \
       &= (sigma^2 (t + h) - sigma^2 t - sigma^2 t + sigma^2 t) / (h^2)
       = (sigma^2) / h arrow.r^(h -> 0^+) +oo. $
-    由定理 8.4.4 知，${W(t), t geq 0}$ 在任意 $t geq 0$ 处均*不是*均方可微的。
+    于是知 ${W(t), t geq 0}$ 在任意 $t geq 0$ 处均*不是*均方可微的。
 
-    *几何解释*：维纳过程增量满足 $norm(W(t + h) - W(t))_2 = sigma sqrt(abs(h))$，范数按 $sqrt(h)$ 而非 $h$ 缩放，因此差商长度 $norm((W(t+h)-W(t))/h)_2 = sigma / sqrt(abs(h)) to +oo$，曲线在每一点都没有有限长的切向量。
+    维纳过程增量满足 $norm(W(t + h) - W(t))_2 = sigma sqrt(abs(h))$，范数按 $sqrt(h)$ 而非 $h$ 缩放，因此差商长度 $norm((W(t+h)-W(t))/h)_2 = sigma / sqrt(abs(h)) to +oo$，曲线在每一点都没有有限长的切向量。
 
-    *广义微分（白噪声）注记*：虽然维纳过程不具有普通意义下的均方导数，但形式地计算
+    虽然维纳过程不具有普通意义下的均方导数，但形式地计算
     $ R_W (s, t) = cases(sigma^2 t\, quad &s > t, sigma^2 s\, quad &s leq t)
       imply (partial R_W (s, t)) / (partial s) = cases(0\, quad &s > t, sigma^2\, quad &s < t)
       = sigma^2 u(t - s), $
     其中 $u$ 为单位阶跃函数。在广义函数意义下再对 $t$ 求导得
     $ (partial^2 R_W (s, t)) / (partial s partial t) = sigma^2 delta(t - s). $
-    因此工程与概率论中常把均值为 $0$、相关函数为 $sigma^2 delta(t - s)$ 的广义随机过程（即*理想白噪声*，见谱分析章）视作维纳过程的广义微分过程 ${W'(t), t geq 0}$。
+    因此工程与概率论中常把均值为 $0$、相关函数为 $sigma^2 delta(t - s)$ 的广义随机过程（即*理想白噪声*）视作维纳过程的广义微分过程 ${W'(t), t geq 0}$。
 ]
 
-#example()[（教材习题 8 \#7：平滑过程通过微分器）
-    设随机过程 ${X(t)}$ 的均值函数为 $mu_X (t) = 5 sin t$，自相关函数为 $R_X (s, t) = 3 e^(-0.5 (s - t)^2)$，求其均方导数 $Y(t) = X'(t)$ 的均值函数与自相关函数。
+// #example()[（教材习题 8 \#7：平滑过程通过微分器）
+//     设随机过程 ${X(t)}$ 的均值函数为 $mu_X (t) = 5 sin t$，自相关函数为 $R_X (s, t) = 3 e^(-0.5 (s - t)^2)$，求其均方导数 $Y(t) = X'(t)$ 的均值函数与自相关函数。
 
-    解：由于 $R_X (s, t)$ 无穷次光滑，由定理 8.4.4 知 $X(t)$ 处处均方可导。由定理 8.4.3：
-    $ mu_Y (t) &= mu_X' (t) = 5 cos t, \
-      (partial R_X (s, t)) / (partial s) &= -3 (s - t) e^(-0.5 (s - t)^2), \
-      R_Y (s, t) &= (partial^2 R_X (s, t)) / (partial s partial t)
-        = 3 [1 - (s - t)^2] e^(-0.5 (s - t)^2). $
-    （注：若 $R_X$ 与 $mu_X$ 对应同一合法过程，须满足 $R_X (t, t) geq (mu_X (t))^2$；本题数据仅用于分别演示定理 8.4.3 的求导公式。）
-]
+//     解：由于 $R_X (s, t)$ 无穷次光滑，由定理 8.4.4 知 $X(t)$ 处处均方可导。由定理 8.4.3：
+//     $ mu_Y (t) &= mu_X' (t) = 5 cos t, \
+//       (partial R_X (s, t)) / (partial s) &= -3 (s - t) e^(-0.5 (s - t)^2), \
+//       R_Y (s, t) &= (partial^2 R_X (s, t)) / (partial s partial t)
+//         = 3 [1 - (s - t)^2] e^(-0.5 (s - t)^2). $
+//     （注：若 $R_X$ 与 $mu_X$ 对应同一合法过程，须满足 $R_X (t, t) geq (mu_X (t))^2$；本题数据仅用于分别演示定理 8.4.3 的求导公式。）
+// ]
 
 == 均方积分
 
-=== 定义与推广
+=== 定义
 
 设 ${X(t), t in T}$ 为二阶矩过程，$[a, b] subset T$，$f(t)$ 为 $[a, b]$ 上的确定性（实值或复值）函数。对 $[a, b]$ 的任意分割
 $ Delta : a = t_0 < t_1 < dots.c < t_n = b, $
@@ -2984,63 +2991,65 @@ $ Y = integral_a^b f(t) X(t) dif t. $
 *存在性判据（Loève 准则）*：由均方收敛准则可直接计算
 $ E[I(Delta) overline(I(Delta'))]
   = sum_(k=1)^n sum_(j=1)^m f(u_k) overline(f(v_j)) R_X (u_k, v_j) Delta_k Delta'_j, $
-故 $f(t) X(t)$ 在 $[a, b]$ 上均方可积 $iff$ 二重黎曼积分 $integral_a^b integral_a^b f(s) overline(f(t)) R_X (s, t) dif s dif t$ 存在。特别地，若 $f(t)$ 在 $[a, b]$ 上连续且 ${X(t)}$ 在 $[a, b]$ 上均方连续（由定理 8.4.1 知 $R_X (s, t)$ 在 $[a, b]^2$ 上连续），则 $f(t) X(t)$ 必均方可积。
+故 $f(t) X(t)$ 在 $[a, b]$ 上均方可积 $iff$ 二重黎曼积分 $integral_a^b integral_a^b f(s) overline(f(t)) R_X (s, t) dif s dif t$ 存在。特别地，若 $f(t)$ 在 $[a, b]$ 上连续且 ${X(t)}$ 在 $[a, b]$ 上均方连续（由前知 $R_X (s, t)$ 在 $[a, b]^2$ 上连续），则 $f(t) X(t)$ 必均方可积。
 
 推广：
-+ #[$f(t)$ 可为复值函数（上述定义已按复模 $abs(dot)$ 统一给出）；]
-+ #[$f(t)$ 可推广为二元核函数 $h(s, t)$，从而定义新的随机过程 $Y(t) = integral_a^b X(s) h(s, t) dif s$（线性滤波器的数学原型）；]
+// + #[$f(t)$ 可为复值函数；]
++ #[$f(t)$ 可推广为二元核函数 $h(s, t)$，从而定义新的随机过程 $Y(t) = integral_a^b X(s) h(s, t) dif s$；]
 + #[积分区间可推广为半无穷或全无穷区间，如 $integral_a^(+oo) f(t) X(t) dif t := limm_(b -> +oo) integral_a^b f(t) X(t) dif t$。]
 
-=== 与期望、相关函数的关系
+=== 性质
 
-*定理 8.4.5*：设 $f(t), g(t)$ 在 $[a, b]$ 上连续（实值或复值），${X(t)}$ 在 $[a, b]$ 上均方连续，则均方积分与数学期望/内积可交换次序：
+设 $f(t), g(t)$ 在 $[a, b]$ 上连续（实值或复值），${X(t)}$ 在 $[a, b]$ 上均方连续，则均方积分与数学期望/内积可交换次序：
 + #[$E[ integral_a^b f(t) X(t) dif t ] = integral_a^b f(t) mu_X (t) dif t$；]
+
 + #[
     $ E[ (integral_a^b f(s) X(s) dif s) overline((integral_a^b g(t) X(t) dif t)) ]
       = integral_a^b integral_a^b f(s) overline(g(t)) R_X (s, t) dif s dif t. $
 ]
-（当 $f, g$ 与 $X$ 均为实值时，省去共轭线即可。）
+// （当 $f, g$ 与 $X$ 均为实值时，省去共轭线即可。）
 
-#proof()[
-    *(1)* 由均方积分定义知 $limm_(|Delta| -> 0) I(Delta) = integral_a^b f(t) X(t) dif t$。利用引理 8.4.1(2) 交换期望与均方极限：
-    $ E[ integral_a^b f(t) X(t) dif t ]
-      &= E[ limm_(|Delta| -> 0) sum_(k=1)^n f(u_k) X(u_k) Delta_k ] \
-      &= lim_(|Delta| -> 0) sum_(k=1)^n f(u_k) E[X(u_k)] Delta_k \
-      &= lim_(|Delta| -> 0) sum_(k=1)^n f(u_k) mu_X (u_k) Delta_k
-      = integral_a^b f(t) mu_X (t) dif t, $
-    最后一个等号由 $f(t)$ 与 $mu_X (t)$ 在 $[a, b]$ 上连续保证普通黎曼积分存在。
+// #proof()[
+//     *(1)* 由均方积分定义知 $limm_(|Delta| -> 0) I(Delta) = integral_a^b f(t) X(t) dif t$。利用引理 8.4.1(2) 交换期望与均方极限：
+//     $ E[ integral_a^b f(t) X(t) dif t ]
+//       &= E[ limm_(|Delta| -> 0) sum_(k=1)^n f(u_k) X(u_k) Delta_k ] \
+//       &= lim_(|Delta| -> 0) sum_(k=1)^n f(u_k) E[X(u_k)] Delta_k \
+//       &= lim_(|Delta| -> 0) sum_(k=1)^n f(u_k) mu_X (u_k) Delta_k
+//       = integral_a^b f(t) mu_X (t) dif t, $
+//     最后一个等号由 $f(t)$ 与 $mu_X (t)$ 在 $[a, b]$ 上连续保证普通黎曼积分存在。
 
-    *(2)* 记 $I := integral_a^b f(s) X(s) dif s$，$J := integral_a^b g(t) X(t) dif t$，并取对应的黎曼和
-    $ I(Delta) = sum_(k=1)^n f(u_k) X(u_k) Delta s_k arrow.r^(L^2) I, quad
-      J(Delta') = sum_(j=1)^m g(v_j) X(v_j) Delta t_j arrow.r^(L^2) J. $
-    由引理 8.4.2（内积联合连续性），当 $|Delta|, |Delta'| -> 0$ 时：
-    $ E[I overline(J)]
-      &= lim_(|Delta|, space |Delta'| -> 0) E[ I(Delta) overline(J(Delta')) ] \
-      &= lim_(|Delta|, space |Delta'| -> 0) sum_(k=1)^n sum_(j=1)^m f(u_k) overline(g(v_j)) E[X(u_k) overline(X(v_j))] Delta s_k Delta t_j \
-      &= lim_(|Delta|, space |Delta'| -> 0) sum_(k=1)^n sum_(j=1)^m f(u_k) overline(g(v_j)) R_X (u_k, v_j) Delta s_k Delta t_j \
-      &= integral_a^b integral_a^b f(s) overline(g(t)) R_X (s, t) dif s dif t. $
-    最后一个等号由 $f(s) overline(g(t)) R_X (s, t)$ 在 $[a, b]^2$ 上连续保证二重黎曼积分存在。
-]
+//     *(2)* 记 $I := integral_a^b f(s) X(s) dif s$，$J := integral_a^b g(t) X(t) dif t$，并取对应的黎曼和
+//     $ I(Delta) = sum_(k=1)^n f(u_k) X(u_k) Delta s_k arrow.r^(L^2) I, quad
+//       J(Delta') = sum_(j=1)^m g(v_j) X(v_j) Delta t_j arrow.r^(L^2) J. $
+//     由引理 8.4.2（内积联合连续性），当 $|Delta|, |Delta'| -> 0$ 时：
+//     $ E[I overline(J)]
+//       &= lim_(|Delta|, space |Delta'| -> 0) E[ I(Delta) overline(J(Delta')) ] \
+//       &= lim_(|Delta|, space |Delta'| -> 0) sum_(k=1)^n sum_(j=1)^m f(u_k) overline(g(v_j)) E[X(u_k) overline(X(v_j))] Delta s_k Delta t_j \
+//       &= lim_(|Delta|, space |Delta'| -> 0) sum_(k=1)^n sum_(j=1)^m f(u_k) overline(g(v_j)) R_X (u_k, v_j) Delta s_k Delta t_j \
+//       &= integral_a^b integral_a^b f(s) overline(g(t)) R_X (s, t) dif s dif t. $
+//     最后一个等号由 $f(s) overline(g(t)) R_X (s, t)$ 在 $[a, b]^2$ 上连续保证二重黎曼积分存在。
+// ]
 
 = 平稳过程
 
 == 定义
 
-*动机*：刻画一般随机过程最完整的信息是其全部有限维分布，但在实际与理论问题中，有限维分布通常极难求出。工程与物理中最常见的稳态随机现象（如热噪声、稳态振动、稳态信号）满足“统计规律不随时间原点平移而改变”的特征，因此退而抓住最关键的一、二阶矩数字特征：
+刻画一般随机过程最完整的信息是其全部有限维分布，但在实际与理论问题中，有限维分布通常极难求出。工程与物理中最常见的稳态随机现象（如热噪声、稳态振动、稳态信号）满足“统计规律不随时间原点平移而改变”的特征，因此退而抓住最关键的一、二阶矩数字特征：
 - 均值函数：$mu_X (t) = E[X(t)]$；
+
 - 自相关函数：$R_X (s, t) = E[X(s) X(t)]$，以及协方差函数 $cov_X (s, t) = R_X (s, t) - mu_X (s) mu_X (t)$。
 
-*几何直观*：在希尔伯特空间 $H = L^2 (Omega, scr(F), P)$ 中，宽平稳过程的曲线 $t mapsto X(t)$ 始终停留在以原点为球心、半径为 $sqrt(R_X (0))$ 的固定球面上；时间平移算子 $U_tau : X(t) mapsto X(t + tau)$ 保持长度与内积不变（$chevron.l X(t + tau), X(s + tau) chevron.r = chevron.l X(t), X(s) chevron.r = R_X (t - s)$），因而是曲线所在线性张成子空间上的*等距（酉）变换*。
+在希尔伯特空间 $H = L^2 (Omega, scr(F), P)$ 中，宽平稳过程的曲线 $t mapsto X(t)$ 始终停留在以原点为球心、半径为 $sqrt(R_X (0))$ 的固定球面上；时间平移算子 $U_tau : X(t) mapsto X(t + tau)$ 保持长度与内积不变（$chevron.l X(t + tau), X(s + tau) chevron.r = chevron.l X(t), X(s) chevron.r = R_X (t - s)$），因而是曲线所在线性张成子空间上的*等距（酉）变换*。
 
 === 严平稳过程
 
-*定义 8.1.1*：设随机过程 ${X(t), t in T}$。若对任意正整数 $n$、任意 $t_1, dots.c, t_n in T$ 及任意平移量 $h$（满足 $t_1 + h, dots.c, t_n + h in T$），随机向量 $(X(t_1), dots.c, X(t_n))$ 与 $(X(t_1 + h), dots.c, X(t_n + h))$ 具有相同的联合分布函数（即全部有限维分布不随时间平移而改变），则称 ${X(t)}$ 为*严（强、狭义）平稳过程*。
+设随机过程 ${X(t), t in T}$。若对任意正整数 $n$、任意 $t_1, dots.c, t_n in T$ 及任意平移量 $h$（满足 $t_1 + h, dots.c, t_n + h in T$），随机向量 $(X(t_1), dots.c, X(t_n))$ 与 $(X(t_1 + h), dots.c, X(t_n + h))$ 具有相同的联合分布函数（即全部有限维分布不随时间平移而改变），则称 ${X(t)}$ 为*严（强、狭义）平稳过程*。
 
-典型例子（教材 p. 192）：
-+ #[*泊松增量过程*：设 ${N(t), t geq 0}$ 为强度 $lambda$ 的泊松过程，固定 $l > 0$，令 $X(t) := N(t + l) - N(t)$（$t geq 0$），表示区间 $[t, t + l]$ 内的到达次数。因泊松过程具有平稳独立增量性（从任意时刻 $s$ 重新计时的过程仍为同强度泊松过程），故 ${X(t)}$ 是严平稳过程。]
-+ #[*随机电报信号*：设 ${N(t), t geq 0}$ 为泊松过程，$X_0$ 与其独立且 $P(X_0 = 1) = P(X_0 = -1) = 1 / 2$，令 $X(t) := X_0 (-1)^(N(t))$（$t geq 0$）。在任一时刻 $t$，无论 $N(t)$ 取何值，$X(t)$ 都等可能取 $plus.minus 1$，且泊松过程在任意时刻后的增量仍为同分布泊松过程，故 ${X(t)}$ 是严平稳过程。]
+// 典型例子（教材 p. 192）：
+// + #[*泊松增量过程*：设 ${N(t), t geq 0}$ 为强度 $lambda$ 的泊松过程，固定 $l > 0$，令 $X(t) := N(t + l) - N(t)$（$t geq 0$），表示区间 $[t, t + l]$ 内的到达次数。因泊松过程具有平稳独立增量性（从任意时刻 $s$ 重新计时的过程仍为同强度泊松过程），故 ${X(t)}$ 是严平稳过程。]
+// + #[*随机电报信号*：设 ${N(t), t geq 0}$ 为泊松过程，$X_0$ 与其独立且 $P(X_0 = 1) = P(X_0 = -1) = 1 / 2$，令 $X(t) := X_0 (-1)^(N(t))$（$t geq 0$）。在任一时刻 $t$，无论 $N(t)$ 取何值，$X(t)$ 都等可能取 $plus.minus 1$，且泊松过程在任意时刻后的增量仍为同分布泊松过程，故 ${X(t)}$ 是严平稳过程。]
 
-*定理 8.1.1*：若严平稳过程 ${X(t), t in T}$ 又是二阶矩过程（即 $forall t in T, space E[X^2 (t)] < +oo$），则：
+若严平稳过程 ${X(t), t in T}$ 又是二阶矩过程（即 $forall t in T, space E[X^2 (t)] < +oo$），则：
 + #[$mu_X (t) = E[X(t)]$ 为常值函数（记作 $mu_X$）；]
 + #[$R_X (t, t + tau) = E[X(t) X(t + tau)]$ 仅依赖于时间差 $tau$，与 $t$ 无关。]
 
@@ -3057,22 +3066,23 @@ $ E[I(Delta) overline(I(Delta'))]
 
 === 宽平稳过程
 
-*定义 8.1.2*：若二阶矩过程 ${X(t), t in T}$ 满足：
+若二阶矩过程 ${X(t), t in T}$ 满足：
 + #[$forall t in T$，$E[X^2 (t)] < +oo$（二阶矩存在）；]
+
 + #[$mu_X (t) = E[X(t)] = mu_X$ 为与 $t$ 无关的常数；]
-+ #[对任意 $t, t + tau in T$，$R_X (t, t + tau) := E[X(t) X(t + tau)]$ 仅依赖于时间差 $tau$，记作 $R_X (tau)$（离散时间 $t = n, tau = m$ 时记作 $R_X (m)$）。]
++ #[对任意 $t, t + tau in T$，$R_X (t, t + tau) := E[X(t) X(t + tau)]$ 仅依赖于时间差 $tau$，记作 $R_X (tau)$]
 则称 ${X(t), t in T}$ 为*宽（弱、广义）平稳过程*。以下除特别说明外，“平稳过程”均指宽平稳过程。
 
-*严平稳与宽平稳的关系*：一般而言二者互不蕴含。宽平稳只约束一、二阶矩，未必能推出高阶联合分布不变，故宽平稳未必严平稳；反之，严平稳过程未必具有有限二阶矩（例如独立同分布柯西随机变量序列），故严平稳未必宽平稳。仅当严平稳过程同时是二阶矩过程时，由定理 8.1.1 知其必为宽平稳过程。
+*严平稳与宽平稳的关系*：一般而言二者互不蕴含。宽平稳只约束一、二阶矩，未必能推出高阶联合分布不变，故宽平稳未必严平稳；反之，严平稳过程未必具有有限二阶矩（例如独立同分布柯西随机变量序列），故严平稳未必宽平稳。仅当严平稳过程同时是二阶矩过程时，其必为宽平稳过程。
 
-*反例*：维纳过程 ${W(t), t geq 0}$ 不是平稳过程，尽管均值 $mu_W (t) = 0$ 为常数，但其自相关函数 $R_W (t, t + tau) = sigma^2 min{t, t + tau}$ 依赖于 $t$ 而非仅依赖于 $tau$。
+// *反例*：维纳过程 ${W(t), t geq 0}$ 不是平稳过程，尽管均值 $mu_W (t) = 0$ 为常数，但其自相关函数 $R_W (t, t + tau) = sigma^2 min{t, t + tau}$ 依赖于 $t$ 而非仅依赖于 $tau$。
 
 === 高斯过程的平稳性
 
-*定理*：设 ${X(t), t in T}$ 为高斯（正态）过程，则 ${X(t)}$ 为严平稳过程 $iff {X(t)}$ 为宽平稳过程。
+设 ${X(t), t in T}$ 为高斯（正态）过程，则 ${X(t)}$ 为严平稳过程 $iff {X(t)}$ 为宽平稳过程。
 
 #proof()[
-    *$imply$*：高斯过程必为二阶矩过程，由定理 8.1.1 立即推出宽平稳性。
+    *$imply$*：高斯过程必为二阶矩过程，于是立即推出宽平稳性。
 
     *$arrow.l.double$*：设 ${X(t)}$ 为宽平稳高斯过程，则 $mu_X (t) = mu_X$ 为常数，$R_X (t, t + tau) = R_X (tau)$ 只与 $tau$ 有关。任取正整数 $n$、$t_1, dots.c, t_n in T$ 及平移量 $h$（使 $t_k + h in T$）。需证随机向量
     $ bold(X)_1 = (X(t_1), dots.c, X(t_n))^T quad "与" quad bold(X)_2 = (X(t_1 + h), dots.c, X(t_n + h))^T $
@@ -3085,15 +3095,15 @@ $ E[I(Delta) overline(I(Delta'))]
     即均值向量与协方差矩阵完全相同，故 $bold(X)_1$ 与 $bold(X)_2$ 具有相同的特征函数与联合分布，${X(t)}$ 为严平稳过程。
 ]
 
-=== 平稳性判别典型例题
+// === 平稳性判别典型例题
 
-#example()[（教材例 8.1.1：互不相关平稳序列 / 离散白噪声）
+#example()[（互不相关平稳序列 / 离散白噪声）
     设 ${X_n, n = 0, plus.minus 1, plus.minus 2, dots.c}$ 为互不相关的随机变量列，且 $E[X_n] = 0$、$E[X_n^2] = sigma^2 > 0$。则 $E[X_n^2] < +oo$，$mu_X (n) = 0$，且
     $ R_X (n, n + m) = E[X_n X_(n + m)] = cases(sigma^2\, quad &m = 0, 0\, quad &m != 0) $
     仅依赖于 $m$，故 ${X_n}$ 为宽平稳序列。
 ]
 
-#example()[（教材例 8.1.2：随机相位周期信号）
+#example()[（随机相位周期信号）
     设 $S(t)$ 为周期为 $T$ 的确定函数，$Theta tilde U(0, T)$，称 $X(t) = S(t + Theta)$ 为随机相位周期信号。利用 $S$ 的周期性做代换 $phi.alt = t + theta$：
     $ E[X(t)] &= 1 / T integral_0^T S(t + theta) dif theta
       = 1 / T integral_t^(t + T) S(phi.alt) dif phi.alt
@@ -3106,7 +3116,7 @@ $ E[I(Delta) overline(I(Delta'))]
     $ mu_X = 0, quad R_X (tau) = (a^2) / 2 cos(omega_0 tau). $
 ]
 
-#example()[（教材例 8.2.1：随机电报信号及其自相关函数）
+#example()[（随机电报信号及其自相关函数）
     设 $X(t) = X_0 (-1)^(N(t))$（$t geq 0$），其中 $P(X_0 = I) = P(X_0 = -I) = 1 / 2$，${N(t)}$ 是参数为 $lambda$ 的泊松过程且与 $X_0$ 独立。讨论其平稳性并求 $R_X (tau)$。
 
     解：显然 $E[X^2 (t)] = I^2 < +oo$，且 $E[X(t)] = E[X_0] E[(-1)^(N(t))] = 0$。对 $tau > 0$，利用 $X_0^2 = I^2$ 与 $(-1)^(2 N(t)) = 1$：
@@ -3125,7 +3135,7 @@ $ E[I(Delta) overline(I(Delta'))]
     仅依赖于 $tau$，故 ${X(t)}$ 为宽平稳过程。
 ]
 
-#example()[（PPT 例 1 / 教材例 8.2.2：离散平稳序列）
+#example()[（离散平稳序列）
     设 $X_n = sin(2 pi n alpha)$（$n = 1, 2, dots.c$），其中 $alpha tilde U(0, 1)$。讨论平稳性。
 
     解：因 $abs(X_n) leq 1$，有 $E[X_n^2] leq 1 < +oo$（二阶矩过程）。又
@@ -3137,11 +3147,11 @@ $ E[I(Delta) overline(I(Delta'))]
     仅依赖于 $m$，故 ${X_n}$ 为宽平稳序列。
 ]
 
-#example()[（教材例 8.2.3：非平稳反例）
+#example()[（非平稳反例）
     设 $X(t) = t Y$（$t in RR$），其中 $0 < E[Y^2] < +oo$。若 $E[Y] != 0$，则 $mu_X (t) = t E[Y]$ 依赖于 $t$；若 $E[Y] = 0$，则 $R_X (t, t + tau) = t(t + tau) E[Y^2]$ 仍依赖于 $t$（因 $E[Y^2] > 0$）。故 ${X(t)}$ 必非平稳。
 ]
 
-#example()[（教材习题 8 \#3：正余弦随机线性组合的平稳充要条件）
+#example()[（正余弦随机线性组合的平稳充要条件）
     设 $Z(t) = X cos(omega_0 t) + Y sin(omega_0 t)$（$omega_0 > 0$），其中 $X, Y$ 具有有限二阶矩。证明：${Z(t)}$ 为宽平稳过程 $iff E[X] = E[Y] = 0$、$D[X] = D[Y]$ 且 $cov(X, Y) = 0$。
 
     #proof()[
@@ -3165,6 +3175,7 @@ $ E[I(Delta) overline(I(Delta'))]
 
 设实平稳过程 ${X(t), t in T}$ 的自相关函数为 $R_X (tau)$，则：
 + #[*非负性（平均功率）*：$R_X (0) = E[X^2 (t)] =: Psi_X^2 geq 0$。]
+
 + #[*偶函数*：$R_X (-tau) = R_X (tau)$。]
 + #[*有界性（$0$ 点取最大值）*：$abs(R_X (tau)) leq R_X (0)$。]
 + #[*非负定性*：对任意 $n geq 1$、任意实数 $a_1, dots.c, a_n$、任意 $t_1, dots.c, t_n in T$，有
@@ -3180,10 +3191,10 @@ $ E[I(Delta) overline(I(Delta'))]
 
     *(3)* 由柯西–施瓦兹不等式：
     $ abs(R_X (tau))^2
-      = (E[X(t) X(t + tau)])^2
-      leq E[X^2 (t)] E[X^2 (t + tau)]
-      = R_X^2 (0)
-      imply abs(R_X (tau)) leq R_X (0). $
+      &= (E[X(t) X(t + tau)])^2\
+      &leq E[X^2 (t)] E[X^2 (t + tau)]
+      = R_X^2 (0)\
+      &imply abs(R_X (tau)) leq R_X (0). $
 
     *(4)* 利用期望线性性及 $R_X (t_j - t_k) = E[X(t_j) X(t_k)]$：
     $ sum_(j=1)^n sum_(k=1)^n a_j a_k R_X (t_j - t_k)
@@ -3194,12 +3205,17 @@ $ E[I(Delta) overline(I(Delta'))]
     *(5)* $R_X (tau + l) = E[X(t) X(t + tau + l)] = E[X(t) X(t + tau)] = R_X (tau)$。
 ]
 
-*线性代数解释（Gram 矩阵与 Toeplitz 矩阵）*：性质 (4) 说明对任意采样时刻 $t_1, dots.c, t_n$，相关矩阵 $bold(R) = (R_X (t_j - t_k))_(n times n)$ 是希尔伯特空间 $H$ 中向量组 $X(t_1), dots.c, X(t_n)$ 的 *Gram 矩阵*，因此必为实对称半正定矩阵（所有特征值 $geq 0$）。当取等距采样 $t_k = k Delta t$ 时，矩阵元只依赖于指标差 $j - k$，$bold(R)$ 是一个对称 *Toeplitz 矩阵*（每条斜对角线上的元素相等）。（在谱分析一章中，我们会看到傅里叶变换正是将这一连续 Toeplitz 算子对角化的工具！）
+#divider()
+
+性质 (4) 说明对任意采样时刻 $t_1, dots.c, t_n$，相关矩阵 $bold(R) = (R_X (t_j - t_k))_(n times n)$ 是希尔伯特空间 $H$ 中向量组 $X(t_1), dots.c, X(t_n)$ 的 *Gram 矩阵*（$G_(i j) := chevron.l v_i, v_j chevron.r$），因此必为实对称半正定矩阵（所有特征值 $geq 0$）。
+
+当取等距采样 $t_k = k Delta t$ 时，矩阵元只依赖于指标差 $j - k$，$bold(R)$ 是一个对称 *Toeplitz 矩阵*（每条斜对角线上的元素相等）。（在谱分析一章中，我们会看到傅里叶变换正是将这一连续 Toeplitz 算子对角化的工具！）
 
 === 复平稳过程
 
 *定义*：设复随机过程 $X(t) = X_1 (t) + i X_2 (t)$（$X_1, X_2$ 为实二阶矩过程）。若：
 + #[$mu_X (t) = E[X(t)] = mu_(X_1) + i mu_(X_2)$ 为复常数；]
+
 + #[$R_X (t, t + tau) := E[X(t) overline(X(t + tau))]$ 仅依赖于 $tau$（记作 $R_X (tau)$），]
 则称 ${X(t)}$ 为*复平稳过程*。
 
@@ -3211,42 +3227,43 @@ $ E[I(Delta) overline(I(Delta'))]
     $ sum_(j=1)^n sum_(k=1)^n a_j overline(a_k) R_X (t_j - t_k) geq 0. $
 ]
 
-#proof()[
-    *(1)* 由定义即得。
+// #proof()[
+//     *(1)* 由定义即得。
 
-    *(2)* $R_X (tau) = E[X(t) overline(X(t + tau))] = overline(E[X(t + tau) overline(X(t))]) = overline(R_X (-tau))$。
+//     *(2)* $R_X (tau) = E[X(t) overline(X(t + tau))] = overline(E[X(t + tau) overline(X(t))]) = overline(R_X (-tau))$。
 
-    *(3)* 由复柯西–施瓦兹不等式：
-    $ abs(R_X (tau))^2
-      = abs(E[X(t) overline(X(t + tau))])^2
-      leq E[ abs(X(t))^2 ] E[ abs(X(t + tau))^2 ]
-      = R_X^2 (0). $
+//     *(3)* 由复柯西–施瓦兹不等式：
+//     $ abs(R_X (tau))^2
+//       = abs(E[X(t) overline(X(t + tau))])^2
+//       leq E[ abs(X(t))^2 ] E[ abs(X(t + tau))^2 ]
+//       = R_X^2 (0). $
 
-    *(4)* 若按 $R_X (t_j - t_k) = E[X(t_j) overline(X(t_k))]$（与 $E[X(t) overline(X(t + tau))]$ 只差共轭，转置/共轭不改变二次型值），有
-    $ sum_(j=1)^n sum_(k=1)^n a_j overline(a_k) E[X(t_j) overline(X(t_k))]
-      = E[ abs(sum_(j=1)^n a_j X(t_j))^2 ]
-      geq 0. $
-    （若严格代入 $R_X (t_j - t_k) = E[X(t_k) overline(X(t_j))]$，同理等于 $E[ abs(sum_(j=1)^n overline(a_j) X(t_j))^2 ] geq 0$。）
-]
+//     *(4)* 若按 $R_X (t_j - t_k) = E[X(t_j) overline(X(t_k))]$（与 $E[X(t) overline(X(t + tau))]$ 只差共轭，转置/共轭不改变二次型值），有
+//     $ sum_(j=1)^n sum_(k=1)^n a_j overline(a_k) E[X(t_j) overline(X(t_k))]
+//       = E[ abs(sum_(j=1)^n a_j X(t_j))^2 ]
+//       geq 0. $
+//     （若严格代入 $R_X (t_j - t_k) = E[X(t_k) overline(X(t_j))]$，同理等于 $E[ abs(sum_(j=1)^n overline(a_j) X(t_j))^2 ] geq 0$。）
+// ]
 
-#example()[（教材例 8.2.4：$n$ 个复正弦波的叠加）
-    设 $X(t) = sum_(k=1)^n X_k e^(i omega_k t)$（$t in RR$），其中 $omega_k > 0$ 为角频率，${X_k}$ 为互不相关的实随机变量且 $E[X_k] = 0$、$E[X_k^2] = sigma_k^2 > 0$。则
-    $ E[X(t)] &= sum_(k=1)^n E[X_k] e^(i omega_k t) = 0, \
-      R_X (t, t + tau)
-      &= E[ (sum_(k=1)^n X_k e^(i omega_k t)) (sum_(j=1)^n X_j e^(-i omega_j (t + tau))) ] \
-      &= sum_(k=1)^n sum_(j=1)^n E[X_k X_j] e^(i [(omega_k - omega_j) t - omega_j tau])
-      = sum_(k=1)^n sigma_k^2 e^(-i omega_k tau), $
-    仅依赖于 $tau$，故 ${X(t)}$ 为复平稳过程。注意到 $R_X (tau)$ 是复值函数，满足 $R_X (tau) = overline(R_X (-tau))$，但一般不是偶函数。
-]
+// #example()[（$n$ 个复正弦波的叠加）
+//     设 $X(t) = sum_(k=1)^n X_k e^(i omega_k t)$（$t in RR$），其中 $omega_k > 0$ 为角频率，${X_k}$ 为互不相关的实随机变量且 $E[X_k] = 0$、$E[X_k^2] = sigma_k^2 > 0$。则
+//     $ E[X(t)] &= sum_(k=1)^n E[X_k] e^(i omega_k t) = 0, \
+//       R_X (t, t + tau)
+//       &= E[ (sum_(k=1)^n X_k e^(i omega_k t)) (sum_(j=1)^n X_j e^(-i omega_j (t + tau))) ] \
+//       &= sum_(k=1)^n sum_(j=1)^n E[X_k X_j] e^(i [(omega_k - omega_j) t - omega_j tau])
+//       = sum_(k=1)^n sigma_k^2 e^(-i omega_k tau), $
+//     仅依赖于 $tau$，故 ${X(t)}$ 为复平稳过程。注意到 $R_X (tau)$ 是复值函数，满足 $R_X (tau) = overline(R_X (-tau))$，但一般不是偶函数。
+// ]
 
 === 联合平稳与互相关函数
 
-*定义 8.3.1*：设 ${X(t), t in T}$、${Y(t), t in T}$ 为两个平稳过程。若它们的互相关函数
+设 ${X(t), t in T}$、${Y(t), t in T}$ 为两个平稳过程。若它们的互相关函数
 $ R_(X Y) (t, t + tau) := E[X(t) Y(t + tau)] $
 仅依赖于 $tau$（记作 $R_(X Y) (tau)$），则称 ${X(t)}$ 与 ${Y(t)}$ *平稳相关*或*联合平稳*，称 $R_(X Y) (tau)$ 为其*互相关函数*。
 
 基本性质：
 + #[$R_(X Y) (0) = R_(Y X) (0)$；]
+
 + #[$R_(X Y) (tau) = R_(Y X) (-tau)$（注意：这*不*说明 $R_(X Y)$ 或 $R_(Y X)$ 是奇函数或偶函数，一般二者既非奇也非偶！）；]
 + #[$abs(R_(X Y) (tau))^2 leq R_X (0) R_Y (0)$，即 $abs(R_(X Y) (tau)) leq sqrt(R_X (0) R_Y (0))$；]
 + #[$abs(R_(X Y) (tau)) leq 1 / 2 [R_X (0) + R_Y (0)]$。]
@@ -3265,7 +3282,7 @@ $ R_(X Y) (t, t + tau) := E[X(t) Y(t + tau)] $
     *(4)* 由 (3) 与均值不等式 $sqrt(a b) leq (a + b) / 2$（$a, b geq 0$）立即得证。
 ]
 
-#example()[（PPT 例 1：加法器输出平稳性）
+#example()[（加法器输出平稳性）
     将两个平稳过程 $X(t), Y(t)$ 输入加法器得到 $W(t) = X(t) + Y(t)$。首先由 $(X + Y)^2 leq 2 X^2 + 2 Y^2$ 知 $E[W^2 (t)] leq 2 E[X^2 (t)] + 2 E[Y^2 (t)] < +oo$，故 $W(t)$ 为二阶矩过程，且 $mu_W = mu_X + mu_Y$ 为常数。
 
     若进一步假设 $X(t), Y(t)$ 联合平稳，则
@@ -3274,22 +3291,23 @@ $ R_(X Y) (t, t + tau) := E[X(t) Y(t + tau)] $
       &= R_X (tau) + R_(X Y) (tau) + R_(X Y) (-tau) + R_Y (tau) $
     仅依赖于 $tau$，故 $W(t)$ 也为平稳过程。
 
-    *注意*：若 $X, Y$ 各自平稳但不联合平稳，则 $W = X + Y$ 未必平稳（见教材习题 8 \#2）。
+    *注意*：若 $X, Y$ 各自平稳但不联合平稳，则 $W = X + Y$ 未必平稳。
 ]
 
-#example()[（PPT 例 2 / 教材例 8.3.1：相移随机相位正弦波）
+#example()[（相移随机相位正弦波）
     设 $X(t) = A sin(omega_0 t + Theta)$，$Y(t) = B sin(omega_0 t + Theta - phi.alt)$，其中 $A, B, omega_0, phi.alt$ 为常数，$Theta tilde U(0, 2 pi)$。易验证 $X, Y$ 均为平稳过程。计算互相关函数：
     $ R_(X Y) (t, t + tau)
       &= (A B) / (2 pi) integral_0^(2 pi) sin(omega_0 t + theta) sin(omega_0 t + omega_0 tau + theta - phi.alt) dif theta \
       &= (A B) / (4 pi) integral_0^(2 pi) [cos(omega_0 tau - phi.alt) - cos(2 omega_0 t + omega_0 tau + 2 theta - phi.alt)] dif theta \
       &= (A B) / 2 cos(omega_0 tau - phi.alt), $
-    仅依赖于 $tau$，故 ${X(t)}$ 与 ${Y(t)}$ 联合平稳，且 $R_(Y X) (tau) = R_(X Y) (-tau) = (A B) / 2 cos(omega_0 tau + phi.alt)$。特别地，取 $A = B = 1, phi.alt = -pi / 2$ 并平移相位即得 $X(t) = cos(omega_0 t + Theta), Y(t) = sin(omega_0 t + Theta)$ 的互相关函数 $R_(X Y) (tau) = 1 / 2 sin(omega_0 tau)$（教材例 8.3.1）。
+    仅依赖于 $tau$，故 ${X(t)}$ 与 ${Y(t)}$ 联合平稳，且 $R_(Y X) (tau) = R_(X Y) (-tau) = (A B) / 2 cos(omega_0 tau + phi.alt)$。特别地，取 $A = B = 1, phi.alt = -pi / 2$ 并平移相位即得 $X(t) = cos(omega_0 t + Theta), Y(t) = sin(omega_0 t + Theta)$ 的互相关函数 $R_(X Y) (tau) = 1 / 2 sin(omega_0 tau)$。
 ]
 
 === 均方连续性与自相关函数的关系
 
-*定理 8.4.2*：设实或复平稳过程 ${X(t), t in T}$（设 $T$ 为连续参数集且 $0 in T$）的自相关函数为 $R_X (tau) = E[X(t) overline(X(t + tau))]$，则以下四个条件等价：
+设实或复平稳过程 ${X(t), t in T}$（设 $T$ 为连续参数集且 $0 in T$）的自相关函数为 $R_X (tau) = E[X(t) overline(X(t + tau))]$，则以下四个条件等价：
 + #[${X(t)}$ 在 $T$ 上均方连续；]
+
 + #[${X(t)}$ 在 $t = 0$ 处均方连续；]
 + #[$R_X (tau)$ 在 $tau = 0$ 处连续；]
 + #[$R_X (tau)$ 在 $T$ 上连续。]
@@ -3300,8 +3318,8 @@ $ R_(X Y) (t, t + tau) := E[X(t) Y(t + tau)] $
     *(2) $imply$ (3)*：由柯西–施瓦兹不等式及 $R_X (tau) = E[X(0) overline(X(tau))]$（与 $overline(R_X (tau))$ 模相等）：
     $ abs(R_X (tau) - R_X (0))^2
       &= abs(E[X(0) overline((X(tau) - X(0)))])^2 \
-      &leq E[ abs(X(0))^2 ] E[ abs(X(tau) - X(0))^2 ]
-      = R_X (0) E[ abs(X(tau) - X(0))^2 ]
+      &leq E[ abs(X(0))^2 ] E[ abs(X(tau) - X(0))^2 ]\
+      &= R_X (0) E[ abs(X(tau) - X(0))^2 ]
       arrow.r^(tau -> 0) 0. $
 
     *(3) $imply$ (4)*：对任意 $t in T$，利用平稳性及 $E[ abs(X(t + tau) - X(t))^2 ] = 2 R_X (0) - R_X (tau) - overline(R_X (tau))$：
@@ -3318,9 +3336,9 @@ $ R_(X Y) (t, t + tau) := E[X(t) Y(t + tau)] $
       arrow.r^(tau -> 0) 0. $
 ]
 
-*几何解释*：因平移算子是 $H$ 中的等距（酉）变换，曲线在任意时刻 $t$ 附近的局部几何与 $t = 0$ 处完全全等；故只需要检验原点处的连续性（即 $R_X$ 在 $0$ 点连续），就能保证整条曲线处处均方连续。
+因平移算子是 $H$ 中的等距（酉）变换，曲线在任意时刻 $t$ 附近的局部几何与 $t = 0$ 处完全全等；故只需要检验原点处的连续性（即 $R_X$ 在 $0$ 点连续），就能保证整条曲线处处均方连续。
 
-== 各态历经性（遍历性）
+== 遍历性
 
 === 动机、时间平均与定义
 
@@ -3335,7 +3353,7 @@ $ mu_X approx 1 / N sum_(k=1)^N x_k (t), quad
 $ chevron.l X(t) chevron.r := limm_(T -> +oo) 1 / (2 T) integral_(-T)^T X(t) dif t, \
   chevron.l X(t) X(t + tau) chevron.r := limm_(T -> +oo) 1 / (2 T) integral_(-T)^T X(t) X(t + tau) dif t. $
 
-*定义（均方遍历性，教材定义 8.5.1–8.5.3）*：
+*定义（均方遍历性）*：
 + #[若时间均值在均方意义下存在，且 $chevron.l X(t) chevron.r = mu_X$ 以概率 $1$ 成立，称 ${X(t)}$ *关于均值具有均方遍历性*。]
 + #[若对固定 $tau$，${X(t) X(t + tau)}$ 也是均方连续的平稳过程，时间相关函数在均方意义下存在且 $chevron.l X(t) X(t + tau) chevron.r = R_X (tau)$ 以概率 $1$ 成立，称 ${X(t)}$ *关于自相关函数具有均方遍历性*。]
 + #[若 (1)、(2) 均成立，则称 ${X(t)}$ 具有遍历性，或称其为*遍历过程*（各态历经过程）。]
@@ -3347,7 +3365,7 @@ $ chevron.l X(t) chevron.r := limm_(T -> +oo) 1 / (2 T) integral_(-T)^T X(t) dif
   $ mu_X approx 1 / T integral_0^T x(t) dif t, quad
     R_X (tau) approx 1 / (T - tau) integral_0^(T - tau) x(t) x(t + tau) dif t. $
 
-#example()[（正例，PPT Slide 3–4 / 教材例 8.5.1：随机相位正弦波）
+#example()[（正例，随机相位正弦波）
     设 $X(t) = a cos(omega_0 t + Theta)$（$a, omega_0 > 0$ 为常数，$Theta tilde U(0, 2 pi)$），已知 $mu_X = 0$，$R_X (tau) = (a^2) / 2 cos(omega_0 tau)$。计算其时间平均：
     $ 1 / (2 T) integral_(-T)^T X(t) dif t
       = (a sin(omega_0 T) cos Theta) / (omega_0 T)
@@ -3361,7 +3379,7 @@ $ chevron.l X(t) chevron.r := limm_(T -> +oo) 1 / (2 T) integral_(-T)^T X(t) dif
     故随机相位正弦波既是均值遍历的，也是自相关遍历的，是遍历过程。
 ]
 
-#example()[（反例，PPT Slide 8–9：常值随机过程）
+#example()[（反例，常值随机过程）
     设 $X(t) equiv Y$（$t in RR$），其中 $Y$ 为二阶矩但非单点分布（$D[Y] > 0$）的随机变量。显然 ${X(t)}$ 平稳（$mu_X = E[Y], R_X (tau) = E[Y^2]$）。但
     $ chevron.l X(t) chevron.r = limm_(T -> +oo) 1 / (2 T) integral_(-T)^T Y dif t = Y, \
       chevron.l X(t) X(t + tau) chevron.r = limm_(T -> +oo) 1 / (2 T) integral_(-T)^T Y^2 dif t = Y^2. $
@@ -3370,7 +3388,7 @@ $ chevron.l X(t) chevron.r := limm_(T -> +oo) 1 / (2 T) integral_(-T)^T X(t) dif
 
 === 均值遍历性定理
 
-*定理 1（均值遍历性定理，式 8.5.1）*：均方连续的实平稳过程 ${X(t), t in RR}$ 关于均值具有均方遍历性
+*定理 1（均值遍历性定理）*：均方连续的实平稳过程 ${X(t), t in RR}$ 关于均值具有均方遍历性
 $ iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - tau / (2 T)) [R_X (tau) - mu_X^2] dif tau = 0. $
 
 #proof()[
@@ -3396,11 +3414,12 @@ $ iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - tau / (2 T)) [R_X (tau) - mu_X^
     令 $T -> +oo$ 即得充要条件。
 ]
 
-*直观解释*：注意到 $C_X (tau) = R_X (tau) - mu_X^2$ 正是自协方差函数。上述定理本质上是*连续时间版的弱大数定律*：有限时间平均 $overline(X)_T$ 是无偏估计量，其方差恰为 $C_X (tau)$ 的三角形加权平均（切萨罗平均）。只要相隔较远的时刻之间相关性充分衰减（“过程会遗忘过去”），大量几乎不相关的观测平均起来方差就趋于 $0$。
+注意到 $C_X (tau) = R_X (tau) - mu_X^2$ 正是自协方差函数。上述定理本质上是*连续时间版的弱大数定律*：有限时间平均 $overline(X)_T$ 是无偏估计量，其方差恰为 $C_X (tau)$ 的三角形加权平均（切萨罗平均）。只要相隔较远的时刻之间相关性充分衰减（“过程会遗忘过去”），大量几乎不相关的观测平均起来方差就趋于 $0$。
 
 *推论*：
-+ #[*推论 1*：均方连续的平稳过程关于均值具有均方遍历性 $iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - tau / (2 T)) R_X (tau) dif tau = mu_X^2$。]
-+ #[*推论 2（PPT Slide 14）*：若 $integral_(-oo)^(+oo) abs(R_X (tau)) dif tau < +oo$，则关于均值具有均方遍历性 $iff mu_X = 0$。
++ #[均方连续的平稳过程关于均值具有均方遍历性 $iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - tau / (2 T)) R_X (tau) dif tau = mu_X^2$。]
+
++ #[若 $integral_(-oo)^(+oo) abs(R_X (tau)) dif tau < +oo$，则关于均值具有均方遍历性 $iff mu_X = 0$。
 
     #proof()[
         由于 $0 leq 1 - tau / (2 T) leq 1$（$tau in [0, 2 T]$），有
@@ -3411,7 +3430,7 @@ $ iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - tau / (2 T)) [R_X (tau) - mu_X^
         由推论 1 知均值遍历性等价于 $0 = mu_X^2$，即 $mu_X = 0$。
     ]
 ]
-+ #[*推论 3（教材习题 8 \#12：自协方差绝对可积充分条件）*：若自协方差函数 $C_X (tau) = R_X (tau) - mu_X^2$ 满足 $integral_(-oo)^(+oo) abs(C_X (tau)) dif tau < +oo$，则不论 $mu_X$ 取何值，${X(t)}$ 必关于均值具有均方遍历性。
++ #[*自协方差绝对可积充分条件*：若自协方差函数 $C_X (tau) = R_X (tau) - mu_X^2$ 满足 $integral_(-oo)^(+oo) abs(C_X (tau)) dif tau < +oo$，则不论 $mu_X$ 取何值，${X(t)}$ 必关于均值具有均方遍历性。
 
     #proof()[
         与推论 2 同理：
@@ -3423,10 +3442,10 @@ $ iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - tau / (2 T)) [R_X (tau) - mu_X^
     （对比推论 2 与推论 3：若 $mu_X != 0$，则 $R_X (tau)$ 含常数项 $mu_X^2$ 不会绝对可积，故应检验扣掉均值后的 $C_X (tau)$。）
 ]
 
-*半轴 $[0, +oo)$ 版本（PPT Slide 16）*：若平稳过程仅定义在 $t geq 0$ 上，将时间平均改为 $1 / l integral_0^l X(t) dif t$，则均值遍历性充要条件为
+*半轴 $[0, +oo)$ 版本*：若平稳过程仅定义在 $t geq 0$ 上，将时间平均改为 $1 / l integral_0^l X(t) dif t$，则均值遍历性充要条件为
 $ lim_(l -> +oo) 1 / l integral_0^l (1 - tau / l) [R_X (tau) - mu_X^2] dif tau = 0. $
 
-#example()[（PPT Slide 13 / 教材例 8.5.2：随机电报信号的均值遍历性）
+#example()[（随机电报信号的均值遍历性）
     已知随机电报信号 $mu_X = 0$，$R_X (tau) = I^2 e^(-2 lambda abs(tau))$（$lambda > 0$）。判断其均值遍历性。
 
     解：代入定理 1（精确积分得）：
@@ -3437,7 +3456,7 @@ $ lim_(l -> +oo) 1 / l integral_0^l (1 - tau / l) [R_X (tau) - mu_X^2] dif tau =
     （亦可由 $integral_(-oo)^(+oo) abs(R_X (tau)) dif tau = (I^2) / lambda < +oo$ 及 $mu_X = 0$，由推论 2 直接判定。）故随机电报信号关于均值具有均方遍历性。
 ]
 
-#example()[（教材习题 8 \#14：辨析——均值遍历但自相关未必遍历）
+#example()[（辨析——均值遍历但自相关未必遍历）
     设 $X(t) = A cos(omega_0 t + Phi)$（$omega_0 > 0$），其中 $A$ 与 $Phi$ 独立，$E[A^2] < +oo$ 且 $Phi tilde U(0, 2 pi)$。易得 $mu_X = 0$，$R_X (tau) = (E[A^2]) / 2 cos(omega_0 tau)$。
     - *均值遍历性*：代入推论 1，
       $ 1 / T integral_0^(2 T) (1 - tau / (2 T)) (E[A^2]) / 2 cos(omega_0 tau) dif tau
@@ -3449,7 +3468,7 @@ $ lim_(l -> +oo) 1 / l integral_0^l (1 - tau / l) [R_X (tau) - mu_X^2] dif tau =
 
 === 自相关函数遍历性定理
 
-*定理 2（自相关函数遍历性定理，式 8.5.3）*：设 ${X(t), t in RR}$ 为均方连续的实平稳过程，且对给定的 $tau$，过程 $Y_tau (t) := X(t) X(t + tau)$ 也是均方连续的平稳过程（涉及四阶矩存在）。则 ${X(t)}$ 关于自相关函数具有均方遍历性
+设 ${X(t), t in RR}$ 为均方连续的实平稳过程，且对给定的 $tau$，过程 $Y_tau (t) := X(t) X(t + tau)$ 也是均方连续的平稳过程（涉及四阶矩存在）。则 ${X(t)}$ 关于自相关函数具有均方遍历性
 $ iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - (tau_1) / (2 T)) [B(tau_1) - R_X^2 (tau)] dif tau_1 = 0, $
 其中四阶矩函数 $B(tau_1) := E[X(t) X(t + tau) X(t + tau_1) X(t + tau + tau_1)]$。
 
@@ -3466,9 +3485,9 @@ $ iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - (tau_1) / (2 T)) [B(tau_1) - R_
 
 = 谱分析
 
-*动机*：上一章在*时域*中用均值与自相关函数 $R_X (tau)$ 描述平稳过程的统计规律；本章转向*频域*，研究过程的平均功率如何在不同角频率 $omega$ 上分布（功率谱密度 $S_X (omega)$）。正如白光经三棱镜色散为各色光谱一样，傅里叶变换把复杂的时间波形分解为纯粹的简谐振荡成分，从而极大地简化随机过程通过线性时不变系统的分析。
+*动机*：上一章在*时域*中用均值与自相关函数 $R_X (tau)$ 描述平稳过程的统计规律；本章转向*频域*，研究过程的平均功率如何在不同角频率 $omega$ 上分布（功率谱密度 $S_X (omega)$）。// 正如白光经三棱镜色散为各色光谱一样，傅里叶变换把复杂的时间波形分解为纯粹的简谐振荡成分，从而极大地简化随机过程通过线性时不变系统的分析。
 
-== 预备知识：傅里叶分析的几何直观与常用性质
+== 傅里叶分析
 
 === 线性代数与几何解释
 
@@ -3497,14 +3516,34 @@ $ iff lim_(T -> +oo) 1 / T integral_0^(2 T) (1 - (tau_1) / (2 T)) [B(tau_1) - R_
     表明傅里叶变换是*线性映射*，且（除常数缩放因子 $1 / sqrt(2 pi)$ 外）*保内积、保长度、保角度*，即*酉（正交）变换*——这是无穷维版本的勾股定理。（若改用普通频率 $f = omega / (2 pi)$ 作为变量，即 $hat(x)(f) = integral x(t) e^(-i 2 pi f t) dif t$，则常数因子变为 $1$，是严格的酉算子。）
 ]
 
-=== 单位冲激函数与傅里叶变换常用性质（整合教材附录 2）
+设 $f(t) arrow.l.r F(omega)$，$f_k (t) arrow.l.r F_k (omega)$，$alpha, beta, t_0, omega_0$ 为常数：
+
+#align(center)[
+#table(
+    columns: (auto, auto, auto),
+    align: (left, center, center),
+    inset: 7pt,
+    table.header([*性质*], [*时域*], [*频域*]),
+    [线性性], [$alpha f_1 (t) + beta f_2 (t)$], [$alpha F_1 (omega) + beta F_2 (omega)$],
+    [时移性], [$f(t plus.minus t_0)$], [$e^(plus.minus i omega t_0) F(omega)$],
+    [频移性], [$f(t) e^(plus.minus i omega_0 t)$], [$F(omega minus.plus omega_0)$],
+    [微分性（$|t| to oo$ 时 $f(t) to 0$）], [$f'(t)$], [$i omega F(omega)$],
+    [积分性（$t to +oo$ 时积分趋于 $0$）], [$integral_(-oo)^t f(s) dif s$], [$1/(i omega) F(omega)$],
+    [时域卷积], [$(f_1 ast.op f_2)(t)$], [$F_1 (omega) F_2 (omega)$],
+    [频域卷积], [$f_1 (t) f_2 (t)$], [$1 / (2 pi) (F_1 ast.op F_2)(omega)$],
+    [共轭性], [$overline(f(t))$], [$overline(F(-omega))$],
+)
+]
+
+=== 单位冲激函数
 
 *单位冲激函数（$delta$-函数）*：在广义函数意义下，由矩形脉冲序列
 $ delta_epsilon (t) := cases(1 / epsilon\, quad &0 leq t leq epsilon, 0\, quad &"其他") $
 的弱极限定义：对任意无穷次可微函数 $f(t)$，满足
 $ integral_(-oo)^(+oo) f(t) delta(t) dif t := lim_(epsilon -> 0^+) integral_(-oo)^(+oo) delta_epsilon (t) f(t) dif t = f(0). $
-核心性质：
+性质：
 + #[*归一性*：$integral_(-oo)^(+oo) delta(t) dif t = 1$；直观上 $delta(t) = 0$（$t != 0$），$delta(0) = +oo$。]
+
 + #[*筛选性*：$integral_(-oo)^(+oo) f(t) delta(t - t_0) dif t = f(t_0)$（偶函数性：$delta(-t) = delta(t)$）。]
 + #[*基本变换对*（记号 $f(t) arrow.l.r F(omega)$）：
     $ delta(t) arrow.l.r 1, quad
@@ -3515,30 +3554,9 @@ $ integral_(-oo)^(+oo) f(t) delta(t) dif t := lim_(epsilon -> 0^+) integral_(-oo
       sin(omega_0 t) arrow.l.r i pi [delta(omega + omega_0) - delta(omega - omega_0)]. $
 ]
 
-*傅里叶变换常用性质速查表*（设 $f(t) arrow.l.r F(omega)$，$f_k (t) arrow.l.r F_k (omega)$，$alpha, beta, t_0, omega_0$ 为常数）：
-
-#align(center)[
-#table(
-    columns: (auto, auto, auto),
-    align: (left, center, center),
-    inset: 6pt,
-    table.header([*性质*], [*时域*], [*频域*]),
-    [线性性], [$alpha f_1 (t) + beta f_2 (t)$], [$alpha F_1 (omega) + beta F_2 (omega)$],
-    [时移性], [$f(t plus.minus t_0)$], [$e^(plus.minus i omega t_0) F(omega)$],
-    [频移性], [$f(t) e^(plus.minus i omega_0 t)$], [$F(omega minus.plus omega_0)$],
-    [微分性（$|t| to oo$ 时 $f(t) to 0$）], [$f'(t)$], [$i omega F(omega)$],
-    [积分性（$t to +oo$ 时积分趋于 $0$）], [$integral_(-oo)^t f(s) dif s$], [$(F(omega)) / (i omega)$],
-    [时域卷积], [$(f_1 ast.op f_2)(t) =$ \ $integral_(-oo)^(+oo) f_1 (tau) f_2 (t - tau) dif tau$], [$F_1 (omega) F_2 (omega)$],
-    [频域卷积], [$f_1 (t) f_2 (t)$], [$1 / (2 pi) (F_1 ast.op F_2)(omega)$],
-    [共轭性], [$overline(f(t))$], [$overline(F(-omega))$],
-)
-]
-
-（*教材勘误提示*：教材附录 2 p. 303 第 (8) 条将共轭性质印作 $overline(f(t)) arrow.l.r overline(F(omega))$，正确结果应为 $overline(F(-omega))$，验证：$integral overline(f(t)) e^(-i omega t) dif t = overline(integral f(t) e^(i omega t) dif t) = overline(F(-omega))$。）
-
 == 功率谱密度
 
-=== 时间函数的能谱密度
+=== 能谱密度
 
 设实非周期时间函数 $x(t)$（$t in RR$）总能量有限 $integral_(-oo)^(+oo) x^2 (t) dif t < +oo$。若 $x(t)$ *绝对可积*（$integral_(-oo)^(+oo) abs(x(t)) dif t < +oo$）且在任意有限区间满足*狄利克雷条件*（连续或只有有限个第一类间断点、极大值与极小值数目有限），则傅里叶变换存在，且在连续点处反变换成立：
 $ F(omega) = integral_(-oo)^(+oo) x(t) e^(-i omega t) dif t, quad
@@ -3550,20 +3568,19 @@ $ F(-omega) = integral_(-oo)^(+oo) x(t) e^(i omega t) dif t = overline(F(omega))
 *巴塞瓦尔（Parseval）等式*：
 $ integral_(-oo)^(+oo) x^2 (t) dif t = 1 / (2 pi) integral_(-oo)^(+oo) abs(F(omega))^2 dif omega. $
 
-#proof()[（教材 p. 209，假设可交换积分次序）
-    将反变换代入左侧积分并利用 $overline(F(omega)) = integral_(-oo)^(+oo) overline(x(t)) e^(i omega t) dif t$：
-    $ integral_(-oo)^(+oo) abs(x(t))^2 dif t
+#proof()[（假设可交换积分次序）将反变换代入左侧积分并利用 $overline(F(omega)) = integral_(-oo)^(+oo) overline(x(t)) e^(i omega t) dif t$。这里 $x(t)$ 为实函数，$x^2 (t) = x(t) overline(x(t))$
+    $ integral_(-oo)^(+oo) x^2 (t) dif t
       &= integral_(-oo)^(+oo) overline(x(t)) [ 1 / (2 pi) integral_(-oo)^(+oo) F(omega) e^(i omega t) dif omega ] dif t \
       &= 1 / (2 pi) integral_(-oo)^(+oo) F(omega) [ integral_(-oo)^(+oo) overline(x(t)) e^(i omega t) dif t ] dif omega \
       &= 1 / (2 pi) integral_(-oo)^(+oo) F(omega) overline(F(omega)) dif omega
       = 1 / (2 pi) integral_(-oo)^(+oo) abs(F(omega))^2 dif omega. $
 ]
 
-*物理意义*：若把 $x(t)$ 看作 $1 space Omega$ 电阻上的电流或电压，左端 $integral_(-oo)^(+oo) x^2 (t) dif t$ 是总能量；故称偶函数 $S(omega) := abs(F(omega))^2$ 为 $x(t)$ 的*能谱密度*，Parseval 等式给出总能量在频域上的分解。
+若把 $x(t)$ 看作 $1 space Omega$ 电阻上的电流或电压，左端 $integral_(-oo)^(+oo) x^2 (t) dif t$ 是总能量；故称偶函数 $S(omega) := abs(F(omega))^2$ 为 $x(t)$ 的*能谱密度*，Parseval 等式给出总能量在频域上的分解。
 
-=== 时间函数的功率谱密度
+=== 功率谱密度
 
-*动机*：实际中绝大多数持续稳态信号（如周期波、常驻噪声）并不衰减到 $0$，其总能量 $integral_(-oo)^(+oo) x^2 (t) dif t = +oo$，经典傅里叶变换不存在；此时只能转而研究其*平均功率* $lim_(T -> +oo) 1 / (2 T) integral_(-T)^T x^2 (t) dif t$。
+实际中绝大多数持续稳态信号（如周期波、常驻噪声）并不衰减到 $0$，其总能量 $integral_(-oo)^(+oo) x^2 (t) dif t = +oo$，经典傅里叶变换不存在；此时只能转而研究其*平均功率* $lim_(T -> +oo) 1 / (2 T) integral_(-T)^T x^2 (t) dif t$。
 
 为此构造*截尾函数* $x_T (t) := x(t) bold(1)_(abs(t) leq T)$，它在有限区间 $[-T, T]$ 上能量有限，其傅里叶变换为
 $ F_x (omega, T) := integral_(-oo)^(+oo) x_T (t) e^(-i omega t) dif t = integral_(-T)^T x(t) e^(-i omega t) dif t. $
@@ -3577,11 +3594,11 @@ $ lim_(T -> +oo) 1 / (2 T) integral_(-T)^T x^2 (t) dif t
 
 === 随机过程的平均功率与功率谱密度
 
-*动机*：对随机过程 ${X(t), t in RR}$，截尾过程 $X_T (t) := X(t) bold(1)_(abs(t) leq T)$ 的傅里叶变换
+对随机过程 ${X(t), t in RR}$，截尾过程 $X_T (t) := X(t) bold(1)_(abs(t) leq T)$ 的傅里叶变换
 $ F_X (omega, T) := integral_(-T)^T X(t) e^(-i omega t) dif t $
 仍是随机变量，故需同时作*时间平均*与*概率平均（数学期望）*。
 
-*定义 9.1.1*：设 ${X(t), t in RR}$ 为均方连续随机过程（可为实或复），若相关极限存在，称
+设 ${X(t), t in RR}$ 为均方连续随机过程（可为实或复），若相关极限存在，称
 $ Q = Psi^2 := lim_(T -> +oo) E[ 1 / (2 T) integral_(-T)^T abs(X(t))^2 dif t ]
   = lim_(T -> +oo) 1 / (2 T) integral_(-T)^T E[ abs(X(t))^2 ] dif t $
 为 ${X(t)}$ 的*平均功率*；称
@@ -3592,7 +3609,7 @@ $ Q = 1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) dif omega. $
 *平稳过程特例*：若 ${X(t)}$ 为均方连续的平稳过程，因 $E[ abs(X(t))^2 ] = R_X (0)$ 为常数，故
 $ Q = Psi_X^2 = R_X (0) = 1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) dif omega. $
 
-#example()[（PPT 8.1 例 1 / 教材例 9.2.1：平稳与非平稳正弦波的平均功率）
+#example()[（平稳与非平稳正弦波的平均功率）
     设 $X(t) = a cos(omega_0 t + Theta)$（$a, omega_0 > 0$ 为常数），求下列两种情形的平均功率：
     - *(1) $Theta tilde U(0, 2 pi)$*：此时 ${X(t)}$ 平稳，$E[X^2 (t)] = R_X (0) = (a^2) / 2$，故 $Q = R_X (0) = (a^2) / 2$。
     - *(2) $Theta tilde U(0, pi / 2)$*：计算二阶矩
@@ -3625,7 +3642,7 @@ $ R_X (m) = 1 / (2 pi) integral_(-pi)^pi S_X (omega) e^(i m omega) dif omega, qu
 设 ${X(t), t in RR}$ 为均方连续的实平稳过程，其功率谱密度为 $S_X (omega)$：
 + #[*实、非负的偶函数*：$S_X (omega) in RR$，$S_X (omega) geq 0$，$S_X (-omega) = S_X (omega)$。]
 + #[*可积性*：$integral_(-oo)^(+oo) S_X (omega) dif omega = 2 pi R_X (0) < +oo$。]
-+ #[*有理功率谱密度的结构（PPT 8.2 Slide 2）*：若 $S_X (omega)$ 是 $omega$ 的有理函数，则其形式必为
++ #[*有理功率谱密度的结构*：若 $S_X (omega)$ 是 $omega$ 的有理函数，则其形式必为
     $ S_X (omega) = S_0 (omega^(2 n) + a_(2 n - 2) omega^(2 n - 2) + dots.c + a_0) / (omega^(2 m) + b_(2 m - 2) omega^(2 m - 2) + dots.c + b_0), $
     其中系数 $a_(2 n - i), b_(2 m - j)$ 为实常数，且满足 $S_0 > 0$、$m > n$、分母在实轴上无实根。
 ]
@@ -3643,7 +3660,7 @@ $ R_X (m) = 1 / (2 pi) integral_(-pi)^pi S_X (omega) e^(i m omega) dif omega, qu
     *(3)* 偶函数性要求分子分母可约化为仅含 $omega$ 的偶次幂多项式；$abs(omega) -> +oo$ 时 $S_X (omega) tilde S_0 omega^(2(n - m))$，非负性要求 $S_0 > 0$，可积性要求 $2(n - m) leq -2$ 即 $m > n$；分母若在实轴上有奇点（实根），且不被分子抵消，则会产生不可积奇点或在奇点两侧变号（偶重根时亦发散导致不可积），故约分后的分母无实根。
 ]
 
-#example()[（教材习题 9 \#5：合法功率谱密度判别）
+#example()[（合法功率谱密度判别）
     判断下列函数能否作为某实平稳过程的功率谱密度：
     + #[$S_1 (omega) = (omega^2 + 9) / ((omega^2 + 4)(omega + 1)^2)$：*不能*。非偶函数（含 $(omega + 1)^2$），且分母有实根 $omega = -1$ 导致不可积。]
     + #[$S_2 (omega) = (omega^2 + 1) / (omega^4 + 5 omega^2 + 6)$：*能*。实、非负、偶函数，分母 $(omega^2 + 2)(omega^2 + 3)$ 无实根，分母次数 $4 > 2$ 可积。]
@@ -3654,12 +3671,11 @@ $ R_X (m) = 1 / (2 pi) integral_(-pi)^pi S_X (omega) e^(i m omega) dif omega, qu
 
 === 维纳–辛钦公式
 
-*定理 9.2.1（维纳–辛钦公式，Wiener–Khinchin）*：设 ${X(t), t in RR}$ 为均方连续的平稳过程，$R_X (tau)$ 与 $S_X (omega)$ 分别为其自相关函数与功率谱密度。若 $R_X (tau)$ 绝对可积（$integral_(-oo)^(+oo) abs(R_X (tau)) dif tau < +oo$），则二者构成傅里叶变换对：
+*维纳–辛钦公式，Wiener–Khinchin*：设 ${X(t), t in RR}$ 为均方连续的平稳过程，$R_X (tau)$ 与 $S_X (omega)$ 分别为其自相关函数与功率谱密度。若 $R_X (tau)$ 绝对可积（$integral_(-oo)^(+oo) abs(R_X (tau)) dif tau < +oo$），则二者构成傅里叶变换对：
 $ S_X (omega) = integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau, \
   R_X (tau) = 1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) e^(i omega tau) dif omega. $
 
 #proof()[
-    按功率谱密度定义并利用定理 8.4.5 交换期望与均方积分：
     $ S_X (omega)
       &= lim_(T -> +oo) 1 / (2 T) E[ abs(integral_(-T)^T X(t) e^(-i omega t) dif t)^2 ] \
       &= lim_(T -> +oo) 1 / (2 T) E[ (integral_(-T)^T X(t_2) e^(-i omega t_2) dif t_2) (integral_(-T)^T overline(X(t_1)) e^(i omega t_1) dif t_1) ] \
@@ -3671,7 +3687,7 @@ $ S_X (omega) = integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau, \
     定义截断函数 $R_X^T (tau) := (1 - abs(tau) / (2 T)) R_X (tau) bold(1)_(abs(tau) leq 2 T)$。对每个固定的 $tau in RR$，有 $lim_(T -> +oo) R_X^T (tau) e^(-i omega tau) = R_X (tau) e^(-i omega tau)$，且统一被可积函数控制：$abs(R_X^T (tau) e^(-i omega tau)) leq abs(R_X (tau))$。由勒贝格控制收敛定理得
     $ S_X (omega) = integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau. $
     再由傅里叶反变换公式即得 $R_X (tau) = 1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) e^(i omega tau) dif omega$。
-    （*初等验证余项趋零*：也可写成 $integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau - integral_(abs(tau) > 2 T) R_X (tau) e^(-i omega tau) dif tau - 1 / (2 T) integral_(-2 T)^(2 T) abs(tau) R_X (tau) e^(-i omega tau) dif tau$。对任意 $epsilon > 0$，取 $M$ 使 $integral_(abs(tau) > M) abs(R_X (tau)) dif tau < epsilon$，则后一项的模不超过 $(M / (2 T)) integral_(-M)^M abs(R_X (tau)) dif tau + integral_(M < abs(tau) leq 2 T) abs(R_X (tau)) dif tau < (M / (2 T)) norm(R_X)_1 + epsilon$，令 $T -> +oo$ 再令 $epsilon -> 0$ 即得趋于 $0$。）
+    // （*初等验证余项趋零*：也可写成 $integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau - integral_(abs(tau) > 2 T) R_X (tau) e^(-i omega tau) dif tau - 1 / (2 T) integral_(-2 T)^(2 T) abs(tau) R_X (tau) e^(-i omega tau) dif tau$。对任意 $epsilon > 0$，取 $M$ 使 $integral_(abs(tau) > M) abs(R_X (tau)) dif tau < epsilon$，则后一项的模不超过 $(M / (2 T)) integral_(-M)^M abs(R_X (tau)) dif tau + integral_(M < abs(tau) leq 2 T) abs(R_X (tau)) dif tau < (M / (2 T)) norm(R_X)_1 + epsilon$，令 $T -> +oo$ 再令 $epsilon -> 0$ 即得趋于 $0$。）
 ]
 
 *推论*（实平稳过程，因 $R_X (tau)$ 与 $S_X (omega)$ 均为偶函数，虚部 $sin$ 积分为 $0$）：
@@ -3681,7 +3697,7 @@ $ S_X (omega) = integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau, \
 ]
 + #[*均方值（总平均功率）*：取 $tau = 0$ 得 $Psi_X^2 = R_X (0) = 1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) dif omega = 1 / pi integral_0^(+oo) S_X (omega) dif omega$。]
 
-*线性代数与几何解释（Bochner 定理视角）*：在平稳过程中，相关核 $R_X (t - s)$ 定义了一个平移不变的连续 *Toeplitz 积分算子* $(scr(R) f)(t) = integral_(-oo)^(+oo) R_X (t - s) f(s) dif s$。直接检验复指数函数 $e^(i omega t)$ 的作用：
+在平稳过程中，相关核 $R_X (t - s)$ 定义了一个平移不变的连续 *Toeplitz 积分算子* $(scr(R) f)(t) = integral_(-oo)^(+oo) R_X (t - s) f(s) dif s$。直接检验复指数函数 $e^(i omega t)$ 的作用：
 $ (scr(R) e^(i omega dot))(t)
   = integral_(-oo)^(+oo) R_X (t - s) e^(i omega s) dif s
   = (integral_(-oo)^(+oo) R_X (tau) e^(-i omega tau) dif tau) e^(i omega t)
@@ -3690,11 +3706,11 @@ $ (scr(R) e^(i omega dot))(t)
 - $R_X (tau)$ 非负定（半正定矩阵） $iff$ 所有特征值 $S_X (omega) geq 0$；
 - 总平均功率 $R_X (0)$（对角元 / 迹的平均值）$=$ 特征值总和 $1 / (2 pi) integral_(-oo)^(+oo) S_X (omega) dif omega$。
 
-*广义推广（引入 $delta$-函数，PPT 8.2 Slide 10）*：工程中 $R_X (tau)$ 常出现三种情形：① $tau to oo$ 时 $R_X (tau) to 0$（普通傅氏变换存在）；② $tau to oo$ 时 $R_X (tau) to mu_X^2 != 0$（含直流分量，在 $omega = 0$ 处产生 $delta(omega)$ 冲激）；③ $tau to oo$ 时 $R_X (tau)$ 呈周期振荡（含周期分量，在相应频率 $plus.minus omega_0$ 处产生 $delta(omega minus.plus omega_0)$ 冲激）。引入 $delta$-函数后，维纳–辛钦公式在广义函数意义下统一适用。
+*引入 $delta$-函数*：工程中 $R_X (tau)$ 常出现三种情形：① $tau to oo$ 时 $R_X (tau) to 0$（普通傅氏变换存在）；② $tau to oo$ 时 $R_X (tau) to mu_X^2 != 0$（含直流分量，在 $omega = 0$ 处产生 $delta(omega)$ 冲激）；③ $tau to oo$ 时 $R_X (tau)$ 呈周期振荡（含周期分量，在相应频率 $plus.minus omega_0$ 处产生 $delta(omega minus.plus omega_0)$ 冲激）。引入 $delta$-函数后，维纳–辛钦公式在广义函数意义下统一适用。
 
-=== 谱密度与自相关函数互求典型例题
+// === 谱密度与自相关函数互求典型例题
 
-#example()[（PPT 8.2 例 1 / 教材例 9.2.2：指数型自相关 / 随机电报信号）
+#example()[（指数型自相关 / 随机电报信号）
     设 $R_X (tau) = A e^(-beta abs(tau))$（$A > 0, beta > 0$），求 $S_X (omega)$。
 
     解：拆分区间 $( -oo, 0 )$ 与 $( 0, +oo )$ 直接积分：
@@ -3709,7 +3725,7 @@ $ (scr(R) e^(i omega dot))(t)
     $ A e^(-beta abs(tau)) arrow.l.r (2 A beta) / (beta^2 + omega^2) quad (beta > 0). $
 ]
 
-#example()[（PPT 8.2 例 2 / 教材例 9.2.3：有理谱密度反求自相关函数与均方值）
+#example()[（有理谱密度反求自相关函数与均方值）
     *(1)* 已知 $S_X (omega) = (omega^2 + 4) / (omega^4 + 10 omega^2 + 9)$，求 $R_X (tau)$ 和均方值 $Psi_X^2$。
 
     解：分母因式分解为 $(omega^2 + 1)(omega^2 + 9)$，部分分式展开并配成上例标准型 $(2 A beta) / (beta^2 + omega^2)$：
@@ -3731,7 +3747,7 @@ $ (scr(R) e^(i omega dot))(t)
     故 $R_X (tau) = 1 / 4 e^(-2 abs(tau)) - 1 / 6 e^(-3 abs(tau))$，均方值 $Psi_X^2 = R_X (0) = 1 / 4 - 1 / 6 = 1 / 12$。
 ]
 
-#example()[（PPT 8.2 例 3：指数衰减余弦调制）
+#example()[（指数衰减余弦调制）
     设 $R_X (tau) = e^(-a abs(tau)) cos(omega_0 tau)$（$a > 0$，$omega_0$ 为实常数），求 $S_X (omega)$。
 
     解：利用欧拉公式及频移性质 $f(tau) e^(plus.minus i omega_0 tau) arrow.l.r F(omega minus.plus omega_0)$（配合 $e^(-a abs(tau)) arrow.l.r (2 a) / (a^2 + omega^2)$）：
@@ -3741,7 +3757,7 @@ $ (scr(R) e^(i omega dot))(t)
     （亦可利用余弦变换与积化和差得到完全相同的结果。）直观上，乘以 $cos(omega_0 tau)$ 把原本集中在 $omega = 0$ 的谱峰对称地搬移到了 $plus.minus omega_0$ 两处。
 ]
 
-#example()[（PPT 8.2 例 4 / 教材例 9.2.4：三角窗自相关函数）
+#example()[（三角窗自相关函数）
     设 $R_X (tau) = cases(1 - abs(tau)\, quad &abs(tau) leq 1, 0\, quad &"其他")$，求 $S_X (omega)$。
 
     解：由余弦变换形式并分部积分（$omega != 0$）：
@@ -3753,7 +3769,7 @@ $ (scr(R) e^(i omega dot))(t)
     当 $omega = 0$ 时连续延拓取 $S_X (0) = 1$（验证：$2 integral_0^1 (1 - tau) dif tau = 1$）。
 ]
 
-#example()[（PPT 8.2 Slide 14–17 / 教材例 9.2.5：利用 $delta$-函数求含直流或周期分量的谱密度）
+#example()[（利用 $delta$-函数求含直流或周期分量的谱密度）
     - *(a) 随机相位正弦波*：$X(t) = a cos(omega_0 t + Theta)$，$R_X (tau) = (a^2) / 2 cos(omega_0 tau)$。
       $ S_X (omega)
         &= (a^2) / 4 integral_(-oo)^(+oo) (e^(-i (omega - omega_0) tau) + e^(-i (omega + omega_0) tau)) dif tau \
@@ -3798,7 +3814,6 @@ $ S_N (omega) = (N_0) / 2 quad (omega in RR)
       &= (S_0) / (pi tau) [sin((omega_0 + W / 2) tau) - sin((omega_0 - W / 2) tau)] \
       &= (2 S_0) / (pi tau) sin((W tau) / 2) cos(omega_0 tau)
       = (W S_0) / pi dot (sin(W tau / 2)) / (W tau / 2) cos(omega_0 tau). $
-    （*教材勘误提示*：教材 p. 216 将此式末尾的 $cos(omega_0 tau)$ 误印为 $sin(omega_0 tau)$；显然由 $R_X (0) = (W S_0) / pi > 0$ 及 $R_X (tau)$ 为偶函数知必为 $cos(omega_0 tau)$，与 PPT 8.2 Slide 19 一致。）
 ]
 
 === 复平稳过程的功率谱密度
@@ -3835,7 +3850,7 @@ $ &quad lim_(T -> +oo) 1 / (2 T) E[ (integral_(-T)^T overline(X(t_1)) e^(i omega
   &= lim_(T -> +oo) integral_(-2 T)^(2 T) (1 - abs(tau) / (2 T)) R_(X Y) (tau) e^(-i omega tau) dif tau
   = integral_(-oo)^(+oo) R_(X Y) (tau) e^(-i omega tau) dif tau. $
 
-*符号约定注记*：若另一套教材采用相反顺序 $tilde(R)_(X Y) (tau) := E[X(t + tau) Y(t)]$（即 $tilde(R)_(X Y) (tau) = R_(Y X) (tau)$），则截尾表示相应变为 $tilde(S)_(X Y) (omega) = lim_(T -> +oo) 1 / (2 T) E[F_X (omega, T) overline(F_Y (omega, T))]$，且与本笔记 $S_(X Y) (omega)$ 互为共轭（即 $S_(Y X)$）。原教材式 (9.3.1)/(9.4.11) 与式 (9.4.9)/例 9.4.2 之间即存在这两种约定混用；本笔记全程严格统一采用 $R_(X Y) (tau) = E[X(t) Y(t + tau)]$，确保前后公式 100% 自洽。
+*符号约定注记*：若另一套教材采用相反顺序 $tilde(R)_(X Y) (tau) := E[X(t + tau) Y(t)]$（即 $tilde(R)_(X Y) (tau) = R_(Y X) (tau)$），则截尾表示相应变为 $tilde(S)_(X Y) (omega) = lim_(T -> +oo) 1 / (2 T) E[F_X (omega, T) overline(F_Y (omega, T))]$，且与本笔记 $S_(X Y) (omega)$ 互为共轭（即 $S_(Y X)$）。
 
 === 性质
 
@@ -3846,9 +3861,9 @@ $ &quad lim_(T -> +oo) 1 / (2 T) E[ (integral_(-T)^T overline(X(t_1)) e^(i omega
 ]
 + #[*共轭对称性*：$S_(X Y) (omega) = overline(S_(Y X) (omega)) = S_(Y X) (-omega)$（一般互谱密度为复值函数，既非实也非偶）。]
 + #[*截尾极限表示*：$S_(X Y) (omega) = lim_(T -> +oo) 1 / (2 T) E[ overline(F_X (omega, T)) F_Y (omega, T) ]$（已于定义中验证；对实过程亦可写成 $lim_(T -> +oo) 1 / (2 T) E[F_X (-omega, T) F_Y (omega, T)]$）。]
-+ #[*互谱不等式（PPT 8.3 Slide 5）*：$abs(S_(X Y) (omega))^2 leq S_X (omega) S_Y (omega)$。]
++ #[*互谱不等式*：$abs(S_(X Y) (omega))^2 leq S_X (omega) S_Y (omega)$。]
 + #[*实部偶、虚部奇*：$Re[S_(X Y) (omega)]$ 为 $omega$ 的偶函数，$Im[S_(X Y) (omega)]$ 为 $omega$ 的奇函数。]
-+ #[*不相关过程的互谱密度（PPT 8.3 Slide 7）*：若 ${X(t)}$ 与 ${Y(t)}$ 互不相关（即 $R_(X Y) (tau) equiv mu_X mu_Y$），则
++ #[*不相关过程的互谱密度*：若 ${X(t)}$ 与 ${Y(t)}$ 互不相关（即 $R_(X Y) (tau) equiv mu_X mu_Y$），则
     $ S_(X Y) (omega) = S_(Y X) (omega) = 2 pi mu_X mu_Y delta(omega). $
     特别地，若至少其一零均值，则 $S_(X Y) (omega) equiv 0$。
 ]
@@ -3879,7 +3894,7 @@ $ &quad lim_(T -> +oo) 1 / (2 T) E[ (integral_(-T)^T overline(X(t_1)) e^(i omega
     $ S_(X Y) (omega) = integral_(-oo)^(+oo) mu_X mu_Y e^(-i omega tau) dif tau = 2 pi mu_X mu_Y delta(omega) = S_(Y X) (omega). $
 ]
 
-*推论（平稳过程线性叠加的谱密度，教材习题 9 \#9）*：
+*推论（平稳过程线性叠加的谱密度）*：
 - 若 $X(t), Y(t)$ 联合平稳且 $Z(t) = X(t) + Y(t)$，则对 $R_Z (tau) = R_X (tau) + R_(X Y) (tau) + R_(Y X) (tau) + R_Y (tau)$ 作傅氏变换得
   $ S_Z (omega) = S_X (omega) + S_(X Y) (omega) + S_(Y X) (omega) + S_Y (omega)
     = S_X (omega) + S_Y (omega) + 2 Re[S_(X Y) (omega)]. $
@@ -3887,9 +3902,9 @@ $ &quad lim_(T -> +oo) 1 / (2 T) E[ (integral_(-T)^T overline(X(t_1)) e^(i omega
   $ S_Z (omega) = sum_(k=1)^N alpha_k^2 S_(X_k) (omega) $
   （即两两正交的平稳过程叠加时，功率谱直接相加——无穷维勾股定理）。
 
-=== 例题
+// === 例题
 
-#example()[（PPT 8.3 例 3.12：相移随机振动过程的互谱密度）
+#example()[（相移随机振动过程的互谱密度）
     设 $X(t) = A sin(omega_0 t + Theta)$，$Y(t) = B sin(omega_0 t - phi.alt + Theta)$（$A, B, omega_0, phi.alt$ 为常数，$Theta tilde U(0, 2 pi)$）。由平稳过程章例题知 $X, Y$ 联合平稳且
     $ R_(X Y) (tau) = (A B) / 2 cos(omega_0 tau - phi.alt). $
     利用欧拉公式求互谱密度：
@@ -3901,7 +3916,7 @@ $ &quad lim_(T -> +oo) 1 / (2 T) E[ (integral_(-T)^T overline(X(t_1)) e^(i omega
     直观解释：互谱的模长给出两信号在 $plus.minus omega_0$ 上的共同幅度强度，而两信号间的*相位差 $phi.alt$ 被完整编码在了互谱的复辐角 $e^(minus.plus i phi.alt)$ 中*！
 ]
 
-#example()[（教材例 9.3.1：单边指数互相关函数）
+#example()[（单边指数互相关函数）
     设 $R_(X Y) (tau) = cases(9 e^(-3 tau)\, quad &tau geq 0, 0\, quad &tau < 0)$，求 $S_(X Y) (omega)$ 与 $S_(Y X) (omega)$。
 
     解：
@@ -3914,7 +3929,7 @@ $ &quad lim_(T -> +oo) 1 / (2 T) E[ (integral_(-T)^T overline(X(t_1)) e^(i omega
     可见 $Re[S_(X Y) (omega)] = 27 / (9 + omega^2)$ 为偶函数，$Im[S_(X Y) (omega)] = (-9 omega) / (9 + omega^2)$ 为奇函数。
 ]
 
-#example()[（教材例 9.3.2：有限频带线性互谱反求互相关）
+#example()[（有限频带线性互谱反求互相关）
     设 $S_(X Y) (omega) = cases(a + i (b omega) / C\, quad &abs(omega) < C, 0\, quad &"其他")$（$C > 0$，$a, b in RR$），求 $R_(X Y) (tau)$。
 
     解：当 $tau = 0$ 时（奇函数 $omega$ 在对称区间积分为 $0$）：
@@ -3969,7 +3984,7 @@ $ L[e^(i omega t)]
 
 === 随机过程通过线性系统
 
-*定理 9.4.1 & 9.4.2*：设实平稳过程 ${X(t), t in RR}$（均值 $mu_X$、自相关函数 $R_X (tau)$、功率谱密度 $S_X (omega)$）通过稳定的 LTI 系统（脉冲响应 $h(t)$、频率响应 $H(omega)$），输出为均方积分过程
+设实平稳过程 ${X(t), t in RR}$（均值 $mu_X$、自相关函数 $R_X (tau)$、功率谱密度 $S_X (omega)$）通过稳定的 LTI 系统（脉冲响应 $h(t)$、频率响应 $H(omega)$），输出为均方积分过程
 $ Y(t) = integral_(-oo)^(+oo) h(u) X(t - u) dif u = integral_(-oo)^(+oo) X(tau) h(t - tau) dif tau. $
 则输出 ${Y(t)}$ 也是*平稳过程*，且与输入 ${X(t)}$ *联合平稳*，满足：
 + #[$mu_Y = mu_X integral_(-oo)^(+oo) h(t) dif t = mu_X H(0)$；]
@@ -3983,7 +3998,7 @@ $ Y(t) = integral_(-oo)^(+oo) h(u) X(t - u) dif u = integral_(-oo)^(+oo) X(tau) 
 + #[$S_Y (omega) = abs(H(omega))^2 S_X (omega)$；]
 + #[$S_(X Y) (omega) = H(omega) S_X (omega)$，$S_(Y X) (omega) = H(-omega) S_X (omega) = overline(H(omega)) S_X (omega)$。]
 
-（*符号约定呼应*：在 $R_(X Y) (tau) = E[X(t) Y(t + tau)]$ 约定下，第 (3) 式为 $R_(X Y) = R_X ast.op h$，故第 (5) 式必然是 $S_(X Y) (omega) = H(omega) S_X (omega)$。若按教材式 (9.4.11) 改用 $tilde(R)_(X Y) (tau) = E[X(t + tau) Y(t)]$，则会写成 $tilde(S)_(X Y) (omega) = H(-omega) S_X (omega)$；事实上教材例 9.4.2 p. 223 反求 $R_(X Y) (tau)$ 时实际代入的仍是 $H(omega) S_X (omega)$。）
+（*符号约定呼应*：在 $R_(X Y) (tau) = E[X(t) Y(t + tau)]$ 约定下，第 (3) 式为 $R_(X Y) = R_X ast.op h$，故第 (5) 式必然是 $S_(X Y) (omega) = H(omega) S_X (omega)$。若按教材式 (9.4.11) 改用 $tilde(R)_(X Y) (tau) = E[X(t + tau) Y(t)]$，则会写成 $tilde(S)_(X Y) (omega) = H(-omega) S_X (omega)$。）
 
 #proof()[
     *(1)* 利用稳定性与定理 8.4.5 交换期望与积分：
@@ -4028,9 +4043,9 @@ $ Y(t) = integral_(-oo)^(+oo) h(u) X(t - u) dif u = integral_(-oo)^(+oo) X(tau) 
 $ S_(X') (omega) = abs(i omega)^2 S_X (omega) = omega^2 S_X (omega). $
 这与 $R_(X') (tau) = -R_X'' (tau)$ 两边取傅里叶变换得 $S_(X') (omega) = -(i omega)^2 S_X (omega) = omega^2 S_X (omega)$ 完全吻合！
 
-=== 典型例题
+// === 典型例题
 
-#example()[（PPT 8.4 例 / 教材例 9.4.1 & 9.4.2：白噪声通过 RC 低通电路，双解对比）
+#example()[（白噪声通过 RC 低通电路，双解对比）
     理想白噪声电压 $X(t)$（$mu_X = 0$，$R_X (tau) = (N_0) / 2 delta(tau)$，$S_X (omega) = (N_0) / 2$）输入一阶 RC 低通电路，脉冲响应为 $h(t) = alpha e^(-alpha t) bold(1)_(t geq 0)$（其中 $alpha = 1 / (R C) > 0$）。求：(1) 输出自相关函数 $R_Y (tau)$；(2) 输出平均功率 $Psi_Y^2$；(3) 互相关函数 $R_(X Y) (tau)$ 与 $R_(Y X) (tau)$。
 
     *方法一（时域法）*：
@@ -4068,7 +4083,7 @@ $ S_(X') (omega) = abs(i omega)^2 S_X (omega) = omega^2 S_X (omega). $
     *直观点评*：频域法几乎一步到位，并清晰展示了物理图景——RC 低通滤波器把总功率无限的理想白噪声“修剪”成了总功率有限（$N_0 / (4 R C)$）、具有指数衰减记忆（相关时间约为 $R C$）的平稳过程（即 Ornstein–Uhlenbeck 过程）。
 ]
 
-#example()[（教材例 9.4.3：白噪声通过 CR 微分/高通电路）
+#example()[（白噪声通过 CR 微分/高通电路）
     理想白噪声 $S_X (omega) = (N_0) / 2$ 输入一阶 CR 微分电路（表 9-1 类型 (b)，$alpha = 1 / (R C)$），其频率响应为 $H(omega) = (i omega) / (alpha + i omega)$。求输出自相关函数 $R_Y (tau)$。
 
     解：
